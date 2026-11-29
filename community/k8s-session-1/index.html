@@ -146,7 +146,7 @@
       <div class="links">
         <a href="k8s-session-1-slides.pdf?v=5" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>Slides (PDF)</a>
         <a href="../k8s-setup/"><i class="fas fa-tools"></i>Setup guide</a>
-        <a href="hello.yaml" download><i class="fas fa-file-code"></i>hello.yaml</a>
+        <a href="https://github.com/aannirajpatel/aannirajpatel.github.io/blob/master/community/k8s-session-1/hello.yaml" target="_blank" rel="noopener"><i class="fab fa-github"></i>hello.yaml on GitHub</a>
         <a href="https://gdg.community.dev/gdg-chapel-hill/" target="_blank" rel="noopener"><i class="fas fa-calendar-alt"></i>Next: Session 2, Sat Dec 12</a>
       </div>
 
@@ -254,7 +254,8 @@ kubectl get all</code></pre></div><div class="callout tip"><i class="fas fa-ligh
       <div class="step">
         <div class="step-head"><div class="step-num">+</div><h3>Stretch: the same app as a file</h3></div>
         <div class="step-body">
-<p>Download <a href="hello.yaml" download>hello.yaml</a>, then:</p><div class="codebox"><pre><code>kubectl apply -f hello.yaml
+<p>Apply it straight from GitHub (no download needed):</p><div class="codebox"><pre><code>kubectl apply -f https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-1/hello.yaml
+kubectl get deploy,pods,svc</code></pre></div><p>Want to read or edit it first? Open <a href="https://github.com/aannirajpatel/aannirajpatel.github.io/blob/master/community/k8s-session-1/hello.yaml" target="_blank" rel="noopener">hello.yaml on GitHub</a> (use the copy or Raw button), save it as <code>hello.yaml</code>, then:</p><div class="codebox"><pre><code>kubectl apply -f hello.yaml
 kubectl get deploy,pods,svc</code></pre></div><p>This is where Session 2 starts: desired state as YAML.</p>
         </div>
       </div>
