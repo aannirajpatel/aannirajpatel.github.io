@@ -150,6 +150,26 @@
         <a href="https://gdg.community.dev/gdg-chapel-hill/" target="_blank" rel="noopener"><i class="fas fa-calendar-alt"></i>Next: Session 2, Sat Dec 12</a>
       </div>
 
+      <h2 class="h4" style="margin:6px 0 14px">Why containers, and why Kubernetes?</h2>
+      <div class="step">
+        <div class="step-head"><h3>Before containers: "works on my machine"</h3></div>
+        <div class="step-body">
+<table class="table table-bordered trouble"><thead><tr><th>Approach</th><th>Problem</th></tr></thead><tbody><tr><td>Install apps directly on servers</td><td>Dependency conflicts, snowflake servers, slow and scary deploys</td></tr><tr><td>One app per <b>virtual machine</b></td><td>Isolated, but each VM boots a full OS: heavy, slow to start, wasteful</td></tr></tbody></table><p>What we wanted: <b>ship the app together with its dependencies</b>, start it in seconds, run many side by side.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><h3>What a container actually is</h3></div>
+        <div class="step-body">
+<p>Not a tiny VM. A <b>normal Linux process</b> with fences around it:</p><ul><li><b>Namespaces:</b> what it can <i>see</i> (its own filesystem, processes, network)</li><li><b>cgroups:</b> what it can <i>use</i> (CPU, memory limits)</li><li><b>Image:</b> a packaged filesystem with the app and its dependencies</li></ul><p>All containers share the host's kernel, so they start in milliseconds.</p><table class="table table-bordered trouble"><thead><tr><th>Year</th><th>Milestone</th></tr></thead><tbody><tr><td>1979</td><td><code>chroot</code>: change a process's root directory</td></tr><tr><td>2000</td><td>FreeBSD jails</td></tr><tr><td>2006-08</td><td>cgroups (started by Google engineers) and namespaces land in Linux; LXC</td></tr><tr><td>2013</td><td><b>Docker</b> makes images easy to build, share, and run</td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><h3>New problem: thousands of containers</h3></div>
+        <div class="step-body">
+<p>Docker solved "run one container". Production asked:</p><ul><li>Which machine should this container run on?</li><li>It crashed at 3 AM. Who restarts it?</li><li>How do I roll out v2 without downtime? Scale to 50 copies?</li><li>How do containers find each other when IPs keep changing?</li></ul><p>Google had faced this for a decade, running everything in containers on its internal system <b>Borg</b>.</p><ul><li><b>2014:</b> Google announces <b>Kubernetes</b>, open source, built on Borg lessons</li><li><b>2015:</b> v1.0, donated to the new <b>Cloud Native Computing Foundation (CNCF)</b></li><li><b>Today:</b> the standard way to run containers, on every major cloud (GKE, EKS, AKS) and on your laptop</li></ul>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Hands-on lab</h2>
       <div class="step">
         <div class="step-head"><div class="step-num">0</div><h3>Check your setup</h3></div>
         <div class="step-body">
