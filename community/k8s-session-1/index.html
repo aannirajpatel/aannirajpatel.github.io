@@ -144,7 +144,7 @@
       </div>
 
       <div class="links">
-        <a href="k8s-session-1-slides.pdf?v=4" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>Slides (PDF)</a>
+        <a href="k8s-session-1-slides.pdf?v=5" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>Slides (PDF)</a>
         <a href="../k8s-setup/"><i class="fas fa-tools"></i>Setup guide</a>
         <a href="hello.yaml" download><i class="fas fa-file-code"></i>hello.yaml</a>
         <a href="https://gdg.community.dev/gdg-chapel-hill/" target="_blank" rel="noopener"><i class="fas fa-calendar-alt"></i>Next: Session 2, Sat Dec 12</a>
@@ -192,6 +192,12 @@ kubectl cluster-info</code></pre></div><div class="callout expect"><i class="fas
         <div class="step-body">
 <p>The "node" is <b>not a VM</b>. It is a <b>Docker container</b> (image <code>kindest/node</code>) running a mini Linux with <code>containerd</code> + <code>kubelet</code>. The control plane (<code>kube-apiserver</code>, <code>etcd</code>, scheduler, controller-manager) runs inside that <b>same</b> container, next to your Pods (a one-node cluster).</p><div class="codebox"><pre><code>docker ps --format '{{.Names}}  {{.Image}}  {{.Ports}}'
 kubectl get pods -n kube-system</code></pre></div><div class="callout expect"><i class="fas fa-check-circle"></i>A container named <code>k8s-learning-control-plane</code> with a port like <code>127.0.0.1:&lt;port&gt;-&gt;6443/tcp</code>: that is how <code>kubectl</code> on your laptop reaches the API server.</div><div class="callout tip"><i class="fas fa-lightbulb"></i>On Windows, Docker itself runs inside the WSL 2 VM.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">i</div><h3>Who does what inside the cluster</h3></div>
+        <div class="step-body">
+<table class="table table-bordered trouble"><thead><tr><th></th><th>Part</th><th>Job (plain terms)</th></tr></thead><tbody><tr><td><b>Control plane</b><br>(the brain)</td><td><code>kube-apiserver</code></td><td>The <b>front door</b>. Every <code>kubectl</code> command, and every other part, talks only to it. Checks who you are, then saves what you asked for.</td></tr><tr><td></td><td><code>etcd</code></td><td>The <b>database</b> of the cluster: what you want (desired state) and what exists.</td></tr><tr><td></td><td>scheduler</td><td>Picks <b>which node</b> a new Pod should run on.</td></tr><tr><td></td><td>controller-manager</td><td><b>Fix-it loops</b>: "want 3 Pods, see 2, create 1". This is what makes self-healing work.</td></tr><tr><td><b>Node</b><br>(the hands)</td><td><code>kubelet</code></td><td>The <b>agent on each node</b>. Asks the API server "which Pods are mine?", starts and stops them, reports health.</td></tr><tr><td></td><td><code>containerd</code></td><td>The <b>container runtime</b>: pulls images and actually runs the containers.</td></tr></tbody></table><p><b>One command, end to end:</b> <code>kubectl create deployment</code> &rarr; apiserver saves it in etcd &rarr; controller creates a Pod &rarr; scheduler picks a node &rarr; kubelet tells containerd to start it.</p><div class="callout tip"><i class="fas fa-lightbulb"></i>In kind all of these run in one container. In a real cluster the control plane runs on its own machines and every worker node runs a kubelet. The <code>kube-system</code> Pods you listed above are these parts.</div>
         </div>
       </div>
       <div class="step">
