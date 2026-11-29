@@ -144,7 +144,7 @@
       </div>
 
       <div class="links">
-        <a href="k8s-session-1-slides.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>Slides (PDF)</a>
+        <a href="k8s-session-1-slides.pdf?v=4" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>Slides (PDF)</a>
         <a href="../k8s-setup/"><i class="fas fa-tools"></i>Setup guide</a>
         <a href="hello.yaml" download><i class="fas fa-file-code"></i>hello.yaml</a>
         <a href="https://gdg.community.dev/gdg-chapel-hill/" target="_blank" rel="noopener"><i class="fas fa-calendar-alt"></i>Next: Session 2, Sat Dec 12</a>
@@ -160,7 +160,7 @@
       <div class="step">
         <div class="step-head"><h3>What a container actually is</h3></div>
         <div class="step-body">
-<p>Not a tiny VM. A <b>normal Linux process</b> with fences around it:</p><ul><li><b>Namespaces:</b> what it can <i>see</i> (its own filesystem, processes, network)</li><li><b>cgroups:</b> what it can <i>use</i> (CPU, memory limits)</li><li><b>Image:</b> a packaged filesystem with the app and its dependencies</li></ul><p>All containers share the host's kernel, so they start in milliseconds.</p><table class="table table-bordered trouble"><thead><tr><th>Year</th><th>Milestone</th></tr></thead><tbody><tr><td>1979</td><td><code>chroot</code>: change a process's root directory</td></tr><tr><td>2000</td><td>FreeBSD jails</td></tr><tr><td>2006-08</td><td>cgroups (started by Google engineers) and namespaces land in Linux; LXC</td></tr><tr><td>2013</td><td><b>Docker</b> makes images easy to build, share, and run</td></tr></tbody></table>
+<p>Not a tiny VM. A <b>normal Linux process</b> with fences around it:</p><ul><li><b>Namespaces:</b> what it can <i>see</i> (its own filesystem, processes, network)</li><li><b>cgroups:</b> what it can <i>use</i> (CPU, memory limits)</li><li><b>Image:</b> a packaged filesystem with the app and its dependencies</li></ul><p>All containers share the host's kernel, so they start in milliseconds.</p><p>Containers were not invented in 2013. The fences came one at a time:</p><table class="table table-bordered trouble"><thead><tr><th>Year</th><th>What appeared</th><th>Why it mattered</th></tr></thead><tbody><tr><td>1979</td><td><code>chroot</code> (Unix)</td><td>Gives a process its own top folder <code>/</code>, so it can't see the rest of your files. The first fence, files only.</td></tr><tr><td>2000</td><td>Jails (FreeBSD, a Unix cousin of Linux)</td><td>Fences files <b>and</b> processes, users, network. Proved the idea, just not on Linux.</td></tr><tr><td>2006-08</td><td>cgroups + namespaces in Linux</td><td>The same fences built into Linux. cgroups was started by Google engineers.</td></tr><tr><td>2013</td><td><b>Docker</b></td><td>Wraps it all in easy images: build, share, run.</td></tr></tbody></table>
         </div>
       </div>
       <div class="step">
