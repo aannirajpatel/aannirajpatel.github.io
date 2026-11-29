@@ -168,6 +168,29 @@ kubectl cluster-info</code></pre></div><div class="callout expect"><i class="fas
         </div>
       </div>
       <div class="step">
+        <div class="step-head"><div class="step-num">1b</div><h3>What did kind actually build?</h3></div>
+        <div class="step-body">
+<p>The "node" is <b>not a VM</b>. It is a <b>Docker container</b> (image <code>kindest/node</code>) running a mini Linux with <code>containerd</code> + <code>kubelet</code>. The control plane (<code>kube-apiserver</code>, <code>etcd</code>, scheduler, controller-manager) runs inside that <b>same</b> container, next to your Pods (a one-node cluster).</p><div class="codebox"><pre><code>docker ps --format '{{.Names}}  {{.Image}}  {{.Ports}}'
+kubectl get pods -n kube-system</code></pre></div><div class="callout expect"><i class="fas fa-check-circle"></i>A container named <code>k8s-learning-control-plane</code> with a port like <code>127.0.0.1:&lt;port&gt;-&gt;6443/tcp</code>: that is how <code>kubectl</code> on your laptop reaches the API server.</div><div class="callout tip"><i class="fas fa-lightbulb"></i>On Windows, Docker itself runs inside the WSL 2 VM.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">1c</div><h3>How does kubectl find the cluster? kubeconfig</h3></div>
+        <div class="step-body">
+<p>kind wrote the connection info into your <b>kubeconfig</b>:</p><ul><li>Default file: <code>~/.kube/config</code></li><li>Override: the <code>KUBECONFIG</code> env var (a <code>:</code>-separated list gets merged)</li><li>Or per command: <code>kubectl --kubeconfig &lt;file&gt;</code></li></ul><table class="table table-bordered trouble"><thead><tr><th>Section</th><th>Holds</th></tr></thead><tbody><tr><td><code>clusters</code></td><td>API server URL + CA certificate</td></tr><tr><td><code>users</code></td><td>credentials (client cert/key, token, or exec plugin)</td></tr><tr><td><code>contexts</code></td><td>a named pair <b>cluster + user</b> (+ optional default namespace)</td></tr><tr><td><code>current-context</code></td><td>which context kubectl uses right now</td></tr></tbody></table>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">1d</div><h3>Contexts: switching clusters safely</h3></div>
+        <div class="step-body">
+<p>A <b>context</b> = "talk to <i>this</i> cluster, as <i>this</i> user, in <i>this</i> namespace".</p><div class="codebox"><pre><code>kubectl config current-context
+kubectl config get-contexts
+kubectl config view --minify
+kubectl config use-context &lt;name&gt;
+kubectl config set-context --current --namespace=dev</code></pre></div><p>kind names it <code>kind-&lt;cluster-name&gt;</code> (here <code>kind-k8s-learning</code>); <code>kind delete cluster</code> removes it. <code>get-contexts</code> marks the current one with <code>*</code>; <code>view --minify</code> shows just the current one, secrets redacted.</p><div class="callout tip"><i class="fas fa-lightbulb"></i><b>Habit:</b> check <code>current-context</code> before running anything destructive. Work and personal clusters live in the same file.</div>
+        </div>
+      </div>
+      <div class="step">
         <div class="step-head"><div class="step-num">2</div><h3>Deployment and Pods</h3></div>
         <div class="step-body">
 <div class="codebox"><pre><code>kubectl create deployment hello --image=nginx:1.27
