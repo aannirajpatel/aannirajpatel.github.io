@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google tag (gtag.js) - Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X4N84SSXZE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-X4N84SSXZE');
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../fa/css/all.min.css" />
+  <link rel="stylesheet" href="../../css/styles.min.css" />
+  <script src="../../js/theme.js"></script>
+  <link rel="stylesheet" href="../../css/site.css" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description"
+    content="Slides, commands and files for GDG Chapel Hill's Kubernetes Learning Series, Session 1: your first cluster and first deployment." />
+  <meta property="og:title" content="Kubernetes Session 1: Follow Along - GDG Chapel Hill">
+  <meta property="og:site_name" content="Aan Patel">
+  <meta property="og:url" content="https://www.aanpatel.tech/community/k8s-session-1/">
+  <meta property="og:description"
+    content="Slides, commands and files for Kubernetes Session 1.">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="aanpatel99" />
+  <meta name="twitter:title" content="Kubernetes Session 1: Follow Along - GDG Chapel Hill" />
+  <title>Kubernetes Session 1: Follow Along - GDG Chapel Hill</title>
+  <style>
+    .guide { max-width: 860px; margin: 0 auto; padding: 0 12px 24px; }
+    .guide .intro { color: #1f2430; display: flex; gap: 14px; align-items: flex-start; background: #eef4ff; border: 1px solid #cddcff;
+      border-left: 5px solid #4285f4; border-radius: 8px; padding: 14px 18px; margin-bottom: 22px; }
+    .guide .intro i { color: #4285f4; font-size: 1.6rem; margin-top: 2px; }
+    .guide .intro p { margin: 0; }
+
+    /* OS tabs */
+    .os-label { font-weight: 700; margin-bottom: 8px; }
+    .os-tabs { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+    .os-tab { flex: 1 1 0; min-width: 130px; display: flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 14px; font-weight: 700; font-size: 1.05rem; cursor: pointer; background: var(--surface,#fff); color: var(--text,#333);
+      border: 2px solid var(--border,#e3e6ea); border-radius: 10px; transition: all .15s; }
+    .os-tab i { font-size: 1.3rem; }
+    .os-tab:hover { border-color: var(--accent,#b8c4d6); background: var(--surface-2,#f7f9fc); }
+    .os-tab.active { color: #fff; border-color: transparent; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+    .os-tab[data-os="windows"].active { background: #0078d4; }
+    .os-tab[data-os="macos"].active { background: #444; }
+    .os-tab[data-os="linux"].active { background: #e95420; }
+    .os-tab:focus { outline: 3px solid rgba(66,133,244,.45); outline-offset: 2px; }
+    .js .os-panel { display: none; }
+    .js .os-panel.active { display: block; }
+    .os-detect { font-size: .85rem; color: var(--muted,#6c757d); margin: -12px 0 18px; }
+
+    .step { border: 1px solid var(--border,#e3e6ea); border-radius: 10px; margin-bottom: 22px; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.05); background: var(--surface,#fff); }
+    .step-head { display: flex; align-items: center; gap: 14px; padding: 12px 18px; background: var(--surface-2,#f7f8fa);
+      border-bottom: 1px solid var(--border,#e3e6ea); }
+    .step-head h3 { margin: 0; font-size: 1.25rem; }
+    .step-num { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; }
+    .os-panel .step:nth-of-type(4n+1) .step-num { background: #4285f4; }
+    .os-panel .step:nth-of-type(4n+2) .step-num { background: #ea4335; }
+    .os-panel .step:nth-of-type(4n+3) .step-num { background: #f9ab00; }
+    .os-panel .step:nth-of-type(4n+4) .step-num { background: #34a853; }
+    .step-body { padding: 16px 20px 6px; }
+    .step-body p, .step-body ul { margin-bottom: 14px; }
+    .codebox { position: relative; margin: 6px 0 16px; }
+    .codebox pre { background: #0e1116; color: #e6edf3; border-radius: 8px; padding: 14px 64px 14px 16px; margin: 0;
+      font-size: .9rem; line-height: 1.5; overflow-x: auto; }
+    .codebox pre code { color: inherit; background: none; padding: 0; font-size: inherit; }
+    .codebox .prompt { color: #7d8590; user-select: none; }
+    .copy-btn { position: absolute; top: 8px; right: 8px; border: 1px solid #30363d; background: #21262d; color: #c9d1d9;
+      font-size: .75rem; border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+    .copy-btn:hover { background: #30363d; }
+    .callout { color: #1f2430; border-radius: 8px; padding: 10px 14px; margin: 4px 0 16px; font-size: .95rem; }
+    .callout.expect { background: #e9f7ee; border: 1px solid #b9e3c6; }
+    .callout.tip { background: #fff8e1; border: 1px solid #f3dd9a; }
+    .callout i { margin-right: 6px; }
+    .guide code { background: var(--surface-2,#f1f3f5); color: #c7254e; padding: 1px 6px; border-radius: 4px; font-size: .88em; }
+    .trouble th { background: var(--surface-2,#f7f8fa); }
+    .trouble td { vertical-align: top; }
+    .js .trouble tr[data-os]:not(.show) { display: none; }
+    .cta { text-align: center; margin: 28px 0 8px; }
+      .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 26px; }
+    .links a { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border: 2px solid var(--border,#e3e6ea);
+      border-radius: 10px; font-weight: 700; text-decoration: none; background: var(--surface,#fff); color: var(--text,#333); }
+    .links a:hover { border-color: #4285f4; }
+    .links i { font-size: 1.3rem; color: #4285f4; }
+    .step:nth-of-type(4n+1) .step-num { background: #4285f4; }
+    .step:nth-of-type(4n+2) .step-num { background: #ea4335; }
+    .step:nth-of-type(4n+3) .step-num { background: #f9ab00; }
+    .step:nth-of-type(4n+4) .step-num { background: #34a853; }
+  </style>
+</head>
+
+<body class="site">
+  <header id="header">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <a class="navbar-brand gf-cairo" href="../../"><img src="../../res/nav-logo.png" height="28" width="70"
+          alt="Aan Patel's website logo" /></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item"><a class="nav-link" href="../../" id="nav-about">About Me</a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-projects" href="../../projects/">Projects</a></li>
+          <li class="nav-item active"><a class="nav-link" id="nav-community" href="../">Community<span
+                class="sr-only">(current)</span></a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-resume" href="../../res/resume.pdf"
+              target="_blank">Resume</a></li>
+        </ul>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" data-theme-choice="auto" aria-pressed="true" aria-label="Auto (match system)" title="Auto (match system)"><i class="fas fa-adjust"></i></button>
+        <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light" title="Light"><i class="fas fa-sun"></i></button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><i class="fas fa-moon"></i></button>
+      </div>
+      </div>
+    </nav>
+  </header>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Kubernetes Session 1: Follow Along</h1>
+      <p>GDG Chapel Hill Kubernetes Learning Series &middot; Your First Cluster and First Deployment</p>
+    </div>
+  </section>
+  <section class="container-fluid">
+    <div class="guide">
+
+      <div class="intro">
+        <i class="fas fa-bookmark"></i>
+        <p><b>Keep this tab open during the session.</b> Copy commands from here. Stuck? Type <code>STUCK</code> and the step number in the event chat.</p>
+      </div>
+
+      <div class="links">
+        <a href="k8s-session-1-slides.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>Slides (PDF)</a>
+        <a href="../k8s-setup/"><i class="fas fa-tools"></i>Setup guide</a>
+        <a href="hello.yaml" download><i class="fas fa-file-code"></i>hello.yaml</a>
+        <a href="https://gdg.community.dev/gdg-chapel-hill/" target="_blank" rel="noopener"><i class="fas fa-calendar-alt"></i>Next: Session 2, Sat Dec 12</a>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><div class="step-num">0</div><h3>Check your setup</h3></div>
+        <div class="step-body">
+<div class="codebox"><pre><code>docker ps
+kubectl version --client
+kind version</code></pre></div><p>Not working yet? Follow the <a href="../k8s-setup/">setup guide</a> and ask in the event chat.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">1</div><h3>Create the cluster</h3></div>
+        <div class="step-body">
+<div class="codebox"><pre><code>kind create cluster --name k8s-learning
+kubectl config current-context
+kubectl get nodes
+kubectl cluster-info</code></pre></div><div class="callout expect"><i class="fas fa-check-circle"></i>One node with STATUS <code>Ready</code>. The first run downloads an image, so it can take a few minutes.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">2</div><h3>Deployment and Pods</h3></div>
+        <div class="step-body">
+<div class="codebox"><pre><code>kubectl create deployment hello --image=nginx:1.27
+kubectl get deployments
+kubectl rollout status deployment/hello
+kubectl get pods -o wide
+kubectl describe pod -l app=hello
+kubectl get deployment,replicaset,pods</code></pre></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">3</div><h3>Service: reach your app</h3></div>
+        <div class="step-body">
+<div class="codebox"><pre><code>kubectl expose deployment hello --port=80 --target-port=80
+kubectl get service hello
+kubectl port-forward service/hello 8080:80</code></pre></div><p>Leave <code>port-forward</code> running. In a <b>second terminal</b>:</p><div class="codebox"><pre><code>curl http://localhost:8080</code></pre></div><div class="callout expect"><i class="fas fa-check-circle"></i>You see the nginx welcome page HTML.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">4</div><h3>Break it on purpose</h3></div>
+        <div class="step-body">
+<div class="codebox"><pre><code>kubectl get pods
+kubectl delete pod &lt;pod-name&gt;
+kubectl get pods -w</code></pre></div><p>Watch Kubernetes start a replacement Pod. Press <code>Ctrl+C</code> to stop watching.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">5</div><h3>Clean up</h3></div>
+        <div class="step-body">
+<div class="codebox"><pre><code>kubectl delete service hello
+kubectl delete deployment hello
+kubectl get all</code></pre></div><div class="callout tip"><i class="fas fa-lightbulb"></i>Keep your cluster for Session 2. To remove it completely: <code>kind delete cluster --name k8s-learning</code></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">+</div><h3>Stretch: the same app as a file</h3></div>
+        <div class="step-body">
+<p>Download <a href="hello.yaml" download>hello.yaml</a>, then:</p><div class="codebox"><pre><code>kubectl apply -f hello.yaml
+kubectl get deploy,pods,svc</code></pre></div><p>This is where Session 2 starts: desired state as YAML.</p>
+        </div>
+      </div>
+
+      <table class="table table-bordered trouble">
+        <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td><code>docker: command not found</code> in WSL</td><td>Docker Desktop &rarr; Settings &rarr; Resources &rarr; WSL Integration: turn on your distro.</td></tr>
+          <tr><td><code>kind</code> not found after install</td><td>Your tool manager (mise/asdf) is not activated in the shell you are using (bash vs zsh).</td></tr>
+          <tr><td>Pod not starting</td><td><code>kubectl describe pod -l app=hello</code> and <code>kubectl get events --sort-by=.metadata.creationTimestamp</code></td></tr>
+          <tr><td>Port 8080 already in use</td><td>Use another port: <code>kubectl port-forward service/hello 8081:80</code>, then curl 8081.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="container">
+      &copy; <span class="copy-year">2026</span> Aan Patel. All rights reserved.
+      <div class="socials">
+        <a href="https://www.github.com/aannirajpatel/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/aan-patel/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/channel/UCsz3D_V6qmdwv0z_GVxe4Fg" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="mailto:aanpatel.tech@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+  <script src="https://code.jquery.com/jquery-3.2.1.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+    integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+    crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
+    integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV"
+    crossorigin="anonymous"></script>
+  <script>
+    // ---- Copy buttons ----
+    document.querySelectorAll('.codebox').forEach(function (box) {
+      var btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.type = 'button';
+      btn.textContent = 'Copy';
+      btn.addEventListener('click', function () {
+        var clone = box.querySelector('code').cloneNode(true);
+        clone.querySelectorAll('.prompt').forEach(function (p) { p.remove(); });
+        var text = clone.textContent.trim();
+        function done() { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { btn.textContent = 'Press Ctrl+C'; });
+        } else { btn.textContent = 'Press Ctrl+C'; }
+      });
+      box.appendChild(btn);
+    });
+
+  </script>
+  <script>document.querySelectorAll('.copy-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
+</body>
+
+</html>
