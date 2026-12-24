@@ -27,29 +27,46 @@
   <link rel="stylesheet" href="../css/site.css" />
   <meta name="color-scheme" content="light dark" />
   <meta name="description"
-    content="I am Aan Patel. Software Engineer, Developer Community Leader, Tech Enthusiast. Welcome to my community page." />
+    content="Aan Patel, software engineer and community builder running GDG Chapel Hill. Talks, workshops, and community projects." />
   <meta property="og:title" content="Community Projects Initiative - Aan Patel">
   <meta property="og:site_name" content="Aan Patel">
   <meta property="og:url" content="https://www.aanpatel.tech/community/">
   <meta property="og:description"
-    content="I am Aan Patel. Software Engineer, Developer Community Leader, Tech Enthusiast. Welcome to my community page.">
+    content="Aan Patel, software engineer and community builder running GDG Chapel Hill. Talks, workshops, and community projects.">
   <meta property="og:type" content="profile">
-  <meta property="og:image" content="">
+  <meta property="og:image" content="https://www.aanpatel.tech/res/aanpatel-website-logo.png">
   <!-- TWITTER CARD -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="aanpatel99" />
   <meta name="twitter:title" content="Community Projects Initiative - Aan Patel" />
   <meta name="twitter:description"
-    content="I am Aan Patel. Software Engineer, Developer Community Leader, Tech Enthusiast. Welcome to my community page." />
-  <meta name="twitter:image" content="https://aanpatel.tech/res/aanpatel.png" />
+    content="Aan Patel, software engineer and community builder running GDG Chapel Hill. Talks, workshops, and community projects." />
+  <meta name="twitter:image" content="https://www.aanpatel.tech/res/aanpatel-website-logo.png" />
   <title>Community Projects Initiative - Aan Patel</title>
+  <link rel="canonical" href="https://www.aanpatel.tech/community/" />
+  <link rel="icon" href="../res/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
 </head>
 
 <body class="site">
   <header id="header">
     <nav class="navbar navbar-expand-lg navbar-dark">
-      <a class="navbar-brand gf-cairo" href="../"><img src="../res/nav-logo.png" height="28" width="70"
-          alt="Aan Patel's website logo" /></a>
+      <a class="navbar-brand gf-cairo" href="../" aria-label="Aan Patel home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 100" width="70" height="28" role="img" aria-label="ap: Aan Patel">
+          <title>ap: Aan Patel</title>
+          <style>
+            .cur { animation: ap-blink 1.5s steps(1, end) infinite; }
+            @keyframes ap-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.15; } }
+            @media (prefers-reduced-motion: reduce) { .cur { animation: none; opacity: 1; } }
+          </style>
+          <path d="M22 33L42 48L22 63" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M68 26C76 18 110 17 110 36V76"/>
+            <path d="M110 46H83A15 15 0 1 0 83 76H94C104 76 110 70 110 60"/>
+            <path d="M139 19V90"/>
+            <path d="M139 36C139 23 151 19 164 19C181 19 191 31 191 47.5C191 64 181 76 164 76C151 76 139 71 139 58"/>
+          </g>
+          <rect class="cur" x="204" y="69" width="26" height="10" rx="3" fill="#5b76ff"/>
+        </svg></a>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
         aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
@@ -68,7 +85,7 @@
                 class="sr-only">(current)</span></a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" id="nav-resume" href="../res/resume.pdf" target="_blank">Resume</a>
+            <a class="nav-link" id="nav-resume" href="../resume/">Resume</a>
           </li>
         </ul>
       <div class="theme-switch" role="group" aria-label="Color theme">
@@ -87,6 +104,48 @@
   </section>
   <section class="container-fluid">
     <div class="container">
+      <div id="k8s-learning-series">
+        <div class="row" id="k8s-session-2">
+          <div class="card m-2 w-100">
+            <div class="card-header">
+              🕒 December 12, 2026 | <b>Kubernetes Learning Series, Session 2: Desired State as YAML</b>
+            </div>
+            <div class="card-body">
+              <p class="card-text">
+                For the second hands-on session in GDG Chapel Hill's Kubernetes Learning Series, we moved from imperative commands
+                to declarative manifests. We walked through the four core fields of every YAML manifest (<code>apiVersion</code>,
+                <code>kind</code>, <code>metadata</code>, and <code>spec</code>), deployed an nginx <code>Deployment</code> with
+                <code>web.yaml</code> on a local <code>kind</code> cluster, and treated the file in git as the source of truth.
+              </p>
+              <a href="k8s-session-2/" class="btn btn-primary my-1 mr-2"><i class="fas fa-terminal"></i> Follow-along lab</a>
+              <a href="k8s-session-2/k8s-session-2-slides.pdf" target="_blank" rel="noopener" class="btn btn-dark my-1 mr-2"><i class="fas fa-file-pdf"></i> Slides (PDF)</a>
+              <a href="k8s-session-2/web.yaml" target="_blank" rel="noopener" class="btn btn-dark my-1 mr-2"><i class="fas fa-code"></i> web.yaml</a>
+              <a href="k8s-setup/" class="btn btn-dark my-1"><i class="fas fa-tools"></i> Setup guide</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" id="k8s-session-1">
+          <div class="card m-2 w-100">
+            <div class="card-header">
+              🕒 November 2026 | <b>Kubernetes Learning Series, Session 1: Your First Cluster and First Deployment</b>
+            </div>
+            <div class="card-body">
+              <p class="card-text">
+                Kicked off GDG Chapel Hill's hands-on Kubernetes Learning Series from first principles: why containers exist
+                (Linux namespaces, cgroups, and a brief timeline from <code>chroot</code> to Docker), how the control plane and
+                worker nodes fit together, and spinning up a local <code>kind</code> cluster to apply a first deployment with
+                <code>hello.yaml</code>.
+              </p>
+              <a href="k8s-session-1/" class="btn btn-primary my-1 mr-2"><i class="fas fa-terminal"></i> Follow-along lab</a>
+              <a href="k8s-session-1/k8s-session-1-slides.pdf" target="_blank" rel="noopener" class="btn btn-dark my-1 mr-2"><i class="fas fa-file-pdf"></i> Slides (PDF)</a>
+              <a href="k8s-session-1/hello.yaml" target="_blank" rel="noopener" class="btn btn-dark my-1 mr-2"><i class="fas fa-code"></i> hello.yaml</a>
+              <a href="k8s-setup/" class="btn btn-dark my-1"><i class="fas fa-tools"></i> Setup guide</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="row" id="applied-ai-2026">
         <div class="card m-2 w-100">
           <div class="card-header">
@@ -357,7 +416,7 @@
             <br>🙌 If you are interested in contributing to the projects that this community is undertaking, click
             here: <a target="_blank" class="btn btn-primary" href="https://tiny.cc/cpi-discord" rel="nofollow">Join
               our Discord!</a>
-            <br>👇 Please scroll down to read all about this initiative and the projects currently on hand!
+            <br>Below is an overview of the initiative and its projects.
             </p>
           </div>
         </div>
@@ -619,7 +678,7 @@
               <a href="https://www.linkedin.com/posts/aan-patel_gdgchapelhill-chapelhill-tarheels-activity-6697888690468880384-AtHz/"
                 target="_blank">video</a>
               describing this open-to-all learning-by-doing initiative at GDG Chapel Hill. Thank you for your interest
-              in collaborating with a worldwide community of developers joining forces to work on three exciting
+              in collaborating with a worldwide community of developers joining forces to work on three
               projects. Here is a brief description of the 3 projects we will be working on:
             </p>
             <p>
@@ -641,7 +700,7 @@
                 group.
               </li>
 
-              <li><b>PiVision</b>: This project aspires to pursue our computer vision initiative. An exciting fusion
+              <li><b>PiVision</b>: This project aspires to pursue our computer vision initiative. A combination
                 of
                 hardware and software, this project will have numerous use cases. If there are sufficient members
                 wanting to join this group we can possibly have two or more groups within this major group to activate
@@ -743,7 +802,7 @@
       }
     }
     console.log(
-      "Here's a gift for opening the console: patelaan13@gmail.com. Send code \"CONSOLEHERO\" in the email. I'll reach back ASAP! Join my team or make me join you, lets make cool stuff!"
+      'If you opened DevTools looking for the source: https://github.com/aannirajpatel/aannirajpatel.github.io'
     );
   </script>
   <script type="application/ld+json">

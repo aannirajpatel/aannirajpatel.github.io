@@ -19,7 +19,7 @@
     integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&family=Inter:wght@400;500;600;700;800&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
 
   <link rel="stylesheet" href="fa/css/all.min.css" />
@@ -29,31 +29,48 @@
   <link rel="stylesheet" href="css/site.css" />
   <!-- META DESC -->
   <meta name="description"
-    content="I am Aan Patel. Software Engineer, Developer Community Leader, Tech Enthusiast. I enjoy building impactful tech products. Areas of interest: App Development, IoT, Computer Vision, Robotics, & Tech Education." />
+    content="Aan Patel builds AI &amp; automation at Tanium and runs GDG Chapel Hill. He picks the tool after the problem, which is less common than it should be." />
   <!-- OPENGRAPH -->
-  <meta property="og:title" content="Aan Patel: Software Engineer, Developer Community Leader, Tech Enthusiast" />
+  <meta property="og:title" content="Aan Patel, software engineer" />
   <meta property="og:site_name" content="Aan Patel" />
   <meta property="og:url" content="https://www.aanpatel.tech/" />
   <meta property="og:description"
-    content="I am Aan Patel. Software Engineer, Developer Community Leader, Tech Enthusiast. I enjoy building impactful tech products. Areas of interest: App Development, IoT, Computer Vision, Robotics, & Tech Education." />
+    content="Aan Patel builds AI &amp; automation at Tanium and runs GDG Chapel Hill. He picks the tool after the problem, which is less common than it should be." />
   <meta property="og:type" content="profile" />
   <meta property="og:image" content="https://www.aanpatel.tech/res/aanpatel-website-logo.png" />
   <!-- TWITTER CARD -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="aanpatel99" />
-  <meta name="twitter:title" content="Aan Patel - Software Engineer, Tech Enthusiast, Developer Community Leader" />
+  <meta name="twitter:title" content="Aan Patel, software engineer" />
   <meta name="twitter:description"
-    content="I am Aan Patel. Software Engineer, Developer Community Leader, Tech Enthusiast. I enjoy building impactful tech products. Areas of interest: App Development, IoT, Computer Vision, Robotics, & Tech Education." />
-  <meta name="twitter:image" content="https://aanpatel.tech/res/aanpatel-website-logo.png" />
+    content="Aan Patel builds AI &amp; automation at Tanium and runs GDG Chapel Hill. He picks the tool after the problem, which is less common than it should be." />
+  <meta name="twitter:image" content="https://www.aanpatel.tech/res/aanpatel-website-logo.png" />
 
-  <title>Aan Patel - Software Engineer, Community Leader, Tech Enthusiast</title>
+  <title>Aan Patel · Software Engineer</title>
+  <link rel="canonical" href="https://www.aanpatel.tech/" />
+  <link rel="icon" href="res/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
 </head>
 
 <body id="body" class="site home">
   <header id="header">
     <nav class="navbar navbar-expand-lg navbar-dark">
-      <a class="navbar-brand gf-cairo" href="./"><img src="res/nav-logo.png" height="28" width="70"
-          alt="Aan Patel's website logo" /></a>
+      <a class="navbar-brand gf-cairo" href="./" aria-label="Aan Patel home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 100" width="70" height="28" role="img" aria-label="ap: Aan Patel">
+          <title>ap: Aan Patel</title>
+          <style>
+            .cur { animation: ap-blink 1.5s steps(1, end) infinite; }
+            @keyframes ap-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.15; } }
+            @media (prefers-reduced-motion: reduce) { .cur { animation: none; opacity: 1; } }
+          </style>
+          <path d="M22 33L42 48L22 63" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M68 26C76 18 110 17 110 36V76"/>
+            <path d="M110 46H83A15 15 0 1 0 83 76H94C104 76 110 70 110 60"/>
+            <path d="M139 19V90"/>
+            <path d="M139 36C139 23 151 19 164 19C181 19 191 31 191 47.5C191 64 181 76 164 76C151 76 139 71 139 58"/>
+          </g>
+          <rect class="cur" x="204" y="69" width="26" height="10" rx="3" fill="#5b76ff"/>
+        </svg></a>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
         aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
@@ -71,7 +88,7 @@
             <a class="nav-link" id="nav-community" href="./community/">Community</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" id="nav-resume" href="./res/resume.pdf" target="_blank">Resume</a>
+            <a class="nav-link" id="nav-resume" href="./resume/">Resume</a>
           </li>
         </ul>
       <div class="theme-switch" role="group" aria-label="Color theme">
@@ -89,19 +106,21 @@
       <div class="container">
         <div class="hero-grid">
           <div>
-            <span class="kicker"><span class="dot"></span>Senior Software Engineer at Tanium &middot; MS CS at UT Austin</span>
-            <h1>Hi, I'm <span class="grad">Aan Patel</span></h1>
-            <div class="tagline" aria-live="off">I love <span class="typed" id="typed">Web Development</span><span class="caret"></span></div>
-            <noscript>
-              <div class="tagline">I love App Development, Web Development, Computer Vision, IoT, AI &amp; Robotics, and Tech Education.</div>
-            </noscript>
+            <span class="kicker mono"><span class="dot"></span>Senior Software Engineer &middot; AI &amp; Automation at Tanium</span>
+            <h1>Aan Patel</h1>
+            <p class="reach" aria-live="off">
+              For <span class="reach-p" id="reach-p">a fleet of services and a team to run them</span>,<br class="d-none d-md-inline" />
+              I reach for <span class="reach-t" id="reach-t">Kubernetes</span>.
+            </p>
             <p class="lede">
-              I build impactful software and grow developer communities. I dedicate my time to uncovering real-world
-              problems and solving them with the latest software technologies.
+              I build for the constraints in front of me, not the latest trend. On Tanium's AI platform team,
+              I lead the pod behind our inference gateway: 40+ models across AWS, Azure, and GCP, deployed globally
+              including US Gov. Outside work, I run GDG Chapel Hill, hosting practical talks and hands-on workshops
+              on AI and distributed systems.
             </p>
             <div class="cta-row">
               <a class="btn-pill primary" href="./projects/"><i class="fas fa-rocket"></i> View my projects</a>
-              <a class="btn-pill ghost" href="./res/resume.pdf" target="_blank"><i class="fas fa-file-alt"></i> Resume</a>
+              <a class="btn-pill ghost" href="./resume/"><i class="fas fa-file-alt"></i> Resume</a>
               <a class="btn-pill ghost" href="./community/"><i class="fas fa-users"></i> Community</a>
             </div>
             <div class="socials">
@@ -117,30 +136,30 @@
         </div>
 
         <div class="highlights">
-          <div class="hl"><img src="res/Tanium.svg" alt="" /><div><b>Senior Software Engineer</b><span>Tanium &middot; AI Automation</span></div></div>
-          <div class="hl"><img src="res/UTAustin.svg" alt="" /><div><b>MS in Computer Science</b><span>UT Austin &middot; Distributed Systems, ML</span></div></div>
-          <div class="hl"><img src="res/GDG.svg" alt="" /><div><b>GDG Chapel Hill</b><span>Founder &amp; organizer</span></div></div>
-          <div class="hl"><img src="res/UNC.svg" alt="" /><div><b>B.S. Computer Science</b><span>UNC-Chapel Hill &middot; Highest Distinction</span></div></div>
+          <a class="hl" href="https://www.tanium.com" target="_blank" rel="noopener"><img src="res/Tanium.svg" alt="" /><div><b>Senior Software Engineer</b><span>Tanium&nbsp;&middot; AI &amp; Automation</span></div></a>
+          <a class="hl" href="https://www.cs.utexas.edu" target="_blank" rel="noopener"><img src="res/UTAustin.svg" alt="" /><div><b>MS in Computer Science</b><span>UT Austin&nbsp;&middot; <em class="wip" title="Currently enrolled">in progress</em></span></div></a>
+          <a class="hl" href="https://gdg.community.dev/gdg-chapel-hill/" target="_blank" rel="noopener"><img src="res/GDG.svg" alt="" /><div><b>GDG Chapel Hill</b><span>Founder &amp; organizer</span></div></a>
+          <a class="hl" href="https://cs.unc.edu" target="_blank" rel="noopener"><img src="res/UNC.svg" alt="" /><div><b>B.S. Computer Science</b><span>UNC-Chapel Hill&nbsp;&middot; Highest Distinction</span></div></a>
         </div>
       </div>
     </section>
 
-    <!-- ================= ABOUT ================= -->
+    <!-- ================= NOTES ================= -->
     <section class="sec" id="about-pg">
       <div class="container">
-        <h2 class="sec-title reveal">About me</h2>
-        <p class="sec-sub reveal">What drives the work.</p>
-        <div class="about-grid">
-          <div class="about-card reveal"><span class="ic">👨‍💻</span><h3>Tech enthusiast</h3>
-            <p>I'm a tech enthusiast with a keen interest in software technologies. My passion for problem-solving and improving people's lives drives me to always look for innovative and impactful solutions.</p></div>
-          <div class="about-card reveal"><span class="ic">💡</span><h3>Bleeding edge</h3>
-            <p>I believe the next big breakthrough often comes from the bleeding edge of technology, and I long to be part of it. I dedicate my time to uncovering and addressing real-world problems that require the latest software technologies.</p></div>
-          <div class="about-card reveal"><span class="ic">🌐</span><h3>Always exploring</h3>
-            <p>My ongoing exploration of new tech landscapes sharpens my skills and allows me to contribute fresh solutions in our fast-paced digital world.</p></div>
-          <div class="about-card half reveal"><span class="ic">💼</span><h3>Entrepreneurial mindset</h3>
-            <p>I'm committed to cultivating an entrepreneurial mindset throughout my software development journey, focusing on maximizing impact.</p></div>
-          <div class="about-card half reveal"><span class="ic">🚀</span><h3>User-first, always</h3>
-            <p>I consistently prioritize understanding and empathizing with users, effectively defining problems, articulating solutions, actively seeking and incorporating user feedback, and proactively identifying and capitalizing on promising opportunities.</p></div>
+        <h2 class="sec-title reveal">Working notes</h2>
+        <p class="sec-sub reveal">A few habits from building software and running meetups.</p>
+        <div class="about-grid notes">
+          <div class="about-card note reveal"><span class="n mono">01</span><h3>Agree on the problem before the tech.</h3>
+            <p>A lot of over-engineering happens when people pick the tech before they understand the requirements. I write the requirements down first.</p></div>
+          <div class="about-card note reveal"><span class="n mono">02</span><h3>Stick with boring tools.</h3>
+            <p>A cron job, a queue, and a clear database schema are usually still running years later. I'm wary of switching off proven tech on a whim. I move on when a tool stops fitting the job, not just because something newer came out.</p></div>
+          <div class="about-card note reveal"><span class="n mono">03</span><h3>AI has to earn its place.</h3>
+            <p>Working on AI &amp; automation makes you picky about where it belongs. Before adding a model, I mostly care about how often it can be wrong and what happens when it is.</p></div>
+          <div class="about-card note half reveal"><span class="n mono">04</span><h3>Teaching exposes gaps.</h3>
+            <p>If I can't explain a topic clearly to a room in an hour, I probably don't know it well enough yet. Running workshops is how I keep myself honest.</p></div>
+          <div class="about-card note half reveal"><span class="n mono">05</span><h3>Building community takes consistency.</h3>
+            <p>I started GDG Chapel Hill in 2019 because there wasn't much of a developer meetup scene outside campus. Hosting one good event is straightforward; keeping it going every month for years is the real work.</p></div>
         </div>
       </div>
     </section>
@@ -149,7 +168,7 @@
     <section class="sec" id="timeline">
       <div class="container">
         <h2 class="sec-title reveal">Experience &amp; education</h2>
-        <p class="sec-sub reveal">The path so far, newest first.</p>
+        <p class="sec-sub reveal">Newest first, like most log views should.</p>
         <div class="filters" role="group" aria-label="Filter timeline">
           <button class="chip on" data-filter="all" type="button">All</button>
           <button class="chip" data-filter="work" type="button">Work</button>
@@ -162,61 +181,61 @@
             <div class="logo"><img src="./res/Tanium.svg" alt="Tanium" /></div>
             <div class="tl-body"><div class="tl-meta"><span class="date">July 2026</span><span class="tag">Work</span></div>
               <h4>Senior Software Engineer</h4>
-              <p class="clamp">Promoted to Senior Software Engineer at Tanium, working on the AI Automation team.</p></div></div></article>
+              <p class="clamp">Promoted to Senior Software Engineer at <a href="https://www.tanium.com" target="_blank" rel="noopener">Tanium</a>, working on the AI &amp; Automation team.</p></div></div></article>
 
           <article class="tl-item reveal" data-cat="work"><div class="tl-card">
             <div class="logo"><img src="./res/Tanium.svg" alt="Tanium" /></div>
             <div class="tl-body"><div class="tl-meta"><span class="date">January 2025</span><span class="tag">Work</span></div>
               <h4>Joined Tanium</h4>
-              <p class="clamp">Joined Tanium as a Software Engineer on the AI Automation team.</p></div></div></article>
+              <p class="clamp">Joined <a href="https://www.tanium.com" target="_blank" rel="noopener">Tanium</a> as a Software Engineer on the AI &amp; Automation team.</p></div></div></article>
 
           <article class="tl-item reveal" data-cat="edu"><div class="tl-card">
             <div class="logo"><img src="./res/UTAustin.svg" alt="UT Austin" /></div>
             <div class="tl-body"><div class="tl-meta"><span class="date">January 2025</span><span class="tag">Education</span></div>
               <h4>Started my Master's at UT Austin</h4>
-              <p class="clamp">Started a Master of Science in Computer Science at the University of Texas at Austin, focused on Distributed Systems, Machine Learning, and modern systems.</p></div></div></article>
+              <p class="clamp">Started a Master of Science in <a href="https://www.cs.utexas.edu" target="_blank" rel="noopener">Computer Science at the University of Texas at Austin</a>, focused on Distributed Systems, Machine Learning, and modern systems. Still in progress, alongside work at <a href="https://www.tanium.com" target="_blank" rel="noopener">Tanium</a>.</p></div></div></article>
 
           <article class="tl-item reveal" data-cat="work"><div class="tl-card">
             <div class="logo"><img src="./res/Citrix.svg" alt="Citrix" /></div>
             <div class="tl-body"><div class="tl-meta"><span class="date">January 2022</span><span class="tag">Work</span></div>
               <h4>Software Engineer at Citrix</h4>
-              <p class="clamp">I joined Citrix the first Monday of 2022, right after graduating mid-December in 2021. I have always wanted to write code as a professional Software Engineer, and Citrix has given me the opportunity to do this work alongside some extremely talented and motivated people. I keep improving and learning something new every single day!</p></div></div></article>
+              <p class="clamp">I joined <a href="https://www.citrix.com" target="_blank" rel="noopener">Citrix</a> the first Monday of 2022, right after graduating mid-December in 2021, working on Citrix Workspace alongside a strong team.</p></div></div></article>
 
           <article class="tl-item reveal" data-cat="edu"><div class="tl-card">
             <div class="logo"><img src="./res/UNC.svg" alt="UNC-Chapel Hill" /></div>
             <div class="tl-body"><div class="tl-meta"><span class="date">December 2021</span><span class="tag">Education</span></div>
               <h4>👨🏽‍🎓 Graduated with Highest Distinction</h4>
-              <p class="clamp">I graduated with a degree in Computer Science along with a minor in Entrepreneurship. Not only have I gained cutting-edge technical knowledge and connected with world-class professors in the fields of Computer Science and Entrepreneurship, I am also forever grateful to this university for my education in the liberal arts - it has been nothing short of an eye-opening experience, and has given me an entirely new way to perceive the world.</p></div></div></article>
+              <p class="clamp">Majored in <a href="https://cs.unc.edu" target="_blank" rel="noopener">Computer Science</a> with a minor in Entrepreneurship. The liberal arts coursework ended up shaping how I think about problems just as much as the CS classes did.</p></div></div></article>
 
           <article class="tl-item reveal" data-cat="work"><div class="tl-card">
             <div class="logo"><img src="./res/Citrix.svg" alt="Citrix" /></div>
             <div class="tl-body"><div class="tl-meta"><span class="date">May 2021</span><span class="tag">Work</span></div>
               <h4>Software Development Intern at Citrix</h4>
-              <p class="clamp">This summer internship gave me a taste of what professional software development looks like. I worked with cutting-edge technologies like Helm and Kubernetes, Terraform, Jenkins, Hashicorp Vault, React and TypeScript, .NET Core, Microsoft Azure, and Splunk. By the end of this stint, I had developed an end-to-end proof-of-concept feature for the company with an expected 25,000+ monthly active users by writing backend integrations with third-party SaaS cloud storage APIs (Google Drive and OneDrive/SharePoint Online), an aggregation microservice, and UI code to display a unified list of recent files within the flagship Citrix Workspace product.</p></div></div></article>
+              <p class="clamp">This summer internship gave me a taste of what professional software development looks like. I worked with Helm, Kubernetes, Terraform, Jenkins, HashiCorp Vault, React, TypeScript, .NET Core, Azure, and Splunk. By the end of this stint, I had developed an end-to-end proof-of-concept feature for the company with an expected 25,000+ monthly active users by writing backend integrations with third-party SaaS cloud storage APIs (Google Drive and OneDrive/SharePoint Online), an aggregation microservice, and UI code to display a unified list of recent files within the flagship Citrix Workspace product.</p></div></div></article>
 
           <article class="tl-item reveal" data-cat="edu"><div class="tl-card">
             <div class="logo"><img src="./res/Shuford.svg" alt="Shuford Program" /></div>
-            <div class="tl-body"><div class="tl-meta"><span class="date">Nov 2020</span><span class="tag">Education</span></div>
+            <div class="tl-body"><div class="tl-meta"><span class="date">November 2020</span><span class="tag">Education</span></div>
               <h4>Joined the Shuford Program</h4>
-              <p class="clamp">I applied for, and got accepted into the highly selective <a href="https://shuford.unc.edu/about/misson/" target="_blank" rel="noopener">Shuford Program</a> for a Minor in Entrepreneurship at UNC-Chapel Hill! According to UNC, it is the only undergraduate entrepreneurship program in the country that is housed within a College of Arts and Sciences, which allows a diversity of thought and perspectives from many different majors across the College.</p></div></div></article>
+              <p class="clamp">Accepted into the <a href="https://shuford.unc.edu/about/misson/" target="_blank" rel="noopener">Shuford Program</a> for a Minor in Entrepreneurship at UNC-Chapel Hill. According to UNC, it is the only undergraduate entrepreneurship program in the country that is housed within a College of Arts and Sciences, which allows a diversity of thought and perspectives from many different majors across the College.</p></div></div></article>
 
           <article class="tl-item reveal" data-cat="work"><div class="tl-card">
             <div class="logo"><img src="./res/IDTECH.svg" alt="iD Tech" /></div>
-            <div class="tl-body"><div class="tl-meta"><span class="date">Jun 2020</span><span class="tag">Work</span></div>
+            <div class="tl-body"><div class="tl-meta"><span class="date">June 2020</span><span class="tag">Work</span></div>
               <h4>Virtual Tech Camp Instructor</h4>
-              <p class="clamp">I interned as an online instructor at iD Tech Camps for two months, where I provided top-notch STEM education by teaching Java, Minecraft Modding, Python for Data Science, and C++.</p></div></div></article>
+              <p class="clamp">Spent two months as an online instructor at <a href="https://www.idtech.com" target="_blank" rel="noopener">iD Tech Camps</a>, teaching Java, Minecraft Modding, Python for Data Science, and C++.</p></div></div></article>
 
           <article class="tl-item reveal" data-cat="community"><div class="tl-card">
             <div class="logo"><img src="./res/GDG.svg" alt="GDG" /></div>
-            <div class="tl-body"><div class="tl-meta"><span class="date">Nov 2019</span><span class="tag">Community</span></div>
+            <div class="tl-body"><div class="tl-meta"><span class="date">November 2019</span><span class="tag">Community</span></div>
               <h4>Started GDG Chapel Hill</h4>
-              <p class="clamp">When I came to Chapel Hill, I found that there were very few avenues outside of UNC's campus to connect with the developer community. I figured there will be many people in Chapel Hill wanting a community experience like many cities with big tech companies do - regular events on the latest and greatest tech tools, a supportive environment where people help boost each other's careers, the list goes on! I found that <a href="https://developers.google.com" target="_blank" rel="noopener">Google Developers</a> had a global program for just that! In no time, I applied for the GDG program with a friend of mine, and got our chapter up and running!</p></div></div></article>
+              <p class="clamp">When I came to Chapel Hill, I found very few avenues outside of UNC's campus to connect with the developer community: regular talks, workshops, and a place to meet other engineers locally. I found that <a href="https://developers.google.com" target="_blank" rel="noopener">Google Developers</a> had a global program for just that. A friend and I applied to start a <a href="https://gdg.community.dev/gdg-chapel-hill/" target="_blank" rel="noopener">Google Developer Group chapter</a> and launched it in late 2019.</p></div></div></article>
 
           <article class="tl-item reveal" data-cat="edu"><div class="tl-card">
             <div class="logo"><img src="./res/UNC.svg" alt="UNC-Chapel Hill" /></div>
-            <div class="tl-body"><div class="tl-meta"><span class="date">Aug 2019</span><span class="tag">Education</span></div>
+            <div class="tl-body"><div class="tl-meta"><span class="date">August 2019</span><span class="tag">Education</span></div>
               <h4>Joined UNC-Chapel Hill</h4>
-              <p class="clamp">How can I miss the opportunity to study at one of the oldest Computer Science departments in the world? Filled with curiosity and ambition, I decided to transfer out from Vellore Institute of Technology (VIT) at Vellore, India to the University of North Carolina at Chapel Hill. I am extremely grateful to my family and the professors at VIT who encouraged and helped me in so many ways throughout this journey.</p></div></div></article>
+              <p class="clamp">Transferred from <a href="https://vit.ac.in" target="_blank" rel="noopener">Vellore Institute of Technology (VIT)</a> in India to study at one of the oldest <a href="https://cs.unc.edu" target="_blank" rel="noopener">Computer Science departments</a> in the US. Grateful to my family and VIT professors for backing the move.</p></div></div></article>
 
           <article class="tl-item reveal" data-cat="work"><div class="tl-card">
             <div class="logo"><img src="./res/GBC.png" alt="Global BizConnect" /></div>
@@ -228,23 +247,23 @@
             <div class="logo"><img src="res/ISA-Project.svg" alt="ISA-VIT Project Team" /></div>
             <div class="tl-body"><div class="tl-meta"><span class="date">July 2018</span><span class="tag">Community</span></div>
               <h4>Promoted to Project Team</h4>
-              <p class="clamp">In my sophomore year at VIT university, I was promoted to be a part of the project team at the ISA-VIT student chapter. There, I collaborated with other members by helping organize technical workshops, even lectured in some of those workshops, and also took part on behalf of the chapter in national-level hackathons.</p></div></div></article>
+              <p class="clamp">In my sophomore year at <a href="https://vit.ac.in" target="_blank" rel="noopener">VIT University</a>, I was promoted to be a part of the project team at the ISA-VIT student chapter. There, I collaborated with other members by helping organize technical workshops, even lectured in some of those workshops, and also took part on behalf of the chapter in national-level hackathons.</p></div></div></article>
 
           <article class="tl-item reveal" data-cat="community"><div class="tl-card">
             <div class="logo"><img src="res/ISA-Core.svg" alt="ISA-VIT Core Committee" /></div>
-            <div class="tl-body"><div class="tl-meta"><span class="date">Nov 2017</span><span class="tag">Community</span></div>
+            <div class="tl-body"><div class="tl-meta"><span class="date">November 2017</span><span class="tag">Community</span></div>
               <h4>Joined ISA-VIT Chapter</h4>
-              <p class="clamp">At the end of my first semester at VIT university, I decided that I wanted to join a technical chapter on campus. I found out about ISA and the amazing work on Robotics and IoT that they had been doing, and immediately applied. A technical exam, three Group Discussion rounds, and an interview later, I became a core committee member! ISA-VIT became like a family away from home for me. During my first semester at ISA-VIT, I did extensive door-to-door marketing work, helping the chapter gain about 25 registrations for their annual technical mega-fest, SPARK 2018.</p></div></div></article>
+              <p class="clamp">At the end of my first semester at <a href="https://vit.ac.in" target="_blank" rel="noopener">VIT University</a>, I decided that I wanted to join a technical chapter on campus. I found out about ISA and their Robotics and IoT work, and applied. After a technical exam, three group discussions, and an interview, I joined the core committee. ISA-VIT became like a family away from home for me. During my first semester at ISA-VIT, I did extensive door-to-door marketing work, helping the chapter gain about 25 registrations for their annual technical mega-fest, SPARK 2018.</p></div></div></article>
 
           <article class="tl-item reveal" data-cat="edu"><div class="tl-card">
             <div class="logo"><img src="res/VIT.svg" alt="VIT" /></div>
-            <div class="tl-body"><div class="tl-meta"><span class="date">Jul 2017</span><span class="tag">Education</span></div>
+            <div class="tl-body"><div class="tl-meta"><span class="date">July 2017</span><span class="tag">Education</span></div>
               <h4>CSE at VIT University</h4>
-              <p class="clamp">I started my undergraduate degree in Computer Science and Engineering at Vellore Institute of Technology in Vellore, India. At VIT, I developed great friendships, excelled in my academics, had tons of fun, won a hackathon, and finished in the top 10 in academics by the end of my second year.</p></div></div></article>
+              <p class="clamp">I started my undergraduate degree in Computer Science and Engineering at <a href="https://vit.ac.in" target="_blank" rel="noopener">Vellore Institute of Technology</a> in Vellore, India. At VIT, I developed great friendships, excelled in my academics, had tons of fun, won a hackathon, and finished in the top 10 in academics by the end of my second year.</p></div></div></article>
 
           <article class="tl-item reveal" data-cat="edu"><div class="tl-card">
             <div class="logo"><img src="./res/Bhavans.svg" alt="Bharatiya Vidya Bhavan's" /></div>
-            <div class="tl-body"><div class="tl-meta"><span class="date">Jun 2017</span><span class="tag">Education</span></div>
+            <div class="tl-body"><div class="tl-meta"><span class="date">June 2017</span><span class="tag">Education</span></div>
               <h4>Graduated High School</h4>
               <p class="clamp">I spent the entirety of my childhood (K-12) at this school - <a href="https://www.bhavansbaroda.org" target="_blank" rel="noopener">Bharatiya Vidya Bhavan's</a> in Vadodara, India. Great memories and friendships that I will cherish for a lifetime.</p></div></div></article>
         </div>
@@ -254,7 +273,8 @@
 
   <footer class="site-footer">
     <div class="container">
-      &copy; <span class="copy-year">2026</span> Aan Patel. All rights reserved.
+      &copy; <span class="copy-year">2026</span> Aan Patel.
+      <div class="colophon mono">Hand-written HTML on GitHub Pages. No build step, because nothing here needed one.</div>
       <div class="socials">
         <a href="https://www.github.com/aannirajpatel/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
         <a href="https://www.linkedin.com/in/aan-patel/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
@@ -275,23 +295,36 @@
     // Footer year
     document.querySelectorAll('.copy-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });
 
-    // Typed tagline
+    // "For X, I reach for Y." Ends on the one that isn't software.
     (function () {
-      var el = document.getElementById('typed');
-      var words = ['App Development', 'Web Development', 'Computer Vision', 'IoT, AI & Robotics', 'Tech Education'];
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) { el.textContent = words.join(' · '); return; }
-      var w = 0, c = words[0].length, del = true;
-      el.textContent = words[0];
-      function tick() {
-        var word = words[w];
-        if (del) { c--; if (c <= 0) { del = false; w = (w + 1) % words.length; c = 0; } }
-        else { c++; if (c >= words[w].length) { del = true; el.textContent = words[w]; return setTimeout(tick, 1600); } }
-        el.textContent = words[w].slice(0, c);
-        setTimeout(tick, del ? 35 : 70);
+      var pairs = [
+        ['a fleet of services and a team to run them', 'Kubernetes'],
+        ['one service and a free weekend', 'a single VM'],
+        ['a job that runs every night at 2 a.m.', 'a cron job'],
+        ['a bug nobody can reproduce', 'better logging'],
+        ['a migration that can\'t go down', 'a feature flag'],
+        ['a report someone will read exactly once', 'a spreadsheet'],
+        ['a team that doesn\'t know what to build next', 'a whiteboard']
+      ];
+      var p = document.getElementById('reach-p'), t = document.getElementById('reach-t');
+      var line = p.parentNode;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var i = 0;
+      function next() {
+        line.classList.add('swap');
+        setTimeout(function () {
+          i = (i + 1) % pairs.length;
+          p.textContent = pairs[i][0]; t.textContent = pairs[i][1];
+          line.classList.remove('swap');
+          setTimeout(next, i === pairs.length - 1 ? 6000 : 2800);
+        }, 350);
       }
-      setTimeout(tick, 1600);
+      setTimeout(next, 2800);
     })();
+
+    // For the people who open DevTools on a personal site.
+    console.log('%cHello, fellow view-source person.', 'font: 600 14px Inter, sans-serif');
+    console.log('No bundler, no build step. Source: https://github.com/aannirajpatel/aannirajpatel.github.io');
 
     // Timeline filters
     var chips = document.querySelectorAll('.chip');

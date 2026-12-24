@@ -141,10 +141,12 @@ body.site .navbar-toggler-icon { filter: invert(.5); }
 
 /* ---------- Highlights strip ---------- */
 .highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 48px; }
-.hl { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow); display: flex; gap: 14px; align-items: center; }
+.hl { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; box-shadow: var(--shadow); display: flex; gap: 14px; align-items: center; color: var(--text) !important; text-decoration: none !important; transition: transform .15s ease, border-color .15s ease; }
+a.hl:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--text) !important; text-decoration: none !important; }
+a.hl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .hl img { width: 46px; height: 46px; object-fit: contain; flex: none; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 5px; }
 .hl b { display: block; font-size: .98rem; line-height: 1.25; }
-.hl span { font-size: .82rem; color: var(--muted); }
+.hl span { display: block; margin-top: 3px; font-size: .82rem; line-height: 1.4; color: var(--muted); }
 
 /* ---------- Sections ---------- */
 .sec { padding: 56px 0 8px; }
@@ -204,6 +206,9 @@ body.site .container { max-width: 1120px; width: 100%; padding-left: 20px; paddi
 
 /* ================= Inner pages (Projects, Community, guides) ================= */
 body.site header#header { position: sticky; top: 0; z-index: 1000; }
+body.site .navbar-brand { color: var(--text); display: inline-flex; align-items: center; }
+body.site .navbar-brand:hover, body.site .navbar-brand:focus { color: var(--text); }
+body.site .navbar-brand svg { display: block; width: 70px; height: 28px; }
 body.site .navbar-brand img { filter: none; }
 .page-hero { position: relative; overflow: hidden; padding: 56px 0 30px; text-align: center; }
 .page-hero::before {
@@ -281,7 +286,18 @@ body.site .scroll-text::-webkit-scrollbar-thumb:hover { background: var(--muted)
 body.site hr { border-top-color: var(--border); }
 body.site .table { color: var(--text); }
 body.site .table th, body.site .table td, body.site .table thead th { border-color: var(--border); }
-body.site .carousel-caption.black-highlight, body.site .carousel-caption { border-radius: 10px; }
+body.site .carousel-caption.black-highlight, body.site .carousel-caption {
+  border-radius: 10px;
+  background: rgba(11, 14, 23, .72) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 12px 18px;
+}
+body.site .carousel-caption,
+body.site .carousel-caption p,
+body.site .carousel-caption h3,
+body.site .carousel-caption h4,
+body.site .carousel-caption h5 { color: #f8fafc !important; }
 body.site .text-muted { color: var(--muted) !important; }
 body.site .alert { border-radius: 12px; }
 body.site code { border-radius: 6px; }
@@ -305,3 +321,22 @@ body.site code { border-radius: 6px; }
   .tl-item::before { left: -23px; }
   .tl-card { flex-direction: column; gap: 10px; }
 }
+
+/* ---------- revamp: quieter, more specific ---------- */
+.mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: -.01em; }
+.home .hero h1 { margin: 18px 0 16px; letter-spacing: -.03em; }
+.reach { font-size: clamp(1.15rem, 2.3vw, 1.45rem); color: var(--muted); font-weight: 500; line-height: 1.45; min-height: 4.4em; margin-bottom: 16px; }
+.reach-p, .reach-t { transition: opacity .35s ease, filter .35s ease; }
+.reach-p { color: var(--text); }
+.reach-t { color: var(--text); font-weight: 700; box-shadow: inset 0 -.38em 0 color-mix(in srgb, var(--accent) 22%, transparent); }
+.reach.swap .reach-p, .reach.swap .reach-t { opacity: 0; filter: blur(2px); }
+.notes .note { box-shadow: none; }
+.notes .note .n { display: block; font-size: .8rem; color: var(--accent); margin-bottom: 10px; }
+.notes .note h3 { font-size: 1.08rem; letter-spacing: -.01em; }
+.site-footer .colophon { font-size: .78rem; opacity: .7; margin-top: 4px; }
+@media (max-width: 767px) { .reach { min-height: 5.8em; } }
+/* status lives in the meta line, so every highlight card keeps the same title + one-line shape */
+.hl .wip { font-style: normal; font-weight: 600; color: var(--edu); white-space: nowrap; }
+.hl .wip::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 5px 1px 1px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 0 color-mix(in srgb, var(--edu) 45%, transparent); animation: wip-ping 2.4s ease-out infinite; }
+@keyframes wip-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--edu) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 5px transparent; } }
+@media (prefers-reduced-motion: reduce) { .hl .wip::before { animation: none; } }

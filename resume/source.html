@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aan Patel - Resume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: letter;
+      margin: 0.29in 0.39in;
+    }
+
+    :root {
+      --ink: #121826;
+      --muted: #4b5563;
+      --accent: #3b52d6;
+      --rule: #d5dae5;
+      --bg-screen: #e8ecf4;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 8.55pt;
+      line-height: 1.27;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg-screen);
+    }
+
+    /* Screen-only PDF-viewer toolbar (never printed) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, .88);
+      backdrop-filter: saturate(160%) blur(12px);
+      -webkit-backdrop-filter: saturate(160%) blur(12px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .toolbar-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9pt;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .toolbar-back:hover { color: var(--ink); text-decoration: none; }
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      font-size: 8.6pt;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color .15s ease, transform .15s ease;
+    }
+    .btn-pdf:hover {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .btn-pdf svg {
+      width: 13px;
+      height: 13px;
+      flex: none;
+    }
+
+    .viewer {
+      display: flex;
+      justify-content: center;
+      padding: 22px 16px 36px;
+      overflow-x: auto;
+    }
+
+    .page {
+      width: 8.5in;
+      min-height: 11in;
+      flex: none;
+      margin: 0;
+      padding: 0.29in 0.39in;
+      background: #fff;
+      box-shadow: 0 12px 34px rgba(16, 24, 40, .14), 0 1px 3px rgba(16, 24, 40, .08);
+      border-radius: 2px;
+    }
+
+    body.embedded { background: #fff; }
+    body.embedded .toolbar { display: none !important; }
+    body.embedded .viewer { display: block; padding: 0; overflow: hidden; }
+    body.embedded .page {
+      width: 8.5in;
+      height: 11in;
+      min-height: 0;
+      margin: 0 auto;
+      padding: 0.29in 0.39in;
+      box-shadow: none;
+      border-radius: 0;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .viewer { display: block; padding: 0; overflow: visible; }
+      .page {
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      a { color: inherit; text-decoration: none; }
+      a.ext { color: var(--accent); text-decoration: none; }
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 5.5pt;
+      border-bottom: 1.5pt solid var(--ink);
+      margin-bottom: 7pt;
+    }
+    h1 {
+      margin: 0;
+      font-size: 20pt;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+    }
+    .subtitle {
+      margin: 2pt 0 0;
+      font-size: 9.2pt;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .contact {
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: 1.5pt 11pt;
+      justify-content: end;
+      font-size: 8pt;
+      line-height: 1.2;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .contact a, .contact span {
+      display: inline-flex;
+      align-items: center;
+      gap: 3.5pt;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .contact span { color: var(--muted); font-weight: 500; }
+    .contact svg {
+      width: 9.5pt;
+      height: 9.5pt;
+      flex: none;
+      color: var(--accent);
+    }
+    .contact .full {
+      grid-column: 1 / -1;
+      justify-self: end;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 5.5pt;
+    }
+    h2 {
+      margin: 0 0 3pt;
+      font-size: 7.9pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-bottom: 0.75pt solid var(--rule);
+      padding-bottom: 1.5pt;
+    }
+
+    .entry {
+      margin-bottom: 4.5pt;
+    }
+    .entry:last-child { margin-bottom: 0; }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .org {
+      font-size: 9.4pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .org .meta {
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .role-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-top: 1.5pt;
+    }
+    .role {
+      font-size: 8.9pt;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .date, .loc {
+      font-size: 8.2pt;
+      color: var(--muted);
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    ul {
+      margin: 2pt 0 0;
+      padding-left: 13pt;
+    }
+    li {
+      margin-bottom: 1pt;
+      font-size: 8.15pt;
+      line-height: 1.24;
+    }
+    li:last-child { margin-bottom: 0; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.5pt 10pt;
+      font-size: 8.2pt;
+      line-height: 1.26;
+    }
+    .skills-grid dt {
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .skills-grid dd {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .todo {
+      color: #b45309;
+      font-style: italic;
+    }
+
+    .sub-role {
+      margin-top: 3.5pt;
+    }
+
+    .proj-desc {
+      margin: 1pt 0 0;
+      font-size: 8.2pt;
+      line-height: 1.25;
+    }
+    .proj-links {
+      font-size: 8pt;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 5pt;
+    }
+  </style>
+</head>
+<body>
+  <nav class="toolbar" aria-label="Resume actions">
+    <a class="toolbar-back" href="../">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      aanpatel.tech
+    </a>
+    <div class="toolbar-actions">
+      <a class="btn-pdf" href="../res/resume.pdf" target="_blank" rel="noopener">
+        Open PDF
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+    </div>
+  </nav>
+  <div class="viewer">
+  <main class="page">
+    <header>
+      <div>
+        <h1>Aan Patel</h1>
+        <p class="subtitle">Senior Software Engineer &middot; AI &amp; Automation</p>
+      </div>
+      <div class="contact">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Durham, NC</span>
+        <a href="mailto:aanpatel.tech@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>aanpatel.tech@gmail.com</a>
+        <a href="https://www.aanpatel.tech"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>aanpatel.tech</a>
+        <a href="https://github.com/aannirajpatel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>github.com/aannirajpatel</a>
+        <a class="full" href="https://www.linkedin.com/in/aan-patel/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>linkedin.com/in/aan-patel</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Experience</h2>
+
+      <article class="entry">
+        <div class="row">
+          <div class="org">Tanium <span class="meta">| AI &amp; Automation</span></div>
+          <div class="loc">Durham, NC</div>
+        </div>
+
+        <div class="sub-role">
+          <div class="role-row">
+            <div class="role">Senior Software Engineer &amp; Pod Lead, Inference Infrastructure</div>
+            <div class="date">Jul 2026 &ndash; Present</div>
+          </div>
+          <ul>
+            <li>Lead the Inference Infrastructure pod overseeing an inference gateway integrated with all three major public clouds (<strong>AWS, Azure, GCP</strong>), serving <strong>40+ AI models</strong> to internal and external consumers across the US, US Gov (FedRAMP compliant), EU, UK, Canada, Brazil, Australia/NZ, Japan, and Singapore.</li>
+            <li>Shipped <a class="ext" href="https://docs.tanium.com/en/knowledge/atlas-knowledge/cross-region-ai-traffic-routing-concepts">cross-region AI traffic routing</a>, improving resilience and capacity and bringing newer models to regions without local availability (e.g., South America).</li>
+            <li>Migrated the gateway off <strong>Azure OpenAI</strong> onto <strong>Azure AI Foundry</strong> and onboarded <strong>GCP Vertex AI</strong> for broader multi-cloud model access.</li>
+            <li>Own the full lifecycle of every model on the gateway (onboarding, documentation, maintenance, and deprecation) and run on-call rotations.</li>
+            <li>Ideated and delivered an <strong>AI governance framework and internal platform</strong> by collaborating with leadership and legal teams, covering approval, deployment, and per-use-case quota allocation tracking, cutting model onboarding time from <strong>weeks to &lt;24 hours</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="sub-role">
+          <div class="role-row">
+            <div class="role">Software Engineer, Inference Infrastructure</div>
+            <div class="date">Jan 2025 &ndash; Jul 2026</div>
+          </div>
+          <ul>
+            <li>Onboarded <strong>AWS Bedrock</strong> onto the distributed inference gateway, expanding multi-cloud model coverage.</li>
+            <li>Built critical health metrics, observability, and health-based failover on the closed-source gateway system.</li>
+            <li>Overhauled the gateway documentation and <strong>Terraform</strong> infrastructure stack.</li>
+            <li>Delivered cleanroom AI access via secure <strong>AWS EC2</strong> bastions for the company's applied AI research team.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="row">
+          <div class="org">Citrix Systems / Cloud Software Group / Progress Software <span class="meta">| ShareFile</span></div>
+          <div class="loc">Raleigh, NC</div>
+        </div>
+
+        <div class="sub-role">
+          <div class="role-row">
+            <div class="role">Software Engineer</div>
+            <div class="date">Jan 2022 &ndash; Jan 2025</div>
+          </div>
+          <ul>
+            <li>Cut Integration Platform deployment time from <strong>1 hour to under 10 minutes</strong> by building a Jenkins CI pipeline and extending the C# deployment CLI to automate custom notification card UI template deployments (previously ~15 min manually via REST API).</li>
+            <li>Built a <strong>TypeScript integration template</strong> with helper modules, TSDoc API documentation, and CI/CD support to speed up onboarding on the Citrix Workspace Integration Platform (Office 365, Google Drive).</li>
+            <li>Researched architectures and built prototypes to consolidate workflow offerings across <strong>Podio, RightSignature, and ShareFile</strong> under a centralized orchestration system.</li>
+          </ul>
+        </div>
+
+        <div class="sub-role">
+          <div class="role-row">
+            <div class="role">Software Development Intern</div>
+            <div class="date">May 2021 &ndash; Aug 2021</div>
+          </div>
+          <ul>
+            <li>Delivered an end-to-end "Unified Recent Files" POC for Citrix Workspace (expected 25,000+ MAU): Node.js integrations for OneDrive/SharePoint and Google Drive, a C#/.NET Core aggregation microservice deployed to Azure via Jenkins, Docker, Kubernetes (Helm), and Terraform, and a React/TypeScript UI.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+
+      <article class="entry">
+        <div class="row">
+          <div class="org">University of Texas at Austin <span class="meta">| Master of Science in Computer Science</span></div>
+          <div class="date">Jan 2025 &ndash; Present</div>
+        </div>
+        <p class="proj-desc">Focusing on Distributed Systems, Machine Learning, and modern systems (pursuing alongside full-time work at Tanium).</p>
+      </article>
+
+      <article class="entry">
+        <div class="row">
+          <div class="org">University of North Carolina at Chapel Hill <span class="meta">| B.S. in Computer Science, Minor in Entrepreneurship</span></div>
+          <div class="date">Dec 2021</div>
+        </div>
+        <p class="proj-desc">Highest Distinction, GPA 3.99/4.00, Dean's List. Coursework: Algorithms, Operating Systems, Networks, Databases, Machine Learning, Computer Organization.</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Community &amp; Leadership</h2>
+
+      <article class="entry">
+        <div class="row">
+          <div class="org">Google Developer Group (GDG) Chapel Hill <span class="meta">| Founder &amp; Organizer</span></div>
+          <div class="date">Nov 2019 &ndash; Present</div>
+        </div>
+        <ul>
+          <li>Started and continue running the local developer chapter outside UNC's campus, hosting regular talks, hands-on workshops, and community projects (<a class="ext" href="https://www.aanpatel.tech/community/">aanpatel.tech/community</a>).</li>
+          <li>Organized and hosted the <strong>Applied AI Conference 2026</strong>, a free single-day virtual event on generative AI in production: 11 curated sessions, 450 registered, 164 checked in.</li>
+          <li>Designed and taught hands-on workshops including the <a class="ext" href="https://www.aanpatel.tech/community/#k8s-learning-series"><strong>Kubernetes Learning Series</strong></a> (Docker, kubectl, kind) and earlier Google Cloud and Kotlin Android sessions.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Selected Projects</h2>
+
+      <article class="entry">
+        <div class="row">
+          <div class="org">Commently <span class="proj-links"><a class="ext" href="https://github.com/aannirajpatel/commently">GitHub</a> &middot; <a class="ext" href="https://devpost.com/software/commently">Devpost</a></span></div>
+          <div class="date">Dec 2021 &ndash; Late 2024</div>
+        </div>
+        <p class="proj-desc">Web app and Chrome extension enabling comment threads on any webpage (React, TypeScript, Firebase, GitHub Actions). Winner at HackNC '21 (Best Entertainment Hack, Infosys Best Junior Hacker).</p>
+      </article>
+
+      <article class="entry">
+        <div class="row">
+          <div class="org">Samosabucket <span class="proj-links"><a class="ext" href="https://www.aanpatel.tech/projects/#samosabucket">Projects</a></span></div>
+          <div class="date">Dec 2020</div>
+        </div>
+        <p class="proj-desc">Open-source MERN food delivery app for COVID-impacted restaurants with JWT auth and Stripe payments. Reused to launch CloudEats.app ($5,000 non-equity funding, UNC Launch Chapel Hill Summer 2021 cohort).</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <dl class="skills-grid">
+        <dt>Cloud &amp; AI Infra</dt>
+        <dd>AWS (Bedrock), Azure (AI Foundry, OpenAI), GCP (Vertex AI), Inference Gateways, Cross-Region Routing, FedRAMP Ops</dd>
+        <dt>Infra &amp; Reliability</dt>
+        <dd>Kubernetes, Helm, Docker, Terraform, Jenkins, HashiCorp Vault, GitHub Actions, Splunk, Health Metrics &amp; Failover, On-Call</dd>
+        <dt>Languages</dt>
+        <dd>TypeScript, JavaScript, Python, C#, Java, Kotlin, C++, C, SQL, Bash</dd>
+        <dt>Web &amp; App</dt>
+        <dd>Node.js, React, .NET Core, Express, MongoDB, MySQL, Firebase, Android (Kotlin/Java)</dd>
+      </dl>
+    </section>
+  </main>
+  </div>
+  <script>
+    if (window.self !== window.top || new URLSearchParams(location.search).get('embed') === '1') {
+      document.body.classList.add('embedded');
+      document.querySelectorAll('.page a[href]').forEach(function (a) {
+        if (!a.getAttribute('href').startsWith('mailto:')) {
+          a.setAttribute('target', '_blank');
+          a.setAttribute('rel', 'noopener');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

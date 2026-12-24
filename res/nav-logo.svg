@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 100" role="img">
+  <title>ap: Aan Patel</title>
+  <style>
+    .cur { animation: ap-blink 1.5s steps(1, end) infinite; }
+    @keyframes ap-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.15; } }
+    @media (prefers-reduced-motion: reduce) { .cur { animation: none; opacity: 1; } }
+  </style>
+  <path d="M22 33L42 48L22 63" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M68 26C76 18 110 17 110 36V76"/>
+    <path d="M110 46H83A15 15 0 1 0 83 76H94C104 76 110 70 110 60"/>
+    <path d="M139 19V90"/>
+    <path d="M139 36C139 23 151 19 164 19C181 19 191 31 191 47.5C191 64 181 76 164 76C151 76 139 71 139 58"/>
+  </g>
+  <rect class="cur" x="204" y="69" width="26" height="10" rx="3" fill="#5b76ff"/>
+</svg>

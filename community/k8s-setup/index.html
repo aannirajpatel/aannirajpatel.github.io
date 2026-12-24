@@ -30,6 +30,7 @@
   <meta property="og:title" content="Kubernetes Session 1 Setup Guide - GDG Chapel Hill">
   <meta property="og:site_name" content="Aan Patel">
   <meta property="og:url" content="https://www.aanpatel.tech/community/k8s-setup/">
+  <link rel="canonical" href="https://www.aanpatel.tech/community/k8s-setup/" />
   <meta property="og:description"
     content="Setup guide for GDG Chapel Hill's Kubernetes Learning Series, Session 1.">
   <meta property="og:type" content="article">
@@ -92,13 +93,29 @@
     .js .trouble tr[data-os]:not(.show) { display: none; }
     .cta { text-align: center; margin: 28px 0 8px; }
   </style>
+  <link rel="icon" href="../../res/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
 </head>
 
 <body class="site">
   <header id="header">
     <nav class="navbar navbar-expand-lg navbar-dark">
-      <a class="navbar-brand gf-cairo" href="../../"><img src="../../res/nav-logo.png" height="28" width="70"
-          alt="Aan Patel's website logo" /></a>
+      <a class="navbar-brand gf-cairo" href="../../" aria-label="Aan Patel home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 100" width="70" height="28" role="img" aria-label="ap: Aan Patel">
+          <title>ap: Aan Patel</title>
+          <style>
+            .cur { animation: ap-blink 1.5s steps(1, end) infinite; }
+            @keyframes ap-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.15; } }
+            @media (prefers-reduced-motion: reduce) { .cur { animation: none; opacity: 1; } }
+          </style>
+          <path d="M22 33L42 48L22 63" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M68 26C76 18 110 17 110 36V76"/>
+            <path d="M110 46H83A15 15 0 1 0 83 76H94C104 76 110 70 110 60"/>
+            <path d="M139 19V90"/>
+            <path d="M139 36C139 23 151 19 164 19C181 19 191 31 191 47.5C191 64 181 76 164 76C151 76 139 71 139 58"/>
+          </g>
+          <rect class="cur" x="204" y="69" width="26" height="10" rx="3" fill="#5b76ff"/>
+        </svg></a>
       <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
         aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
@@ -109,8 +126,7 @@
           <li class="nav-item"><a class="nav-link" id="nav-projects" href="../../projects/">Projects</a></li>
           <li class="nav-item active"><a class="nav-link" id="nav-community" href="../">Community<span
                 class="sr-only">(current)</span></a></li>
-          <li class="nav-item"><a class="nav-link" id="nav-resume" href="../../res/resume.pdf"
-              target="_blank">Resume</a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-resume" href="../../resume/">Resume</a></li>
         </ul>
       <div class="theme-switch" role="group" aria-label="Color theme">
         <button type="button" data-theme-choice="auto" aria-pressed="true" aria-label="Auto (match system)" title="Auto (match system)"><i class="fas fa-adjust"></i></button>

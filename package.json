@@ -3,7 +3,8 @@
   "private": true,
   "description": "Source for aanpatel.tech, a static portfolio site served via GitHub Pages",
   "scripts": {
-    "dev": "serve . -l 8736"
+    "dev": "serve . -l 8736",
+    "build:resume": "node scripts/build-resume.mjs"
   },
   "devDependencies": {
     "serve": "^14.2.4"

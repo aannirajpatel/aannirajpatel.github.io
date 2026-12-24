@@ -2,24 +2,193 @@
 <html lang="en">
 
 <head>
-  <meta charset="utf-8" />
-  <title>Resume - Aan Patel</title>
-  <!-- Redirect after 1.5s if the analytics hit below has not already redirected. -->
-  <meta http-equiv="refresh" content="1.5;url=https://aanpatel.tech/res/resume.pdf" />
-  <!-- Google tag (gtag.js) - Google Analytics 4 -->
+  <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-X4N84SSXZE"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-    var target = 'https://aanpatel.tech/res/resume.pdf';
-    var go = function () { window.location.replace(target); };
-    gtag('config', 'G-X4N84SSXZE', { event_callback: go, event_timeout: 1000 });
+
+    gtag('config', 'G-X4N84SSXZE');
   </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="color-scheme" content="light dark" />
+
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="../fa/css/all.min.css" />
+  <link rel="stylesheet" href="../css/styles.min.css" />
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/site.css" />
+
+  <meta name="description" content="Resume for Aan Patel, Senior Software Engineer at Tanium (AI &amp; Automation, Inference Infrastructure)." />
+  <meta property="og:title" content="Resume - Aan Patel" />
+  <meta property="og:site_name" content="Aan Patel" />
+  <meta property="og:url" content="https://www.aanpatel.tech/resume/" />
+  <meta property="og:description" content="Resume for Aan Patel, Senior Software Engineer at Tanium." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:image" content="https://www.aanpatel.tech/res/aanpatel-website-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="aanpatel99" />
+  <meta name="twitter:title" content="Resume - Aan Patel" />
+  <meta name="twitter:description" content="Resume for Aan Patel, Senior Software Engineer at Tanium." />
+  <meta name="twitter:image" content="https://www.aanpatel.tech/res/aanpatel-website-logo.png" />
+
+  <title>Resume - Aan Patel</title>
+  <link rel="canonical" href="https://www.aanpatel.tech/resume/" />
+  <link rel="icon" href="../res/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+
+  <style>
+    .resume-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 18px;
+    }
+    .resume-actions .btn-pill svg {
+      width: 15px;
+      height: 15px;
+      flex: none;
+    }
+    .resume-stage {
+      display: flex;
+      justify-content: center;
+      padding: 12px 16px 40px;
+    }
+    .resume-scale-box {
+      position: relative;
+      width: 816px;
+      height: 1056px;
+      max-width: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .resume-frame {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 816px;
+      height: 1056px;
+      border: 0;
+      background: #fff;
+      transform-origin: top left;
+    }
+  </style>
 </head>
 
-<body>
-  <p>Opening the resume. If nothing happens, <a href="https://aanpatel.tech/res/resume.pdf">open the PDF</a>.</p>
+<body class="site">
+  <header id="header">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <a class="navbar-brand gf-cairo" href="../" aria-label="Aan Patel home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 100" width="70" height="28" role="img" aria-label="ap: Aan Patel">
+          <title>ap: Aan Patel</title>
+          <style>
+            .cur { animation: ap-blink 1.5s steps(1, end) infinite; }
+            @keyframes ap-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.15; } }
+            @media (prefers-reduced-motion: reduce) { .cur { animation: none; opacity: 1; } }
+          </style>
+          <path d="M22 33L42 48L22 63" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M68 26C76 18 110 17 110 36V76"/>
+            <path d="M110 46H83A15 15 0 1 0 83 76H94C104 76 110 70 110 60"/>
+            <path d="M139 19V90"/>
+            <path d="M139 36C139 23 151 19 164 19C181 19 191 31 191 47.5C191 64 181 76 164 76C151 76 139 71 139 58"/>
+          </g>
+          <rect class="cur" x="204" y="69" width="26" height="10" rx="3" fill="#5b76ff"/>
+        </svg></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="../" id="nav-about">About Me</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" id="nav-projects" href="../projects/">Projects</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" id="nav-community" href="../community/">Community</a>
+          </li>
+          <li class="nav-item active">
+            <a class="nav-link" id="nav-resume" href="./">Resume <span class="sr-only">(current)</span></a>
+          </li>
+        </ul>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" data-theme-choice="auto" aria-pressed="true" aria-label="Auto (match system)" title="Auto (match system)"><i class="fas fa-adjust"></i></button>
+        <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light" title="Light"><i class="fas fa-sun"></i></button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><i class="fas fa-moon"></i></button>
+      </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Resume</h1>
+      <p>Senior Software Engineer &middot; AI &amp; Automation at Tanium</p>
+      <div class="resume-actions">
+        <a class="btn-pill primary" href="../res/resume.pdf" target="_blank" rel="noopener">
+          Open PDF
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main class="resume-stage">
+    <div class="resume-scale-box" id="resume-box">
+      <iframe class="resume-frame" id="resume-frame" src="source.html?embed=1" title="Aan Patel Resume"></iframe>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      &copy; <span class="copy-year">2026</span> Aan Patel.
+      <div class="socials">
+        <a href="https://www.github.com/aannirajpatel/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/aan-patel/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/channel/UCsz3D_V6qmdwv0z_GVxe4Fg" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="mailto:aanpatel.tech@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.2.1.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+    integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+    crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
+    integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV"
+    crossorigin="anonymous"></script>
+  <script>
+    document.querySelectorAll('.copy-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });
+    // Keep the 8.5x11in resume sheet scaled cleanly to fit narrow viewports.
+    (function () {
+      var box = document.getElementById('resume-box');
+      var frame = document.getElementById('resume-frame');
+      var W = 816, H = 1056;
+      function fit() {
+        var avail = Math.min(window.innerWidth - 32, W);
+        var s = avail / W;
+        box.style.width = (W * s) + 'px';
+        box.style.height = (H * s) + 'px';
+        frame.style.transform = 'scale(' + s + ')';
+      }
+      fit();
+      window.addEventListener('resize', fit);
+    })();
+  </script>
 </body>
 
 </html>
