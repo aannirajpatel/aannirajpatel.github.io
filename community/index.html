@@ -111,16 +111,29 @@
               🕒 December 12, 2026 | <b>Kubernetes Learning Series, Session 2: Desired State as YAML</b>
             </div>
             <div class="card-body">
-              <p class="card-text">
-                For the second hands-on session in GDG Chapel Hill's Kubernetes Learning Series, we moved from imperative commands
-                to declarative manifests. We walked through the four core fields of every YAML manifest (<code>apiVersion</code>,
-                <code>kind</code>, <code>metadata</code>, and <code>spec</code>), deployed an nginx <code>Deployment</code> with
-                <code>web.yaml</code> on a local <code>kind</code> cluster, and treated the file in git as the source of truth.
-              </p>
-              <a href="k8s-session-2/" class="btn btn-primary my-1 mr-2"><i class="fas fa-terminal"></i> Follow-along lab</a>
-              <a href="k8s-session-2/k8s-session-2-slides.pdf" target="_blank" rel="noopener" class="btn btn-dark my-1 mr-2"><i class="fas fa-file-pdf"></i> Slides (PDF)</a>
-              <a href="k8s-session-2/web.yaml" target="_blank" rel="noopener" class="btn btn-dark my-1 mr-2"><i class="fas fa-code"></i> web.yaml</a>
-              <a href="k8s-setup/" class="btn btn-dark my-1"><i class="fas fa-tools"></i> Setup guide</a>
+              <div class="row align-items-center">
+                <div class="col-lg-5 col-12 mb-3 mb-lg-0">
+                  <div class="embed-responsive embed-responsive-16by9" style="border-radius:12px;overflow:hidden;border:1px solid var(--border);">
+                    <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/2fYZ1qFekQE"
+                      title="Desired State as YAML - Kubernetes Learning Series, Session 2 (GDG Chapel Hill)"
+                      loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  </div>
+                </div>
+                <div class="col-lg-7 col-12">
+                  <p class="card-text">
+                    For the second hands-on session in GDG Chapel Hill's Kubernetes Learning Series, we moved from imperative commands
+                    to declarative manifests. We walked through the four core fields of every YAML manifest (<code>apiVersion</code>,
+                    <code>kind</code>, <code>metadata</code>, and <code>spec</code>), deployed an nginx <code>Deployment</code> with
+                    <code>web.yaml</code> on a local <code>kind</code> cluster, and treated the file in git as the source of truth.
+                  </p>
+                  <a href="k8s-session-2/" class="btn btn-primary my-1 mr-2"><i class="fas fa-terminal"></i> Follow-along lab</a>
+                  <a href="k8s-session-2/k8s-session-2-slides.pdf" target="_blank" rel="noopener" class="btn btn-dark my-1 mr-2"><i class="fas fa-file-pdf"></i> Slides (PDF)</a>
+                  <a href="k8s-session-2/web.yaml" target="_blank" rel="noopener" class="btn btn-dark my-1 mr-2"><i class="fas fa-code"></i> web.yaml</a>
+                  <a href="https://gdg.community.dev/e/m4caem/" target="_blank" rel="noopener" class="btn btn-dark my-1 mr-2"><i class="fas fa-calendar-check"></i> Event page</a>
+                  <a href="k8s-setup/" class="btn btn-dark my-1"><i class="fas fa-tools"></i> Setup guide</a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -128,19 +141,32 @@
         <div class="row" id="k8s-session-1">
           <div class="card m-2 w-100">
             <div class="card-header">
-              🕒 November 2026 | <b>Kubernetes Learning Series, Session 1: Your First Cluster and First Deployment</b>
+              🕒 November 28, 2026 | <b>Kubernetes Learning Series, Session 1: Your First Cluster and First Deployment</b>
             </div>
             <div class="card-body">
-              <p class="card-text">
-                Kicked off GDG Chapel Hill's hands-on Kubernetes Learning Series from first principles: why containers exist
-                (Linux namespaces, cgroups, and a brief timeline from <code>chroot</code> to Docker), how the control plane and
-                worker nodes fit together, and spinning up a local <code>kind</code> cluster to apply a first deployment with
-                <code>hello.yaml</code>.
-              </p>
-              <a href="k8s-session-1/" class="btn btn-primary my-1 mr-2"><i class="fas fa-terminal"></i> Follow-along lab</a>
-              <a href="k8s-session-1/k8s-session-1-slides.pdf" target="_blank" rel="noopener" class="btn btn-dark my-1 mr-2"><i class="fas fa-file-pdf"></i> Slides (PDF)</a>
-              <a href="k8s-session-1/hello.yaml" target="_blank" rel="noopener" class="btn btn-dark my-1 mr-2"><i class="fas fa-code"></i> hello.yaml</a>
-              <a href="k8s-setup/" class="btn btn-dark my-1"><i class="fas fa-tools"></i> Setup guide</a>
+              <div class="row align-items-center">
+                <div class="col-lg-5 col-12 mb-3 mb-lg-0">
+                  <div class="embed-responsive embed-responsive-16by9" style="border-radius:12px;overflow:hidden;border:1px solid var(--border);">
+                    <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/xcQfqmfqrXA"
+                      title="Your First Cluster and First Deployment - Kubernetes Learning Series, Session 1 (GDG Chapel Hill)"
+                      loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                  </div>
+                </div>
+                <div class="col-lg-7 col-12">
+                  <p class="card-text">
+                    Kicked off GDG Chapel Hill's hands-on Kubernetes Learning Series from first principles: why containers exist
+                    (Linux namespaces, cgroups, and a brief timeline from <code>chroot</code> to Docker), how the control plane and
+                    worker nodes fit together, and spinning up a local <code>kind</code> cluster to apply a first deployment with
+                    <code>hello.yaml</code>.
+                  </p>
+                  <a href="k8s-session-1/" class="btn btn-primary my-1 mr-2"><i class="fas fa-terminal"></i> Follow-along lab</a>
+                  <a href="k8s-session-1/k8s-session-1-slides.pdf" target="_blank" rel="noopener" class="btn btn-dark my-1 mr-2"><i class="fas fa-file-pdf"></i> Slides (PDF)</a>
+                  <a href="k8s-session-1/hello.yaml" target="_blank" rel="noopener" class="btn btn-dark my-1 mr-2"><i class="fas fa-code"></i> hello.yaml</a>
+                  <a href="https://gdg.community.dev/e/m8yzjd/" target="_blank" rel="noopener" class="btn btn-dark my-1 mr-2"><i class="fas fa-calendar-check"></i> Event page</a>
+                  <a href="k8s-setup/" class="btn btn-dark my-1"><i class="fas fa-tools"></i> Setup guide</a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
