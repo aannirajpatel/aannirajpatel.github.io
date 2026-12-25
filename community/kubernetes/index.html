@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google tag (gtag.js) - Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X4N84SSXZE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-X4N84SSXZE');
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../fa/css/all.min.css" />
+  <link rel="stylesheet" href="../../css/styles.min.css" />
+  <script src="../../js/theme.js"></script>
+  <link rel="stylesheet" href="../../css/site.css" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description"
+    content="Syllabus, labs, slides and recordings for the GDG Chapel Hill Kubernetes Learning Series." />
+  <meta property="og:title" content="Kubernetes Learning Series - GDG Chapel Hill">
+  <meta property="og:site_name" content="Aan Patel">
+  <meta property="og:url" content="https://www.aanpatel.tech/community/kubernetes/">
+  <link rel="canonical" href="https://www.aanpatel.tech/community/kubernetes/" />
+  <meta property="og:description"
+    content="Syllabus, labs, slides and recordings for the GDG Chapel Hill Kubernetes Learning Series.">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="aanpatel99" />
+  <meta name="twitter:title" content="Kubernetes Learning Series - GDG Chapel Hill" />
+  <title>Kubernetes Learning Series - GDG Chapel Hill</title>
+  <style>
+    .guide { max-width: 860px; margin: 0 auto; padding: 0 12px 24px; }
+    .guide .intro { color: #1f2430; display: flex; gap: 14px; align-items: flex-start; background: #eef4ff; border: 1px solid #cddcff;
+      border-left: 5px solid #4285f4; border-radius: 8px; padding: 14px 18px; margin-bottom: 22px; }
+    .guide .intro i { color: #4285f4; font-size: 1.6rem; margin-top: 2px; }
+    .guide .intro p { margin: 0; }
+
+    /* OS tabs */
+    .os-label { font-weight: 700; margin-bottom: 8px; }
+    .os-tabs { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+    .os-tab { flex: 1 1 0; min-width: 130px; display: flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 14px; font-weight: 700; font-size: 1.05rem; cursor: pointer; background: var(--surface,#fff); color: var(--text,#333);
+      border: 2px solid var(--border,#e3e6ea); border-radius: 10px; transition: all .15s; }
+    .os-tab i { font-size: 1.3rem; }
+    .os-tab:hover { border-color: var(--accent,#b8c4d6); background: var(--surface-2,#f7f9fc); }
+    .os-tab.active { color: #fff; border-color: transparent; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+    .os-tab[data-os="windows"].active { background: #0078d4; }
+    .os-tab[data-os="macos"].active { background: #444; }
+    .os-tab[data-os="linux"].active { background: #e95420; }
+    .os-tab:focus { outline: 3px solid rgba(66,133,244,.45); outline-offset: 2px; }
+    .js .os-panel { display: none; }
+    .js .os-panel.active { display: block; }
+    .os-detect { font-size: .85rem; color: var(--muted,#6c757d); margin: -12px 0 18px; }
+
+    .step { border: 1px solid var(--border,#e3e6ea); border-radius: 10px; margin-bottom: 22px; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.05); background: var(--surface,#fff); }
+    .step-head { display: flex; align-items: center; gap: 14px; padding: 12px 18px; background: var(--surface-2,#f7f8fa);
+      border-bottom: 1px solid var(--border,#e3e6ea); }
+    .step-head h3 { margin: 0; font-size: 1.25rem; }
+    .step-num { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; }
+    .os-panel .step:nth-of-type(4n+1) .step-num { background: #4285f4; }
+    .os-panel .step:nth-of-type(4n+2) .step-num { background: #ea4335; }
+    .os-panel .step:nth-of-type(4n+3) .step-num { background: #f9ab00; }
+    .os-panel .step:nth-of-type(4n+4) .step-num { background: #34a853; }
+    .step-body { padding: 16px 20px 6px; }
+    .step-body p, .step-body ul { margin-bottom: 14px; }
+    .codebox { position: relative; margin: 6px 0 16px; }
+    .codebox pre { background: #0e1116; color: #e6edf3; border-radius: 8px; padding: 14px 64px 14px 16px; margin: 0;
+      font-size: .9rem; line-height: 1.5; overflow-x: auto; }
+    .codebox pre code { color: inherit; background: none; padding: 0; font-size: inherit; }
+    .codebox .prompt { color: #7d8590; user-select: none; }
+    .copy-btn { position: absolute; top: 8px; right: 8px; border: 1px solid #30363d; background: #21262d; color: #c9d1d9;
+      font-size: .75rem; border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+    .copy-btn:hover { background: #30363d; }
+    .callout { color: #1f2430; border-radius: 8px; padding: 10px 14px; margin: 4px 0 16px; font-size: .95rem; }
+    .callout.expect { background: #e9f7ee; border: 1px solid #b9e3c6; }
+    .callout.tip { background: #fff8e1; border: 1px solid #f3dd9a; }
+    .callout i { margin-right: 6px; }
+    .guide code { background: var(--surface-2,#f1f3f5); color: #c7254e; padding: 1px 6px; border-radius: 4px; font-size: .88em; }
+    .trouble th { background: var(--surface-2,#f7f8fa); }
+    .trouble td { vertical-align: top; }
+    .js .trouble tr[data-os]:not(.show) { display: none; }
+    .cta { text-align: center; margin: 28px 0 8px; }
+      .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 26px; }
+    .links a { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border: 2px solid var(--border,#e3e6ea);
+      border-radius: 10px; font-weight: 700; text-decoration: none; background: var(--surface,#fff); color: var(--text,#333); }
+    .links a:hover { border-color: #4285f4; }
+    .links i { font-size: 1.3rem; color: #4285f4; }
+    .step:nth-of-type(4n+1) .step-num { background: #4285f4; }
+    .step:nth-of-type(4n+2) .step-num { background: #ea4335; }
+    .step:nth-of-type(4n+3) .step-num { background: #f9ab00; }
+    .step:nth-of-type(4n+4) .step-num { background: #34a853; }
+  </style>
+  <link rel="icon" href="../../res/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+</head>
+
+<body class="site">
+  <header id="header">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <a class="navbar-brand gf-cairo" href="../../" aria-label="Aan Patel home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 100" width="70" height="28" role="img" aria-label="ap: Aan Patel">
+          <title>ap: Aan Patel</title>
+          <style>
+            .cur { animation: ap-blink 1.5s steps(1, end) infinite; }
+            @keyframes ap-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.15; } }
+            @media (prefers-reduced-motion: reduce) { .cur { animation: none; opacity: 1; } }
+          </style>
+          <path d="M22 33L42 48L22 63" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M68 26C76 18 110 17 110 36V76"/>
+            <path d="M110 46H83A15 15 0 1 0 83 76H94C104 76 110 70 110 60"/>
+            <path d="M139 19V90"/>
+            <path d="M139 36C139 23 151 19 164 19C181 19 191 31 191 47.5C191 64 181 76 164 76C151 76 139 71 139 58"/>
+          </g>
+          <rect class="cur" x="204" y="69" width="26" height="10" rx="3" fill="#5b76ff"/>
+        </svg></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item"><a class="nav-link" href="../../" id="nav-about">About Me</a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-projects" href="../../projects/">Projects</a></li>
+          <li class="nav-item active"><a class="nav-link" id="nav-community" href="../">Community<span
+                class="sr-only">(current)</span></a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-resume" href="../../resume/">Resume</a></li>
+        </ul>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" data-theme-choice="auto" aria-pressed="true" aria-label="Auto (match system)" title="Auto (match system)"><i class="fas fa-adjust"></i></button>
+        <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light" title="Light"><i class="fas fa-sun"></i></button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><i class="fas fa-moon"></i></button>
+      </div>
+      </div>
+    </nav>
+  </header>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Kubernetes Learning Series</h1>
+      <p>GDG Chapel Hill · 14 hands-on sessions, Nov 2026 to Mar 2027</p>
+    </div>
+  </section>
+  <section class="container-fluid">
+    <div class="guide">
+      <!-- k8s-nav:start -->
+      <nav aria-label="breadcrumb"><ol class="breadcrumb" style="background:var(--surface-2,#f7f8fa);color:var(--text,#333)"><li class="breadcrumb-item"><a href="../../">Home</a></li><li class="breadcrumb-item"><a href="../">Community</a></li><li class="breadcrumb-item active" aria-current="page" style="color:var(--muted,#6c757d)">Kubernetes Learning Series</li></ol></nav>
+      <!-- k8s-nav:end -->
+      <div class="intro">
+        <i class="fas fa-route"></i>
+        <p><b>Free, hands-on, one hour a week</b>, Saturdays at 8 PM ET, from your first cluster to a deployment on Google Cloud. Join any session: each has its own lab page. Start with the <a href="../k8s-setup/">setup guide</a>, and RSVP through <a href="https://gdg.community.dev/gdg-chapel-hill/" target="_blank" rel="noopener">GDG Chapel Hill</a>.</p>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Part 1: Foundations</h2>
+        <div class="step">
+          <div class="step-head"><div class="step-num">1</div><h3><a href="../k8s-session-1/">Your First Cluster and First Deployment</a></h3></div>
+          <div class="step-body">
+            <p><b>Nov 28, 2026</b> &middot; Containers, the control plane, a local kind cluster and your first Deployment.</p>
+            <p><a class="btn btn-primary btn-sm mr-2 mb-1" href="../k8s-session-1/">Lab</a><a class="btn btn-dark btn-sm mr-2 mb-1" target="_blank" rel="noopener" href="../k8s-session-1/k8s-session-1-slides.pdf">Slides</a><a class="btn btn-dark btn-sm mr-2 mb-1" target="_blank" rel="noopener" href="https://youtu.be/xcQfqmfqrXA">Recording</a></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-head"><div class="step-num">2</div><h3><a href="../k8s-session-2/">Desired State as YAML</a></h3></div>
+          <div class="step-body">
+            <p><b>Dec 12, 2026</b> &middot; apply, diff, labels and selectors.</p>
+            <p><a class="btn btn-primary btn-sm mr-2 mb-1" href="../k8s-session-2/">Lab</a><a class="btn btn-dark btn-sm mr-2 mb-1" target="_blank" rel="noopener" href="../k8s-session-2/k8s-session-2-slides.pdf">Slides</a><a class="btn btn-dark btn-sm mr-2 mb-1" target="_blank" rel="noopener" href="https://youtu.be/2fYZ1qFekQE">Recording</a></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-head"><div class="step-num">3</div><h3><a href="../k8s-session-3/">Rolling Updates and Rollbacks</a></h3></div>
+          <div class="step-body">
+            <p><b>Jan 2, 2027</b> &middot; Ship a new version, break it on purpose and roll it back.</p>
+            <p><a class="btn btn-primary btn-sm mr-2 mb-1" href="../k8s-session-3/">Lab</a><a class="btn btn-dark btn-sm mr-2 mb-1" target="_blank" rel="noopener" href="../k8s-session-3/k8s-session-3-slides.pdf">Slides</a></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-head"><div class="step-num">4</div><h3><a href="../k8s-session-4/">Config, Secrets and Storage</a></h3></div>
+          <div class="step-body">
+            <p><b>Jan 9, 2027</b> &middot; ConfigMaps, Secrets and data that survives a Pod.</p>
+            <p><a class="btn btn-primary btn-sm mr-2 mb-1" href="../k8s-session-4/">Lab</a><a class="btn btn-dark btn-sm mr-2 mb-1" target="_blank" rel="noopener" href="../k8s-session-4/k8s-session-4-slides.pdf">Slides</a></p>
+          </div>
+        </div>
+      <h2 class="h4" style="margin:26px 0 14px">Part 2: Running it well</h2>
+        <div class="step">
+          <div class="step-head"><div class="step-num">5</div><h3>Security: RBAC and Network Policies</h3></div>
+          <div class="step-body">
+            <p><b>Jan 16, 2027</b> &middot; Control who can do what, and which Pods can talk to each other.</p>
+            <p><span style="color:var(--muted,#6c757d)">Materials coming soon</span></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-head"><div class="step-num">6</div><h3>Health, Resources and Autoscaling</h3></div>
+          <div class="step-body">
+            <p><b>Jan 23, 2027</b> &middot; Probes, requests and limits, and scaling under load.</p>
+            <p><span style="color:var(--muted,#6c757d)">Materials coming soon</span></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-head"><div class="step-num">7</div><h3>Ingress and Gateway API</h3></div>
+          <div class="step-body">
+            <p><b>Jan 30, 2027</b> &middot; Route outside traffic to your Services.</p>
+            <p><span style="color:var(--muted,#6c757d)">Materials coming soon</span></p>
+          </div>
+        </div>
+      <h2 class="h4" style="margin:26px 0 14px">Part 3: Extending Kubernetes</h2>
+        <div class="step">
+          <div class="step-head"><div class="step-num">8</div><h3>CRDs and the Controller Loop</h3></div>
+          <div class="step-body">
+            <p><b>Feb 6, 2027</b> &middot; Teach Kubernetes a new resource type: WeatherReport.</p>
+            <p><span style="color:var(--muted,#6c757d)">Materials coming soon</span></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-head"><div class="step-num">9</div><h3>Build a Weather Operator</h3></div>
+          <div class="step-body">
+            <p><b>Feb 13, 2027</b> &middot; A Go controller that fetches live weather into a ConfigMap.</p>
+            <p><span style="color:var(--muted,#6c757d)">Materials coming soon</span></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-head"><div class="step-num">10</div><h3>Finalizers and Owner References</h3></div>
+          <div class="step-body">
+            <p><b>Feb 20, 2027</b> &middot; Make the operator clean up after itself.</p>
+            <p><span style="color:var(--muted,#6c757d)">Materials coming soon</span></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-head"><div class="step-num">11</div><h3>Admission Webhooks</h3></div>
+          <div class="step-body">
+            <p><b>Feb 27, 2027</b> &middot; Inject the weather into every new Pod that asks for it.</p>
+            <p><span style="color:var(--muted,#6c757d)">Materials coming soon</span></p>
+          </div>
+        </div>
+      <h2 class="h4" style="margin:26px 0 14px">Part 4: Service mesh and cloud</h2>
+        <div class="step">
+          <div class="step-head"><div class="step-num">12</div><h3>Istio 1: Traffic Management</h3></div>
+          <div class="step-body">
+            <p><b>Mar 6, 2027</b> &middot; Sidecars, traffic splitting and canary releases.</p>
+            <p><span style="color:var(--muted,#6c757d)">Materials coming soon</span></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-head"><div class="step-num">13</div><h3>Istio 2: Security and Observability</h3></div>
+          <div class="step-body">
+            <p><b>Mar 13, 2027</b> &middot; Mutual TLS, access rules and seeing your traffic.</p>
+            <p><span style="color:var(--muted,#6c757d)">Materials coming soon</span></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-head"><div class="step-num">14</div><h3>Capstone: Deploy to GKE</h3></div>
+          <div class="step-body">
+            <p><b>Mar 27, 2027</b> &middot; Take the app to Google Cloud, recap the series and clean up.</p>
+            <p><span style="color:var(--muted,#6c757d)">Materials coming soon</span></p>
+          </div>
+        </div>
+      <p style="color:var(--muted,#6c757d)">No session on Mar 20. Dates can change; the event page is the source of truth.</p>
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="container">
+      &copy; <span class="copy-year">2026</span> Aan Patel. All rights reserved.
+      <div class="socials">
+        <a href="https://www.github.com/aannirajpatel/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/aan-patel/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/channel/UCsz3D_V6qmdwv0z_GVxe4Fg" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="mailto:aanpatel.tech@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+  <script src="https://code.jquery.com/jquery-3.2.1.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+    integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+    crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
+    integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV"
+    crossorigin="anonymous"></script>
+  <script>
+    // ---- Copy buttons ----
+    document.querySelectorAll('.codebox').forEach(function (box) {
+      var btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.type = 'button';
+      btn.textContent = 'Copy';
+      btn.addEventListener('click', function () {
+        var clone = box.querySelector('code').cloneNode(true);
+        clone.querySelectorAll('.prompt').forEach(function (p) { p.remove(); });
+        var text = clone.textContent.trim();
+        function done() { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { btn.textContent = 'Press Ctrl+C'; });
+        } else { btn.textContent = 'Press Ctrl+C'; }
+      });
+      box.appendChild(btn);
+    });
+
+  </script>
+  <script>document.querySelectorAll('.copy-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
+</body>
+
+</html>
