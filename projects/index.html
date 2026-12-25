@@ -103,20 +103,11 @@
   <section class="container-fluid px-0">
     <div class="container-xl">
       <div class="container">
-        <div class="form-group row">
-          <label>Filter Project Categories:&nbsp;&nbsp;</label>
-          <div class="custom-control custom-checkbox custom-control-inline">
-            <input name="project-filter" id="project-filter_0" type="checkbox" checked="checked"
-              class="custom-control-input" value="">
-            <label for="project-filter_0" class="custom-control-label">Technical</label>
-          </div>
-          <div class="custom-control custom-checkbox custom-control-inline">
-            <input name="project-filter" id="project-filter_1" type="checkbox" checked="checked"
-              class="custom-control-input" value="">
-            <label for="project-filter_1" class="custom-control-label">Design & Entrepreneurship</label>
-          </div>
+        <div class="filters justify-content-center" role="group" aria-label="Filter projects">
+          <button class="chip on" data-filter="all" type="button">All</button>
+          <button class="chip" data-filter="technical" type="button">Technical</button>
+          <button class="chip" data-filter="design" type="button">Design &amp; Entrepreneurship</button>
         </div>
-        </form>
       </div>
 
       <div class="col-md-12 col-sm-12 mx-0 px-0" id="commently">
@@ -934,36 +925,27 @@
   <!-- Magnific Popup core JS file -->
   <script src="../js/magnific_popup.min.js"></script>
   <script>
-    $(document).ready(
-      function () {
-        $('#project-filter_0').change(function () {
-          let technicalProjects = ["#thefarmershub", "#pivision", "#skillmatch", "#chci", "#newstopia", "#mediscan", "#facemaskdetect", "#samosabucket", "#contapp"];
-          if ($(this).is(":checked")) {
-            technicalProjects.map(x => {
-              $(x).show(200);
-              console.log("Showing " + x)
-            })
-          } else {
-            technicalProjects.map(x => {
-              $(x).hide(200)
-            })
-          }
-        });
-        $('#project-filter_1').change(function () {
-          let technicalProjects = ["#newstopia-ui", "#linkedin", "#d3-designs", "#infographic", "#resume", "#lil", "#cashflow"];
-          if ($(this).is(":checked")) {
-            technicalProjects.map(x => {
-              $(x).show(200);
-              console.log("Showing " + x)
-            })
-          } else {
-            technicalProjects.map(x => {
-              $(x).hide(200)
-            })
-          }
+    (function () {
+      var technicalProjects = ["#commently", "#contapp", "#samosabucket", "#facemaskdetect", "#mediscan", "#newstopia", "#chci", "#skillmatch", "#pivision", "#thefarmershub"];
+      var designProjects = ["#lil", "#cashflow", "#newstopia-ui", "#d3-designs", "#infographic", "#linkedin", "#resume"];
+      var chips = document.querySelectorAll('.filters .chip');
+
+      function setVisible(ids, show) {
+        ids.forEach(function (sel) {
+          var el = document.querySelector(sel);
+          if (el) el.hidden = !show;
         });
       }
-    )
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          chips.forEach(function (c) { c.classList.toggle('on', c === chip); });
+          var f = chip.getAttribute('data-filter');
+          setVisible(technicalProjects, f === 'all' || f === 'technical');
+          setVisible(designProjects, f === 'all' || f === 'design');
+        });
+      });
+    })();
     console.log(
       'If you opened DevTools looking for the source: https://github.com/aannirajpatel/aannirajpatel.github.io'
     );
