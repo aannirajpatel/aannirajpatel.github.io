@@ -110,6 +110,85 @@
         </div>
       </div>
 
+      <div class="col-md-12 col-sm-12 mx-0 px-0" id="k8s-series">
+        <div class="card m-2 mb-4 mx-0 px-0 material-box-hover">
+          <div class="card-body">
+            <h5 class="card-title">Kubernetes Learning Series (GDG Chapel Hill)</h5>
+            <p class="card-text text-justify">
+              A free, hands-on series I put together and teach for GDG Chapel Hill: one hour a week, from a first local cluster through rolling updates, security, building a Kubernetes operator and Istio, ending with a deployment on Google Cloud. Lab pages, slides and recordings are posted on the syllabus page as the series goes.
+            </p>
+            <p>
+              Topics:
+              <span class="btn btn-success tech-btn">Kubernetes</span>
+              <span class="btn btn-success tech-btn">kind</span>
+              <span class="btn btn-success tech-btn">kubectl</span>
+              <span class="btn btn-success tech-btn">Operators</span>
+              <span class="btn btn-success tech-btn">Istio</span>
+              <span class="btn btn-success tech-btn">GKE</span>
+            </p>
+            <a class="btn btn-dark my-1 mx-1" href="../community/kubernetes/">Syllabus and labs</a>
+          </div>
+          <div class="card-footer text-muted">🕒 November 2026 - Present</div>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-sm-12 mx-0 px-0" id="raft">
+        <div class="card m-2 mb-4 mx-0 px-0 material-box-hover">
+          <div class="card-body">
+            <h5 class="card-title">Raft Consensus Implementation</h5>
+            <p class="card-text text-justify">
+              An implementation of the Raft consensus algorithm, which keeps a replicated log consistent across servers even when some of them fail: leader election and log replication. Built for the Distributed Systems course in my MS in Computer Science at UT Austin, so the code is not public.
+            </p>
+            <p>
+              Topics:
+              <span class="btn btn-success tech-btn">Distributed Systems</span>
+              <span class="btn btn-success tech-btn">Raft</span>
+              <span class="btn btn-success tech-btn">State Machine Replication</span>
+              <span class="btn btn-success tech-btn">Fault Tolerance</span>
+            </p>
+          </div>
+          <div class="card-footer text-muted">🕒 Fall 2026</div>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-sm-12 mx-0 px-0" id="deep-learning">
+        <div class="card m-2 mb-4 mx-0 px-0 material-box-hover">
+          <div class="card-body">
+            <h5 class="card-title">Deep Learning: Vision and Driving Models</h5>
+            <p class="card-text text-justify">
+              Models built and trained in PyTorch for the UT Austin Deep Learning course: image classifiers, a road segmentation and depth network, and MLP, Transformer and CNN planners that steer a car in SuperTuxKart. Coursework, so the code is not public.
+            </p>
+            <p>
+              Stack:
+              <span class="btn btn-success tech-btn">Python</span>
+              <span class="btn btn-success tech-btn">PyTorch</span>
+              <span class="btn btn-success tech-btn">CNNs</span>
+              <span class="btn btn-success tech-btn">Transformers</span>
+            </p>
+          </div>
+          <div class="card-footer text-muted">🕒 January - May 2026</div>
+        </div>
+      </div>
+
+      <div class="col-md-12 col-sm-12 mx-0 px-0" id="machine-learning">
+        <div class="card m-2 mb-4 mx-0 px-0 material-box-hover">
+          <div class="card-body">
+            <h5 class="card-title">Machine Learning Foundations</h5>
+            <p class="card-text text-justify">
+              Programming work for the UT Austin Machine Learning course: decision trees and random forests, boosting, stochastic gradient descent, image compression with SVD, k-means clustering and kernel regression. Coursework, so the code is not public.
+            </p>
+            <p>
+              Stack:
+              <span class="btn btn-success tech-btn">Python</span>
+              <span class="btn btn-success tech-btn">scikit-learn</span>
+              <span class="btn btn-success tech-btn">NumPy</span>
+              <span class="btn btn-success tech-btn">Jupyter</span>
+            </p>
+          </div>
+          <div class="card-footer text-muted">🕒 Fall 2025</div>
+        </div>
+      </div>
+
       <div class="col-md-12 col-sm-12 mx-0 px-0" id="commently">
         <div class="card m-2 mb-4 mx-0 px-0 material-box-hover">
           <div class="card-body">
@@ -938,7 +1017,7 @@
   <script src="../js/magnific_popup.min.js"></script>
   <script>
     (function () {
-      var technicalProjects = ["#commently", "#contapp", "#samosabucket", "#facemaskdetect", "#mediscan", "#newstopia", "#chci", "#skillmatch", "#pivision", "#thefarmershub"];
+      var technicalProjects = ['#k8s-series', '#raft', '#deep-learning', '#machine-learning', "#commently", "#contapp", "#samosabucket", "#facemaskdetect", "#mediscan", "#newstopia", "#chci", "#skillmatch", "#pivision", "#thefarmershub"];
       var designProjects = ["#lil", "#cashflow", "#newstopia-ui", "#d3-designs", "#infographic", "#linkedin", "#resume"];
       var chips = document.querySelectorAll('.filters .chip');
 
