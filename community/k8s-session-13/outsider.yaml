@@ -1,0 +1,24 @@
+# A caller with no sidecar: its namespace is not labelled for injection.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: outside
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: outsider
+  namespace: outside
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: outsider }
+  template:
+    metadata:
+      labels: { app: outsider }
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: curl
+          image: curlimages/curl:8.11.1
+          command: [sleep, infinity]

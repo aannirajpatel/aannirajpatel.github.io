@@ -1,0 +1,3 @@
+# Last resort: takes all finalizers off an object, so it can go. Nothing gets cleaned up.
+metadata:
+  finalizers: null

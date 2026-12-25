@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google tag (gtag.js) - Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X4N84SSXZE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-X4N84SSXZE');
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../fa/css/all.min.css" />
+  <link rel="stylesheet" href="../../css/styles.min.css" />
+  <script src="../../js/theme.js"></script>
+  <link rel="stylesheet" href="../../css/site.css" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description"
+    content="Make the operator clean up after itself." />
+  <meta property="og:title" content="Kubernetes Session 10: Finalizers and Owner References - GDG Chapel Hill">
+  <meta property="og:site_name" content="Aan Patel">
+  <meta property="og:url" content="https://www.aanpatel.tech/community/k8s-session-10/">
+  <link rel="canonical" href="https://www.aanpatel.tech/community/k8s-session-10/" />
+  <meta property="og:description"
+    content="Make the operator clean up after itself.">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="aanpatel99" />
+  <meta name="twitter:title" content="Kubernetes Session 10: Finalizers and Owner References - GDG Chapel Hill" />
+  <title>Kubernetes Session 10: Finalizers and Owner References - GDG Chapel Hill</title>
+  <style>
+    .guide { max-width: 860px; margin: 0 auto; padding: 0 12px 24px; }
+    .guide .intro { color: #1f2430; display: flex; gap: 14px; align-items: flex-start; background: #eef4ff; border: 1px solid #cddcff;
+      border-left: 5px solid #4285f4; border-radius: 8px; padding: 14px 18px; margin-bottom: 22px; }
+    .guide .intro i { color: #4285f4; font-size: 1.6rem; margin-top: 2px; }
+    .guide .intro p { margin: 0; }
+
+    /* OS tabs */
+    .os-label { font-weight: 700; margin-bottom: 8px; }
+    .os-tabs { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+    .os-tab { flex: 1 1 0; min-width: 130px; display: flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 14px; font-weight: 700; font-size: 1.05rem; cursor: pointer; background: var(--surface,#fff); color: var(--text,#333);
+      border: 2px solid var(--border,#e3e6ea); border-radius: 10px; transition: all .15s; }
+    .os-tab i { font-size: 1.3rem; }
+    .os-tab:hover { border-color: var(--accent,#b8c4d6); background: var(--surface-2,#f7f9fc); }
+    .os-tab.active { color: #fff; border-color: transparent; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+    .os-tab[data-os="windows"].active { background: #0078d4; }
+    .os-tab[data-os="macos"].active { background: #444; }
+    .os-tab[data-os="linux"].active { background: #e95420; }
+    .os-tab:focus { outline: 3px solid rgba(66,133,244,.45); outline-offset: 2px; }
+    .js .os-panel { display: none; }
+    .js .os-panel.active { display: block; }
+    .os-detect { font-size: .85rem; color: var(--muted,#6c757d); margin: -12px 0 18px; }
+
+    .step { border: 1px solid var(--border,#e3e6ea); border-radius: 10px; margin-bottom: 22px; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.05); background: var(--surface,#fff); }
+    .step-head { display: flex; align-items: center; gap: 14px; padding: 12px 18px; background: var(--surface-2,#f7f8fa);
+      border-bottom: 1px solid var(--border,#e3e6ea); }
+    .step-head h3 { margin: 0; font-size: 1.25rem; }
+    .step-num { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; }
+    .os-panel .step:nth-of-type(4n+1) .step-num { background: #4285f4; }
+    .os-panel .step:nth-of-type(4n+2) .step-num { background: #ea4335; }
+    .os-panel .step:nth-of-type(4n+3) .step-num { background: #f9ab00; }
+    .os-panel .step:nth-of-type(4n+4) .step-num { background: #34a853; }
+    .step-body { padding: 16px 20px 6px; }
+    .step-body p, .step-body ul { margin-bottom: 14px; }
+    .codebox { position: relative; margin: 6px 0 16px; }
+    .codebox pre { background: #0e1116; color: #e6edf3; border-radius: 8px; padding: 14px 64px 14px 16px; margin: 0;
+      font-size: .9rem; line-height: 1.5; overflow-x: auto; }
+    .codebox pre code { color: inherit; background: none; padding: 0; font-size: inherit; }
+    .codebox .prompt { color: #7d8590; user-select: none; }
+    .copy-btn { position: absolute; top: 8px; right: 8px; border: 1px solid #30363d; background: #21262d; color: #c9d1d9;
+      font-size: .75rem; border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+    .copy-btn:hover { background: #30363d; }
+    .callout { color: #1f2430; border-radius: 8px; padding: 10px 14px; margin: 4px 0 16px; font-size: .95rem; }
+    .callout.expect { background: #e9f7ee; border: 1px solid #b9e3c6; }
+    .callout.tip { background: #fff8e1; border: 1px solid #f3dd9a; }
+    .callout i { margin-right: 6px; }
+    .guide code { background: var(--surface-2,#f1f3f5); color: #c7254e; padding: 1px 6px; border-radius: 4px; font-size: .88em; }
+    .trouble th { background: var(--surface-2,#f7f8fa); }
+    .trouble td { vertical-align: top; }
+    .js .trouble tr[data-os]:not(.show) { display: none; }
+    .cta { text-align: center; margin: 28px 0 8px; }
+      .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 26px; }
+    .links a { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border: 2px solid var(--border,#e3e6ea);
+      border-radius: 10px; font-weight: 700; text-decoration: none; background: var(--surface,#fff); color: var(--text,#333); }
+    .links a:hover { border-color: #4285f4; }
+    .links i { font-size: 1.3rem; color: #4285f4; }
+    .step:nth-of-type(4n+1) .step-num { background: #4285f4; }
+    .step:nth-of-type(4n+2) .step-num { background: #ea4335; }
+    .step:nth-of-type(4n+3) .step-num { background: #f9ab00; }
+    .step:nth-of-type(4n+4) .step-num { background: #34a853; }
+  </style>
+  <link rel="icon" href="../../res/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+</head>
+
+<body class="site">
+  <header id="header">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <a class="navbar-brand gf-cairo" href="../../" aria-label="Aan Patel home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 100" width="70" height="28" role="img" aria-label="ap: Aan Patel">
+          <title>ap: Aan Patel</title>
+          <style>
+            .cur { animation: ap-blink 1.5s steps(1, end) infinite; }
+            @keyframes ap-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.15; } }
+            @media (prefers-reduced-motion: reduce) { .cur { animation: none; opacity: 1; } }
+          </style>
+          <path d="M22 33L42 48L22 63" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M68 26C76 18 110 17 110 36V76"/>
+            <path d="M110 46H83A15 15 0 1 0 83 76H94C104 76 110 70 110 60"/>
+            <path d="M139 19V90"/>
+            <path d="M139 36C139 23 151 19 164 19C181 19 191 31 191 47.5C191 64 181 76 164 76C151 76 139 71 139 58"/>
+          </g>
+          <rect class="cur" x="204" y="69" width="26" height="10" rx="3" fill="#5b76ff"/>
+        </svg></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item"><a class="nav-link" href="../../" id="nav-about">About Me</a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-projects" href="../../projects/">Projects</a></li>
+          <li class="nav-item active"><a class="nav-link" id="nav-community" href="../">Community<span
+                class="sr-only">(current)</span></a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-resume" href="../../resume/">Resume</a></li>
+        </ul>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" data-theme-choice="auto" aria-pressed="true" aria-label="Auto (match system)" title="Auto (match system)"><i class="fas fa-adjust"></i></button>
+        <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light" title="Light"><i class="fas fa-sun"></i></button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><i class="fas fa-moon"></i></button>
+      </div>
+      </div>
+    </nav>
+  </header>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Kubernetes Session 10: Follow Along</h1>
+      <p>GDG Chapel Hill Kubernetes Learning Series · Finalizers and Owner References</p>
+    </div>
+  </section>
+  <section class="container-fluid">
+    <div class="guide">
+      <!-- k8s-nav:start -->
+      <nav aria-label="breadcrumb"><ol class="breadcrumb" style="background:var(--surface-2,#f7f8fa);color:var(--text,#333)"><li class="breadcrumb-item"><a href="../../">Home</a></li><li class="breadcrumb-item"><a href="../">Community</a></li><li class="breadcrumb-item"><a href="../kubernetes/">Kubernetes Learning Series</a></li><li class="breadcrumb-item active" aria-current="page" style="color:var(--muted,#6c757d)">Session 10: Finalizers and Owner References</li></ol></nav>
+      <!-- k8s-nav:end -->
+      <div class="intro">
+        <i class="fas fa-bookmark"></i>
+        <p><b>Keep this tab open during the session.</b> Copy commands from here. Stuck? Type <code>STUCK</code> and the step number in the event chat.</p>
+      </div>
+
+      <div class="links">
+        <a href="k8s-session-10-slides.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>Slides (PDF)</a>
+        <a href="https://github.com/aannirajpatel/aannirajpatel.github.io/tree/master/community/k8s-session-10" target="_blank" rel="noopener"><i class="fab fa-github"></i>Lab files</a>
+        <a href="../k8s-setup/"><i class="fas fa-tools"></i>Setup guide</a>
+      </div>
+
+      <h2 class="h4" style="margin:26px 0 14px">Before you start</h2>
+      <div class="step">
+        <div class="step-head"><h3>Get the code and build it</h3></div>
+        <div class="step-body">
+<p>You need the Session 1 setup (Docker, kind, kubectl) and git. You do <strong>not</strong> need Go. If you did the preparation, only run the <code style="overflow-wrap:anywhere">cd</code> line.</p>
+<div class="codebox"><pre><code>git clone --depth 1 https://github.com/aannirajpatel/aannirajpatel.github.io
+cd aannirajpatel.github.io/community/k8s-session-10</code></pre></div>
+<div class="callout tip"><i class="fas fa-lightbulb"></i>Cloned it for Session 9? Run <code style="overflow-wrap:anywhere">git pull</code> inside <code style="overflow-wrap:anywhere">aannirajpatel.github.io</code> instead.</div>
+<p>Start the build now:</p>
+<div class="codebox"><pre><code>docker build -t weather-operator:session-10 operator</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>The last lines say <code style="overflow-wrap:anywhere">naming to docker.io/library/weather-operator:session-10</code>. It is quick if you built Session 9, and takes a few minutes if you did not.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><h3>Setup check</h3></div>
+        <div class="step-body">
+<div class="codebox"><pre><code>kubectl config use-context kind-k8s-learning
+kubectl get nodes</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>One node with status <code style="overflow-wrap:anywhere">Ready</code>. No cluster? Run <code style="overflow-wrap:anywhere">kind create cluster --name k8s-learning</code> first.</div>
+<p>Missed Session 9? This folder has the complete operator, so you can start here. In short: you create a <code style="overflow-wrap:anywhere">WeatherReport</code> for a city, and a small program in the cluster (the <strong>operator</strong>) fetches the weather and writes it into a ConfigMap.</p>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">The idea</h2>
+      <div class="step">
+        <div class="step-head"><h3>Who cleans up?</h3></div>
+        <div class="step-body">
+<p>In Session 9 we deleted a report and its ConfigMap stayed behind. Kubernetes has two tools for this:</p>
+<div style="overflow-x:auto"><table class="table table-bordered trouble">
+<thead>
+<tr>
+<th></th>
+<th>Owner reference</th>
+<th>Finalizer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In one sentence</td>
+<td>&quot;This ConfigMap <strong>belongs to</strong> that report&quot;</td>
+<td>&quot;<strong>Do not delete</strong> this report before I have cleaned up&quot;</td>
+</tr>
+<tr>
+<td>Who does the work</td>
+<td>Kubernetes itself</td>
+<td>Your controller</td>
+</tr>
+<tr>
+<td>Works for</td>
+<td>Objects in the same namespace</td>
+<td>Anything: shared objects, other namespaces, cloud resources</td>
+</tr>
+<tr>
+<td>If your controller is down</td>
+<td>Still works</td>
+<td>The delete waits</td>
+</tr>
+</tbody>
+</table></div>
+<p>Our operator now writes two things for each report:</p>
+<ul>
+<li>a ConfigMap in the report's namespace. It belongs to one report, so an <strong>owner reference</strong> is enough.</li>
+<li>one line on the <strong>weather board</strong>, a single ConfigMap in <code style="overflow-wrap:anywhere">weather-system</code> shared by all reports. It must not disappear with one report. Only our line must go, so we need a <strong>finalizer</strong>.</li>
+</ul>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Lab</h2>
+      <div class="step">
+        <div class="step-head"><div class="step-num">1</div><h3>Install the new operator</h3></div>
+        <div class="step-body">
+<div class="codebox"><pre><code>kind load docker-image weather-operator:session-10 --name k8s-learning
+kubectl apply -k operator/config
+kubectl -n weather-system rollout status deployment/weather-operator</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">deployment &quot;weather-operator&quot; successfully rolled out</code></div>
+<p>Type <code style="overflow-wrap:anywhere">1</code> in chat.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">2</div><h3>Owner references: it belongs to the report</h3></div>
+        <div class="step-body">
+<p>This is <code style="overflow-wrap:anywhere">reports.yaml</code>, already in your folder:</p>
+<div class="codebox"><pre><code>apiVersion: weather.gdgchapelhill.dev/v1alpha1
+kind: WeatherReport
+metadata:
+  name: chapel-hill
+spec:
+  city: Chapel Hill
+---
+apiVersion: weather.gdgchapelhill.dev/v1alpha1
+kind: WeatherReport
+metadata:
+  name: durham
+spec:
+  city: Durham</code></pre></div>
+<div class="codebox"><pre><code>kubectl apply -f reports.yaml
+kubectl wait --for=condition=Ready wr --all --timeout=60s
+kubectl get wr
+kubectl get configmap chapel-hill-weather -o yaml</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>In the ConfigMap, under <code style="overflow-wrap:anywhere">metadata</code>, there is an <code style="overflow-wrap:anywhere">ownerReferences</code> entry with <code style="overflow-wrap:anywhere">kind: WeatherReport</code> and <code style="overflow-wrap:anywhere">name: chapel-hill</code>.</div>
+<p>The operator now also watches the ConfigMaps it owns. In Session 9 a deleted ConfigMap stayed gone. Try again:</p>
+<div class="codebox"><pre><code>kubectl delete configmap chapel-hill-weather
+kubectl get configmap chapel-hill-weather</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>It is already back, a second or two old.</div>
+<p>Type <code style="overflow-wrap:anywhere">2</code> in chat.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">3</div><h3>Finalizers: wait for me</h3></div>
+        <div class="step-body">
+<p>Look at the shared weather board, then at the report:</p>
+<div class="codebox"><pre><code>kubectl -n weather-system get configmap weather-board -o yaml
+kubectl get wr chapel-hill -o yaml</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>The board has one line for each report. The report has <code style="overflow-wrap:anywhere">finalizers:</code> with <code style="overflow-wrap:anywhere">weather.gdgchapelhill.dev/board</code>. That name is a note from our operator: &quot;I still have work to do here.&quot;</div>
+<p>Type <code style="overflow-wrap:anywhere">3</code> in chat.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">4</div><h3>Delete a report</h3></div>
+        <div class="step-body">
+<div class="codebox"><pre><code>kubectl delete wr durham
+kubectl get configmaps
+kubectl -n weather-system get configmap weather-board -o yaml
+kubectl -n weather-system logs deploy/weather-operator --tail=5</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">durham-weather</code> is gone. The <code style="overflow-wrap:anywhere">default.durham</code> line is gone from the board, and the Chapel Hill line is still there. The log says <code style="overflow-wrap:anywhere">removed the report from the weather board</code>.</div>
+<p>What happened, in order:</p>
+<ol>
+<li>You asked for the delete. Kubernetes saw the finalizer, so it only <strong>marked</strong> the report with a <code style="overflow-wrap:anywhere">deletionTimestamp</code>.</li>
+<li>The operator saw the mark, removed the line from the board, and took its finalizer off.</li>
+<li>No finalizers left, so Kubernetes deleted the report.</li>
+<li>Kubernetes saw that the owner of <code style="overflow-wrap:anywhere">durham-weather</code> was gone and deleted the ConfigMap too. This is called <strong>garbage collection</strong>.</li>
+</ol>
+<p>Type <code style="overflow-wrap:anywhere">4</code> in chat.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">5</div><h3>Break it: delete while the operator is down</h3></div>
+        <div class="step-body">
+<p>Stop the operator, then delete the other report. <code style="overflow-wrap:anywhere">--wait=false</code> gives you your terminal back.</p>
+<div class="codebox"><pre><code>kubectl -n weather-system scale deployment/weather-operator --replicas=0
+kubectl -n weather-system wait --for=delete pod -l app=weather-operator --timeout=60s
+kubectl delete wr chapel-hill --wait=false
+kubectl get wr
+kubectl get wr chapel-hill -o yaml</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>kubectl says <code style="overflow-wrap:anywhere">deleted</code>, but the report is still there. It has a <code style="overflow-wrap:anywhere">deletionTimestamp</code> and still has its finalizer. It is waiting for the operator.</div>
+<p>This is the most common reason why something is stuck in <code style="overflow-wrap:anywhere">Terminating</code>. The right fix is to bring the controller back:</p>
+<div class="codebox"><pre><code>kubectl -n weather-system scale deployment/weather-operator --replicas=1
+kubectl -n weather-system rollout status deployment/weather-operator
+kubectl get wr
+kubectl get configmaps</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>The report and its ConfigMap are gone. The operator started, saw the mark, and finished the job. (Still there? Run the last two commands again.)</div>
+<p>Type <code style="overflow-wrap:anywhere">5</code> in chat.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">6</div><h3>The emergency exit, and its price</h3></div>
+        <div class="step-body">
+<p>Sometimes the controller is gone for good. Then you can take the finalizer off by hand. Let us see what that costs.</p>
+<div class="codebox"><pre><code>kubectl apply -f reports.yaml
+kubectl wait --for=condition=Ready wr --all --timeout=60s
+kubectl -n weather-system scale deployment/weather-operator --replicas=0
+kubectl -n weather-system wait --for=delete pod -l app=weather-operator --timeout=60s
+kubectl delete wr durham --wait=false</code></pre></div>
+<p>This is <code style="overflow-wrap:anywhere">rescue.yaml</code>, already in your folder:</p>
+<div class="codebox"><pre><code># Last resort: takes all finalizers off an object, so it can go. Nothing gets cleaned up.
+metadata:
+  finalizers: null</code></pre></div>
+<div class="codebox"><pre><code>kubectl patch wr durham --type=merge --patch-file rescue.yaml
+kubectl get wr
+kubectl -n weather-system get configmap weather-board -o yaml</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>The report is gone, but its line is <strong>still on the board</strong>, and nobody will ever remove it. In a real cluster that line could be a cloud disk you keep paying for.</div>
+<p>Bring the operator back:</p>
+<div class="codebox"><pre><code>kubectl -n weather-system scale deployment/weather-operator --replicas=1
+kubectl -n weather-system rollout status deployment/weather-operator</code></pre></div>
+<p>Type <code style="overflow-wrap:anywhere">6</code> in chat.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><h3>See the code</h3></div>
+        <div class="step-body">
+<p>All changes since Session 9 are marked <code style="overflow-wrap:anywhere">NEW in Session 10</code> in <code style="overflow-wrap:anywhere">operator/internal/controller/weatherreport_controller.go</code>. There are five, and most are one or two lines. The clean-up itself is in the function <code style="overflow-wrap:anywhere">cleanUp</code>.</p>
+<div class="callout tip"><i class="fas fa-lightbulb"></i>Order matters. The operator adds the finalizer <strong>before</strong> it writes anything outside, and removes it <strong>after</strong> the clean-up. If it crashes in between, it starts again and nothing is lost.</div>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">The same thing on GKE</h2>
+      <div class="step">
+        <div class="step-head"><h3>Real finalizers you will meet</h3></div>
+        <div class="step-body">
+<ul>
+<li>A Service of type <code style="overflow-wrap:anywhere">LoadBalancer</code> gets the finalizer <code style="overflow-wrap:anywhere">service.kubernetes.io/load-balancer-cleanup</code>, so the Google Cloud load balancer is deleted before the Service disappears.</li>
+<li>A PersistentVolumeClaim has <code style="overflow-wrap:anywhere">kubernetes.io/pvc-protection</code>, so a disk is not deleted while a Pod uses it.</li>
+</ul>
+<p>If one of these is stuck, find out why. Removing the finalizer can leave a cloud resource running, and you pay for it.</p>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Clean up</h2>
+      <div class="step">
+        <div class="step-head"><h3>Order matters here too</h3></div>
+        <div class="step-body">
+<p>Delete the reports <strong>first</strong>, while the operator is still running. Then delete the operator.</p>
+<div class="codebox"><pre><code>kubectl delete wr --all
+kubectl delete -k operator/config</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>Both commands finish by themselves. You do not need to delete any ConfigMap by hand.</div>
+<div class="callout tip"><i class="fas fa-lightbulb"></i>The other way round, the reports wait for an operator that no longer exists, and the second command hangs. If that happens: press <code style="overflow-wrap:anywhere">Ctrl+C</code>, and run the <code style="overflow-wrap:anywhere">kubectl patch</code> command from step 6 for each report that is left.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">+</div><h3>Recap</h3></div>
+        <div class="step-body">
+<ul>
+<li>Owner reference: &quot;it belongs to me&quot;. Kubernetes cleans up.</li>
+<li>Finalizer: &quot;wait, I have to clean up first&quot;. Your controller cleans up.</li>
+<li>Stuck in <code style="overflow-wrap:anywhere">Terminating</code>? Look at the finalizers and find the controller behind them.</li>
+<li>Removing a finalizer by hand skips the clean-up.</li>
+</ul>
+<p><strong>Next:</strong> Session 11, Admission Webhooks. We put the weather into every new Pod that asks for it.</p>
+<p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0).</p>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Troubleshooting</h2>
+<div style="overflow-x:auto"><table class="table table-bordered trouble">
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code style="overflow-wrap:anywhere">docker build</code> cannot find the <code style="overflow-wrap:anywhere">operator</code> folder</td>
+<td>You are in the wrong folder. <code style="overflow-wrap:anywhere">cd</code> into <code style="overflow-wrap:anywhere">community/k8s-session-10</code>.</td>
+</tr>
+<tr>
+<td>Pod shows <code style="overflow-wrap:anywhere">ErrImageNeverPull</code> or <code style="overflow-wrap:anywhere">ImagePullBackOff</code></td>
+<td>Run the <code style="overflow-wrap:anywhere">kind load</code> command from step 1, then <code style="overflow-wrap:anywhere">kubectl -n weather-system delete pod -l app=weather-operator</code>.</td>
+</tr>
+<tr>
+<td><code style="overflow-wrap:anywhere">kubectl delete wr</code> hangs</td>
+<td>The operator is not running. Press <code style="overflow-wrap:anywhere">Ctrl+C</code>, check <code style="overflow-wrap:anywhere">kubectl -n weather-system get pods</code>, and scale it to 1.</td>
+</tr>
+<tr>
+<td><code style="overflow-wrap:anywhere">kubectl delete -k</code> hangs</td>
+<td>A report still has its finalizer. Press <code style="overflow-wrap:anywhere">Ctrl+C</code>, run <code style="overflow-wrap:anywhere">kubectl get wr -A</code>, and use the <code style="overflow-wrap:anywhere">kubectl patch</code> command from step 6.</td>
+</tr>
+<tr>
+<td>Reports do not get ready, message says <code style="overflow-wrap:anywhere">could not reach</code></td>
+<td>Your network blocks the weather service. Turn off the VPN. The operator tries again every minute.</td>
+</tr>
+<tr>
+<td>The ConfigMap is not back in step 2</td>
+<td>Run the second command again. It can take a second or two.</td>
+</tr>
+</tbody>
+</table></div>
+      <!-- k8s-nav:start -->
+      <nav aria-label="Sessions" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:28px 0 0"><a class="btn btn-outline-primary my-1 " href="../k8s-session-9/">&larr; Session 9</a><a class="btn btn-link my-1" href="../kubernetes/">Full syllabus</a><a class="btn btn-outline-primary my-1 " href="../k8s-session-11/">Session 11 &rarr;</a></nav>
+      <!-- k8s-nav:end -->
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="container">
+      &copy; <span class="copy-year">2026</span> Aan Patel. All rights reserved.
+      <div class="socials">
+        <a href="https://www.github.com/aannirajpatel/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/aan-patel/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/channel/UCsz3D_V6qmdwv0z_GVxe4Fg" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="mailto:aanpatel.tech@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+  <script src="https://code.jquery.com/jquery-3.2.1.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+    integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+    crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
+    integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV"
+    crossorigin="anonymous"></script>
+  <script>
+    // ---- Copy buttons ----
+    document.querySelectorAll('.codebox').forEach(function (box) {
+      var btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.type = 'button';
+      btn.textContent = 'Copy';
+      btn.addEventListener('click', function () {
+        var clone = box.querySelector('code').cloneNode(true);
+        clone.querySelectorAll('.prompt').forEach(function (p) { p.remove(); });
+        var text = clone.textContent.trim();
+        function done() { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { btn.textContent = 'Press Ctrl+C'; });
+        } else { btn.textContent = 'Press Ctrl+C'; }
+      });
+      box.appendChild(btn);
+    });
+
+  </script>
+  <script>document.querySelectorAll('.copy-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
+</body>
+
+</html>

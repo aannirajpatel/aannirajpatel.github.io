@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google tag (gtag.js) - Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X4N84SSXZE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-X4N84SSXZE');
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../fa/css/all.min.css" />
+  <link rel="stylesheet" href="../../css/styles.min.css" />
+  <script src="../../js/theme.js"></script>
+  <link rel="stylesheet" href="../../css/site.css" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description"
+    content="Mutual TLS, access rules and seeing your traffic." />
+  <meta property="og:title" content="Kubernetes Session 13: Istio 2: Security and Observability - GDG Chapel Hill">
+  <meta property="og:site_name" content="Aan Patel">
+  <meta property="og:url" content="https://www.aanpatel.tech/community/k8s-session-13/">
+  <link rel="canonical" href="https://www.aanpatel.tech/community/k8s-session-13/" />
+  <meta property="og:description"
+    content="Mutual TLS, access rules and seeing your traffic.">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="aanpatel99" />
+  <meta name="twitter:title" content="Kubernetes Session 13: Istio 2: Security and Observability - GDG Chapel Hill" />
+  <title>Kubernetes Session 13: Istio 2: Security and Observability - GDG Chapel Hill</title>
+  <style>
+    .guide { max-width: 860px; margin: 0 auto; padding: 0 12px 24px; }
+    .guide .intro { color: #1f2430; display: flex; gap: 14px; align-items: flex-start; background: #eef4ff; border: 1px solid #cddcff;
+      border-left: 5px solid #4285f4; border-radius: 8px; padding: 14px 18px; margin-bottom: 22px; }
+    .guide .intro i { color: #4285f4; font-size: 1.6rem; margin-top: 2px; }
+    .guide .intro p { margin: 0; }
+
+    /* OS tabs */
+    .os-label { font-weight: 700; margin-bottom: 8px; }
+    .os-tabs { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+    .os-tab { flex: 1 1 0; min-width: 130px; display: flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 14px; font-weight: 700; font-size: 1.05rem; cursor: pointer; background: var(--surface,#fff); color: var(--text,#333);
+      border: 2px solid var(--border,#e3e6ea); border-radius: 10px; transition: all .15s; }
+    .os-tab i { font-size: 1.3rem; }
+    .os-tab:hover { border-color: var(--accent,#b8c4d6); background: var(--surface-2,#f7f9fc); }
+    .os-tab.active { color: #fff; border-color: transparent; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+    .os-tab[data-os="windows"].active { background: #0078d4; }
+    .os-tab[data-os="macos"].active { background: #444; }
+    .os-tab[data-os="linux"].active { background: #e95420; }
+    .os-tab:focus { outline: 3px solid rgba(66,133,244,.45); outline-offset: 2px; }
+    .js .os-panel { display: none; }
+    .js .os-panel.active { display: block; }
+    .os-detect { font-size: .85rem; color: var(--muted,#6c757d); margin: -12px 0 18px; }
+
+    .step { border: 1px solid var(--border,#e3e6ea); border-radius: 10px; margin-bottom: 22px; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.05); background: var(--surface,#fff); }
+    .step-head { display: flex; align-items: center; gap: 14px; padding: 12px 18px; background: var(--surface-2,#f7f8fa);
+      border-bottom: 1px solid var(--border,#e3e6ea); }
+    .step-head h3 { margin: 0; font-size: 1.25rem; }
+    .step-num { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; }
+    .os-panel .step:nth-of-type(4n+1) .step-num { background: #4285f4; }
+    .os-panel .step:nth-of-type(4n+2) .step-num { background: #ea4335; }
+    .os-panel .step:nth-of-type(4n+3) .step-num { background: #f9ab00; }
+    .os-panel .step:nth-of-type(4n+4) .step-num { background: #34a853; }
+    .step-body { padding: 16px 20px 6px; }
+    .step-body p, .step-body ul { margin-bottom: 14px; }
+    .codebox { position: relative; margin: 6px 0 16px; }
+    .codebox pre { background: #0e1116; color: #e6edf3; border-radius: 8px; padding: 14px 64px 14px 16px; margin: 0;
+      font-size: .9rem; line-height: 1.5; overflow-x: auto; }
+    .codebox pre code { color: inherit; background: none; padding: 0; font-size: inherit; }
+    .codebox .prompt { color: #7d8590; user-select: none; }
+    .copy-btn { position: absolute; top: 8px; right: 8px; border: 1px solid #30363d; background: #21262d; color: #c9d1d9;
+      font-size: .75rem; border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+    .copy-btn:hover { background: #30363d; }
+    .callout { color: #1f2430; border-radius: 8px; padding: 10px 14px; margin: 4px 0 16px; font-size: .95rem; }
+    .callout.expect { background: #e9f7ee; border: 1px solid #b9e3c6; }
+    .callout.tip { background: #fff8e1; border: 1px solid #f3dd9a; }
+    .callout i { margin-right: 6px; }
+    .guide code { background: var(--surface-2,#f1f3f5); color: #c7254e; padding: 1px 6px; border-radius: 4px; font-size: .88em; }
+    .trouble th { background: var(--surface-2,#f7f8fa); }
+    .trouble td { vertical-align: top; }
+    .js .trouble tr[data-os]:not(.show) { display: none; }
+    .cta { text-align: center; margin: 28px 0 8px; }
+      .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 26px; }
+    .links a { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border: 2px solid var(--border,#e3e6ea);
+      border-radius: 10px; font-weight: 700; text-decoration: none; background: var(--surface,#fff); color: var(--text,#333); }
+    .links a:hover { border-color: #4285f4; }
+    .links i { font-size: 1.3rem; color: #4285f4; }
+    .step:nth-of-type(4n+1) .step-num { background: #4285f4; }
+    .step:nth-of-type(4n+2) .step-num { background: #ea4335; }
+    .step:nth-of-type(4n+3) .step-num { background: #f9ab00; }
+    .step:nth-of-type(4n+4) .step-num { background: #34a853; }
+  </style>
+  <link rel="icon" href="../../res/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+</head>
+
+<body class="site">
+  <header id="header">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <a class="navbar-brand gf-cairo" href="../../" aria-label="Aan Patel home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 100" width="70" height="28" role="img" aria-label="ap: Aan Patel">
+          <title>ap: Aan Patel</title>
+          <style>
+            .cur { animation: ap-blink 1.5s steps(1, end) infinite; }
+            @keyframes ap-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.15; } }
+            @media (prefers-reduced-motion: reduce) { .cur { animation: none; opacity: 1; } }
+          </style>
+          <path d="M22 33L42 48L22 63" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M68 26C76 18 110 17 110 36V76"/>
+            <path d="M110 46H83A15 15 0 1 0 83 76H94C104 76 110 70 110 60"/>
+            <path d="M139 19V90"/>
+            <path d="M139 36C139 23 151 19 164 19C181 19 191 31 191 47.5C191 64 181 76 164 76C151 76 139 71 139 58"/>
+          </g>
+          <rect class="cur" x="204" y="69" width="26" height="10" rx="3" fill="#5b76ff"/>
+        </svg></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item"><a class="nav-link" href="../../" id="nav-about">About Me</a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-projects" href="../../projects/">Projects</a></li>
+          <li class="nav-item active"><a class="nav-link" id="nav-community" href="../">Community<span
+                class="sr-only">(current)</span></a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-resume" href="../../resume/">Resume</a></li>
+        </ul>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" data-theme-choice="auto" aria-pressed="true" aria-label="Auto (match system)" title="Auto (match system)"><i class="fas fa-adjust"></i></button>
+        <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light" title="Light"><i class="fas fa-sun"></i></button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><i class="fas fa-moon"></i></button>
+      </div>
+      </div>
+    </nav>
+  </header>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Kubernetes Session 13: Follow Along</h1>
+      <p>GDG Chapel Hill Kubernetes Learning Series · Istio 2: Security and Observability</p>
+    </div>
+  </section>
+  <section class="container-fluid">
+    <div class="guide">
+      <!-- k8s-nav:start -->
+      <nav aria-label="breadcrumb"><ol class="breadcrumb" style="background:var(--surface-2,#f7f8fa);color:var(--text,#333)"><li class="breadcrumb-item"><a href="../../">Home</a></li><li class="breadcrumb-item"><a href="../">Community</a></li><li class="breadcrumb-item"><a href="../kubernetes/">Kubernetes Learning Series</a></li><li class="breadcrumb-item active" aria-current="page" style="color:var(--muted,#6c757d)">Session 13: Istio 2: Security and Observability</li></ol></nav>
+      <!-- k8s-nav:end -->
+      <div class="intro">
+        <i class="fas fa-bookmark"></i>
+        <p><b>Keep this tab open during the session.</b> Copy commands from here. Stuck? Type <code>STUCK</code> and the step number in the event chat.</p>
+      </div>
+
+      <div class="links">
+        <a href="k8s-session-13-slides.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>Slides (PDF)</a>
+        <a href="https://github.com/aannirajpatel/aannirajpatel.github.io/tree/master/community/k8s-session-13" target="_blank" rel="noopener"><i class="fab fa-github"></i>Lab files</a>
+        <a href="../k8s-setup/"><i class="fas fa-tools"></i>Setup guide</a>
+      </div>
+
+      <h2 class="h4" style="margin:26px 0 14px">Before you start</h2>
+      <div class="step">
+        <div class="step-head"><h3>Check your setup</h3></div>
+        <div class="step-body">
+<p>You need Docker, kind and kubectl from Session 1, plus <code style="overflow-wrap:anywhere">istioctl</code> 1.32.2. No <code style="overflow-wrap:anywhere">istioctl</code> yet? Follow <a href="../k8s-session-12/#install-istioctl">Install istioctl on the Session 12 page</a>, it takes a few minutes. You do not need to have done the rest of Session 12.</p>
+<div class="codebox"><pre><code>kubectl config current-context</code></pre></div>
+<div class="codebox"><pre><code>kubectl get nodes</code></pre></div>
+<div class="codebox"><pre><code>istioctl version --remote=false</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">kind-k8s-learning</code>, a node that is <code style="overflow-wrap:anywhere">Ready</code>, and <code style="overflow-wrap:anywhere">client version: 1.32.2</code>.</div>
+<p>No cluster? Run <code style="overflow-wrap:anywhere">kind create cluster --name k8s-learning</code>.</p>
+<div class="callout tip"><i class="fas fa-lightbulb"></i>Give Docker at least 4 GB of memory. On Windows, use PowerShell or WSL, not Git Bash. Use two terminals today.</div>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">The idea</h2>
+      <div class="step">
+        <div class="step-head"><h3>Two questions for every request</h3></div>
+        <div class="step-body">
+<p>By default, any Pod can call any other Pod, and nobody checks who is calling. A service mesh can answer two questions on every request:</p>
+<div style="overflow-x:auto"><table class="table table-bordered trouble">
+<thead>
+<tr>
+<th>Question</th>
+<th>Istio feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who are you, really?</td>
+<td><strong>Mutual TLS</strong> (mTLS): both sides show a certificate, and the traffic is encrypted</td>
+</tr>
+<tr>
+<td>Are you allowed to do this?</td>
+<td><strong>AuthorizationPolicy</strong>: a list of callers and what they may do</td>
+</tr>
+</tbody>
+</table></div>
+<p>The identity in the certificate is the Pod's <strong>ServiceAccount</strong>, the same object you met in Session 5. Istio creates and renews the certificates. Your app does nothing.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><h3>How this differs from a NetworkPolicy</h3></div>
+        <div class="step-body">
+<div style="overflow-x:auto"><table class="table table-bordered trouble">
+<thead>
+<tr>
+<th>NetworkPolicy (Session 5)</th>
+<th>AuthorizationPolicy (today)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Matches Pod labels and ports</td>
+<td>Matches a proven identity</td>
+</tr>
+<tr>
+<td>Allows or blocks a connection</td>
+<td>Allows or blocks a request, such as <code style="overflow-wrap:anywhere">GET</code> but not <code style="overflow-wrap:anywhere">DELETE</code></td>
+</tr>
+<tr>
+<td>Enforced by the cluster network</td>
+<td>Enforced by the sidecar</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use both: they protect in different places.</p>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Lab</h2>
+      <div class="step">
+        <div class="step-head"><div class="step-num">1</div><h3>Start Istio, the dashboard and the app</h3></div>
+        <div class="step-body">
+<p>Make an empty folder, open a terminal in it, and keep all of today's files there.</p>
+<p>Download the file:</p>
+<div class="codebox"><pre><code>curl -L -o istio.yaml https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-13/istio.yaml</code></pre></div>
+<p>Or save this as <code style="overflow-wrap:anywhere">istio.yaml</code>:</p>
+<div class="codebox"><pre><code># A small Istio install for a laptop: the control plane (istiod) only.
+# Without these settings istiod asks for 2 GB of memory and may not fit.
+apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+spec:
+  profile: minimal
+  values:
+    pilot:
+      resources:
+        requests:
+          cpu: 50m
+          memory: 256Mi
+    global:
+      proxy:
+        resources:
+          requests:
+            cpu: 10m
+            memory: 64Mi</code></pre></div>
+<div class="codebox"><pre><code>istioctl install -f istio.yaml -y</code></pre></div>
+<p><strong>Prometheus</strong> collects numbers from the sidecars. <strong>Kiali</strong> draws them as a map. Start both now so they are ready for step 6.</p>
+<div class="codebox"><pre><code>kubectl apply -f https://raw.githubusercontent.com/istio/istio/1.32.2/samples/addons/prometheus.yaml</code></pre></div>
+<div class="codebox"><pre><code>kubectl apply -f https://raw.githubusercontent.com/istio/istio/1.32.2/samples/addons/kiali.yaml</code></pre></div>
+<p>Ask for sidecars in the <code style="overflow-wrap:anywhere">default</code> namespace:</p>
+<div class="codebox"><pre><code>kubectl label namespace default istio-injection=enabled --overwrite</code></pre></div>
+<p>Now three files. The app: <code style="overflow-wrap:anywhere">web</code>, and two callers named <code style="overflow-wrap:anywhere">client</code> and <code style="overflow-wrap:anywhere">guest</code>.</p>
+<p>Download the file:</p>
+<div class="codebox"><pre><code>curl -L -o app.yaml https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-13/app.yaml</code></pre></div>
+<p>Or save this as <code style="overflow-wrap:anywhere">app.yaml</code>:</p>
+<div class="codebox"><pre><code># web answers with the identity of whoever called it.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-conf
+data:
+  default.conf: |
+    # The sidecar adds this header after it has checked the caller's certificate.
+    map $http_x_forwarded_client_cert $caller {
+      default                 &quot;unknown (plain text)&quot;;
+      &quot;~URI=(?&lt;id&gt;[^;,]+)&quot;    $id;
+    }
+    server {
+      listen 80;
+      location / {
+        return 200 &quot;hello from web, you are: $caller\n&quot;;
+      }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: web }
+  template:
+    metadata:
+      labels: { app: web, version: v1 }
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet: { path: /, port: 80 }
+            periodSeconds: 3
+          volumeMounts:
+            - name: conf
+              mountPath: /etc/nginx/conf.d
+      volumes:
+        - name: conf
+          configMap:
+            name: web-conf
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  selector: { app: web }
+  ports:
+    - name: http
+      port: 80
+---
+# Two callers inside the mesh. The only real difference is the ServiceAccount.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: client
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: guest
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: client
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: client }
+  template:
+    metadata:
+      labels: { app: client }
+    spec:
+      serviceAccountName: client
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: curl
+          image: curlimages/curl:8.11.1
+          command: [sleep, infinity]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: guest
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: guest }
+  template:
+    metadata:
+      labels: { app: guest }
+    spec:
+      serviceAccountName: guest
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: curl
+          image: curlimages/curl:8.11.1
+          command: [sleep, infinity]</code></pre></div>
+<p>A third caller, in a namespace that gets no sidecar:</p>
+<p>Download the file:</p>
+<div class="codebox"><pre><code>curl -L -o outsider.yaml https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-13/outsider.yaml</code></pre></div>
+<p>Or save this as <code style="overflow-wrap:anywhere">outsider.yaml</code>:</p>
+<div class="codebox"><pre><code># A caller with no sidecar: its namespace is not labelled for injection.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: outside
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: outsider
+  namespace: outside
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: outsider }
+  template:
+    metadata:
+      labels: { app: outsider }
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: curl
+          image: curlimages/curl:8.11.1
+          command: [sleep, infinity]</code></pre></div>
+<p>And a setting that makes each sidecar log every request:</p>
+<p>Download the file:</p>
+<div class="codebox"><pre><code>curl -L -o access-logs.yaml https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-13/access-logs.yaml</code></pre></div>
+<p>Or save this as <code style="overflow-wrap:anywhere">access-logs.yaml</code>:</p>
+<div class="codebox"><pre><code># Every sidecar in this namespace writes one log line per request.
+apiVersion: telemetry.istio.io/v1
+kind: Telemetry
+metadata:
+  name: access-logs
+spec:
+  accessLogging:
+    - providers:
+        - name: envoy</code></pre></div>
+<div class="codebox"><pre><code>kubectl apply -f access-logs.yaml -f app.yaml -f outsider.yaml</code></pre></div>
+<div class="codebox"><pre><code>kubectl rollout status deployment/web</code></pre></div>
+<div class="codebox"><pre><code>kubectl rollout status deployment/client</code></pre></div>
+<div class="codebox"><pre><code>kubectl rollout status deployment/guest</code></pre></div>
+<div class="codebox"><pre><code>kubectl rollout status deployment/outsider -n outside</code></pre></div>
+<div class="codebox"><pre><code>kubectl get pods</code></pre></div>
+<div class="codebox"><pre><code>kubectl get pods -n outside</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">web</code>, <code style="overflow-wrap:anywhere">client</code> and <code style="overflow-wrap:anywhere">guest</code> are <code style="overflow-wrap:anywhere">2/2</code>. <code style="overflow-wrap:anywhere">outsider</code> is <code style="overflow-wrap:anywhere">1/1</code>: no sidecar. Type <code style="overflow-wrap:anywhere">1</code> in chat.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">2</div><h3>Ask web who is calling</h3></div>
+        <div class="step-body">
+<p><code style="overflow-wrap:anywhere">web</code> replies with the identity its sidecar saw.</p>
+<div class="codebox"><pre><code>kubectl exec deploy/client -- curl -s http://web</code></pre></div>
+<div class="codebox"><pre><code>kubectl exec deploy/guest -- curl -s http://web</code></pre></div>
+<div class="codebox"><pre><code>kubectl exec -n outside deploy/outsider -- curl -s http://web.default</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">.../ns/default/sa/client</code>, then <code style="overflow-wrap:anywhere">.../ns/default/sa/guest</code>, then <code style="overflow-wrap:anywhere">unknown (plain text)</code>. Type <code style="overflow-wrap:anywhere">2</code>.</div>
+<p>The first two calls already used mutual TLS. You turned nothing on: two sidecars do it by default. The outsider has no certificate, so its call was plain text, and <code style="overflow-wrap:anywhere">web</code> still answered.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">3</div><h3>Refuse plain text</h3></div>
+        <div class="step-body">
+<p>The default mode accepts both kinds of traffic, which helps while you move apps into the mesh. <code style="overflow-wrap:anywhere">STRICT</code> accepts only mutual TLS.</p>
+<p>Download the file:</p>
+<div class="codebox"><pre><code>curl -L -o strict.yaml https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-13/strict.yaml</code></pre></div>
+<p>Or save this as <code style="overflow-wrap:anywhere">strict.yaml</code>:</p>
+<div class="codebox"><pre><code>apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: default        # no selector: covers every Pod in this namespace
+spec:
+  mtls:
+    mode: STRICT       # the default is PERMISSIVE: accept both</code></pre></div>
+<div class="codebox"><pre><code>kubectl apply -f strict.yaml</code></pre></div>
+<div class="codebox"><pre><code>sleep 10</code></pre></div>
+<div class="codebox"><pre><code>kubectl exec -n outside deploy/outsider -- curl -sS http://web.default</code></pre></div>
+<div class="codebox"><pre><code>kubectl exec deploy/client -- curl -s http://web</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>The outsider gets <code style="overflow-wrap:anywhere">Connection reset by peer</code>. The client still works. Type <code style="overflow-wrap:anywhere">3</code>.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">4</div><h3>Allow one caller</h3></div>
+        <div class="step-body">
+<p><code style="overflow-wrap:anywhere">guest</code> can still get in. Allow only <code style="overflow-wrap:anywhere">client</code>, and only to read.</p>
+<p>Download the file:</p>
+<div class="codebox"><pre><code>curl -L -o allow-client.yaml https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-13/allow-client.yaml</code></pre></div>
+<p>Or save this as <code style="overflow-wrap:anywhere">allow-client.yaml</code>:</p>
+<div class="codebox"><pre><code>apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: web
+spec:
+  selector:
+    matchLabels:
+      app: web
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals: [&quot;cluster.local/ns/default/sa/client&quot;]
+      to:
+        - operation:
+            methods: [&quot;GET&quot;]</code></pre></div>
+<p>Once an <code style="overflow-wrap:anywhere">ALLOW</code> policy covers a Pod, everything not on the list is refused.</p>
+<div class="codebox"><pre><code>kubectl apply -f allow-client.yaml</code></pre></div>
+<div class="codebox"><pre><code>sleep 10</code></pre></div>
+<div class="codebox"><pre><code>kubectl exec deploy/client -- curl -s http://web</code></pre></div>
+<div class="codebox"><pre><code>kubectl exec deploy/guest -- curl -s http://web</code></pre></div>
+<div class="codebox"><pre><code>kubectl exec deploy/client -- curl -s -X DELETE http://web</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>The client's normal request works. The guest, and the client's <code style="overflow-wrap:anywhere">DELETE</code>, get <code style="overflow-wrap:anywhere">RBAC: access denied</code>. Type <code style="overflow-wrap:anywhere">4</code>.</div>
+<div class="callout tip"><i class="fas fa-lightbulb"></i>The <code style="overflow-wrap:anywhere">sleep 10</code> matters: a new rule takes a few seconds to reach every sidecar. If the guest still gets in, wait and run the line again.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">5</div><h3>Break it, then read the log</h3></div>
+        <div class="step-body">
+<p>A typo in a policy locks out a real user. In <code style="overflow-wrap:anywhere">allow-client.yaml</code> change <code style="overflow-wrap:anywhere">sa/client</code> to <code style="overflow-wrap:anywhere">sa/clinet</code>, and save.</p>
+<div class="codebox"><pre><code>kubectl apply -f allow-client.yaml</code></pre></div>
+<div class="codebox"><pre><code>sleep 10</code></pre></div>
+<div class="codebox"><pre><code>kubectl exec deploy/client -- curl -s http://web</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">RBAC: access denied</code>, for the caller you meant to allow. Kubernetes accepted the file: it cannot know the name is wrong.</div>
+<p>Ask the sidecar of <code style="overflow-wrap:anywhere">web</code> why:</p>
+<div class="codebox"><pre><code>kubectl logs deploy/web -c istio-proxy --tail=3</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>A line with <code style="overflow-wrap:anywhere">403</code> and <code style="overflow-wrap:anywhere">rbac_access_denied_matched_policy[none]</code>: no rule matched this caller.</div>
+<p>So compare the name in the policy with the identity from step 2. Change it back to <code style="overflow-wrap:anywhere">sa/client</code>, save, and apply.</p>
+<div class="codebox"><pre><code>kubectl apply -f allow-client.yaml</code></pre></div>
+<div class="codebox"><pre><code>sleep 10</code></pre></div>
+<div class="codebox"><pre><code>kubectl exec deploy/client -- curl -s http://web</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>The client is back. Type <code style="overflow-wrap:anywhere">5</code>.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">6</div><h3>See the traffic</h3></div>
+        <div class="step-body">
+<p>Make both callers send one request a second, in the background.</p>
+<div class="codebox"><pre><code>kubectl exec deploy/client -- sh -c 'while true; do curl -s -o /dev/null http://web; sleep 1; done &gt;/dev/null 2&gt;&amp;1 &amp;'</code></pre></div>
+<div class="codebox"><pre><code>kubectl exec deploy/guest -- sh -c 'while true; do curl -s -o /dev/null http://web; sleep 1; done &gt;/dev/null 2&gt;&amp;1 &amp;'</code></pre></div>
+<div class="codebox"><pre><code>kubectl rollout status deployment/kiali -n istio-system</code></pre></div>
+<p>In a <strong>second terminal</strong>, open a path to the dashboard and leave it running:</p>
+<div class="codebox"><pre><code>kubectl port-forward -n istio-system service/kiali 20001:20001</code></pre></div>
+<p>Then open this address in your browser:</p>
+<div class="codebox"><pre><code>http://localhost:20001/kiali/console/graph/namespaces?namespaces=default&amp;graphType=workload&amp;duration=60</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>After about a minute, a map: <code style="overflow-wrap:anywhere">client</code> and <code style="overflow-wrap:anywhere">guest</code> point at <code style="overflow-wrap:anywhere">web</code>. The guest's line is red, because all its requests are refused. Click a line to see its numbers.</div>
+<p>Open the <strong>Display</strong> menu and turn on <strong>Security</strong>.</p>
+<div class="callout expect"><i class="fas fa-check-circle"></i>A padlock on the lines: that traffic used mutual TLS. Type <code style="overflow-wrap:anywhere">6</code>.</div>
+<p>You did not add one line of monitoring code. The sidecars see every request, so they can count it.</p>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Wrap up</h2>
+      <div class="step">
+        <div class="step-head"><h3>On GKE</h3></div>
+        <div class="step-body">
+<p>Cloud Service Mesh, Google's managed Istio, uses the same <code style="overflow-wrap:anywhere">PeerAuthentication</code> and <code style="overflow-wrap:anywhere">AuthorizationPolicy</code> types, and sends its numbers to Google Cloud's own monitoring. It can cost money, so check pricing first. The Prometheus and Kiali files used today are samples for learning, with no login. Do not expose them to the internet.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><h3>Clean up</h3></div>
+        <div class="step-body">
+<p>Press Ctrl+C in the second terminal, then:</p>
+<div class="codebox"><pre><code>kubectl delete -f allow-client.yaml -f strict.yaml -f access-logs.yaml -f app.yaml -f outsider.yaml</code></pre></div>
+<div class="codebox"><pre><code>kubectl label namespace default istio-injection-</code></pre></div>
+<div class="codebox"><pre><code>istioctl uninstall --purge -y</code></pre></div>
+<div class="codebox"><pre><code>kubectl delete namespace istio-system</code></pre></div>
+<p>This removes Istio and gives your laptop its memory back.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">+</div><h3>Recap</h3></div>
+        <div class="step-body">
+<ul>
+<li>Sidecars use mutual TLS with each other by default. <code style="overflow-wrap:anywhere">STRICT</code> refuses everything else.</li>
+<li>An AuthorizationPolicy says who may call, by ServiceAccount, and what they may do.</li>
+<li>Sidecars measure every request. Logs tell you why one failed, and Kiali shows the whole map.</li>
+</ul>
+<p><strong>Next:</strong> Capstone: Deploy to GKE.</p>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Troubleshooting</h2>
+<div style="overflow-x:auto"><table class="table table-bordered trouble">
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code style="overflow-wrap:anywhere">istioctl</code> is not found</td>
+<td>Open a new terminal. Still missing? Repeat the <a href="../k8s-session-12/#install-istioctl">install steps</a></td>
+</tr>
+<tr>
+<td><code style="overflow-wrap:anywhere">web</code>, <code style="overflow-wrap:anywhere">client</code> or <code style="overflow-wrap:anywhere">guest</code> shows <code style="overflow-wrap:anywhere">1/1</code></td>
+<td>Run the label command in step 1, then <code style="overflow-wrap:anywhere">kubectl rollout restart deployment</code></td>
+</tr>
+<tr>
+<td>The client says <code style="overflow-wrap:anywhere">unknown (plain text)</code></td>
+<td>Its Pod has no sidecar. Same fix as above</td>
+</tr>
+<tr>
+<td>A Pod stays <code style="overflow-wrap:anywhere">Pending</code></td>
+<td>Docker has too little memory. Give it 4 GB</td>
+</tr>
+<tr>
+<td>A policy seems to do nothing</td>
+<td>Wait a few seconds and retry. Then check it is there: <code style="overflow-wrap:anywhere">kubectl get authorizationpolicy,peerauthentication</code></td>
+</tr>
+<tr>
+<td>Kiali shows an empty graph</td>
+<td>Wait a minute, then press the blue refresh button. Check that both background loops were started, and that the namespace is <code style="overflow-wrap:anywhere">default</code></td>
+</tr>
+<tr>
+<td>Port 20001 is in use</td>
+<td>Use <code style="overflow-wrap:anywhere">20002:20001</code> in the port-forward line and <code style="overflow-wrap:anywhere">localhost:20002</code> in the browser</td>
+</tr>
+</tbody>
+</table></div>
+      <!-- k8s-nav:start -->
+      <nav aria-label="Sessions" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:28px 0 0"><a class="btn btn-outline-primary my-1 " href="../k8s-session-12/">&larr; Session 12</a><a class="btn btn-link my-1" href="../kubernetes/">Full syllabus</a><a class="btn btn-outline-primary my-1 " href="../k8s-session-14/">Session 14 &rarr;</a></nav>
+      <!-- k8s-nav:end -->
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="container">
+      &copy; <span class="copy-year">2026</span> Aan Patel. All rights reserved.
+      <div class="socials">
+        <a href="https://www.github.com/aannirajpatel/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/aan-patel/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/channel/UCsz3D_V6qmdwv0z_GVxe4Fg" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="mailto:aanpatel.tech@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+  <script src="https://code.jquery.com/jquery-3.2.1.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+    integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+    crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
+    integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV"
+    crossorigin="anonymous"></script>
+  <script>
+    // ---- Copy buttons ----
+    document.querySelectorAll('.codebox').forEach(function (box) {
+      var btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.type = 'button';
+      btn.textContent = 'Copy';
+      btn.addEventListener('click', function () {
+        var clone = box.querySelector('code').cloneNode(true);
+        clone.querySelectorAll('.prompt').forEach(function (p) { p.remove(); });
+        var text = clone.textContent.trim();
+        function done() { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { btn.textContent = 'Press Ctrl+C'; });
+        } else { btn.textContent = 'Press Ctrl+C'; }
+      });
+      box.appendChild(btn);
+    });
+
+  </script>
+  <script>document.querySelectorAll('.copy-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
+</body>
+
+</html>

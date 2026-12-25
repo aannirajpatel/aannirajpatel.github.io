@@ -1,0 +1,26 @@
+# Tells the API server: before you save a Pod with our label, ask us.
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingWebhookConfiguration
+metadata:
+  name: weather-injector
+webhooks:
+  - name: inject.weather.gdgchapelhill.dev
+    clientConfig:
+      service:
+        namespace: weather-system
+        name: weather-operator-webhook
+        path: /mutate-pods
+      # caBundle: the operator fills this in when it starts
+    rules: # when: a Pod is created
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE"]
+        resources: ["pods"]
+    objectSelector: # which: only Pods with this label
+      matchExpressions:
+        - key: weather.gdgchapelhill.dev/inject
+          operator: Exists
+    failurePolicy: Fail # if we do not answer: Fail = refuse the Pod, Ignore = let it in
+    timeoutSeconds: 5
+    sideEffects: None
+    admissionReviewVersions: ["v1"]

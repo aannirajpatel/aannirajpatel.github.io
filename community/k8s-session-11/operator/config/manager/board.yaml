@@ -1,0 +1,6 @@
+# One shared list with a line for every report. The operator fills it in.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: weather-board
+  namespace: weather-system

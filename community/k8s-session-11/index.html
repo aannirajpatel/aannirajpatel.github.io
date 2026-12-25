@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google tag (gtag.js) - Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X4N84SSXZE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-X4N84SSXZE');
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../fa/css/all.min.css" />
+  <link rel="stylesheet" href="../../css/styles.min.css" />
+  <script src="../../js/theme.js"></script>
+  <link rel="stylesheet" href="../../css/site.css" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description"
+    content="Inject the weather into every new Pod that asks for it." />
+  <meta property="og:title" content="Kubernetes Session 11: Admission Webhooks - GDG Chapel Hill">
+  <meta property="og:site_name" content="Aan Patel">
+  <meta property="og:url" content="https://www.aanpatel.tech/community/k8s-session-11/">
+  <link rel="canonical" href="https://www.aanpatel.tech/community/k8s-session-11/" />
+  <meta property="og:description"
+    content="Inject the weather into every new Pod that asks for it.">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="aanpatel99" />
+  <meta name="twitter:title" content="Kubernetes Session 11: Admission Webhooks - GDG Chapel Hill" />
+  <title>Kubernetes Session 11: Admission Webhooks - GDG Chapel Hill</title>
+  <style>
+    .guide { max-width: 860px; margin: 0 auto; padding: 0 12px 24px; }
+    .guide .intro { color: #1f2430; display: flex; gap: 14px; align-items: flex-start; background: #eef4ff; border: 1px solid #cddcff;
+      border-left: 5px solid #4285f4; border-radius: 8px; padding: 14px 18px; margin-bottom: 22px; }
+    .guide .intro i { color: #4285f4; font-size: 1.6rem; margin-top: 2px; }
+    .guide .intro p { margin: 0; }
+
+    /* OS tabs */
+    .os-label { font-weight: 700; margin-bottom: 8px; }
+    .os-tabs { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+    .os-tab { flex: 1 1 0; min-width: 130px; display: flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 14px; font-weight: 700; font-size: 1.05rem; cursor: pointer; background: var(--surface,#fff); color: var(--text,#333);
+      border: 2px solid var(--border,#e3e6ea); border-radius: 10px; transition: all .15s; }
+    .os-tab i { font-size: 1.3rem; }
+    .os-tab:hover { border-color: var(--accent,#b8c4d6); background: var(--surface-2,#f7f9fc); }
+    .os-tab.active { color: #fff; border-color: transparent; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+    .os-tab[data-os="windows"].active { background: #0078d4; }
+    .os-tab[data-os="macos"].active { background: #444; }
+    .os-tab[data-os="linux"].active { background: #e95420; }
+    .os-tab:focus { outline: 3px solid rgba(66,133,244,.45); outline-offset: 2px; }
+    .js .os-panel { display: none; }
+    .js .os-panel.active { display: block; }
+    .os-detect { font-size: .85rem; color: var(--muted,#6c757d); margin: -12px 0 18px; }
+
+    .step { border: 1px solid var(--border,#e3e6ea); border-radius: 10px; margin-bottom: 22px; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.05); background: var(--surface,#fff); }
+    .step-head { display: flex; align-items: center; gap: 14px; padding: 12px 18px; background: var(--surface-2,#f7f8fa);
+      border-bottom: 1px solid var(--border,#e3e6ea); }
+    .step-head h3 { margin: 0; font-size: 1.25rem; }
+    .step-num { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; }
+    .os-panel .step:nth-of-type(4n+1) .step-num { background: #4285f4; }
+    .os-panel .step:nth-of-type(4n+2) .step-num { background: #ea4335; }
+    .os-panel .step:nth-of-type(4n+3) .step-num { background: #f9ab00; }
+    .os-panel .step:nth-of-type(4n+4) .step-num { background: #34a853; }
+    .step-body { padding: 16px 20px 6px; }
+    .step-body p, .step-body ul { margin-bottom: 14px; }
+    .codebox { position: relative; margin: 6px 0 16px; }
+    .codebox pre { background: #0e1116; color: #e6edf3; border-radius: 8px; padding: 14px 64px 14px 16px; margin: 0;
+      font-size: .9rem; line-height: 1.5; overflow-x: auto; }
+    .codebox pre code { color: inherit; background: none; padding: 0; font-size: inherit; }
+    .codebox .prompt { color: #7d8590; user-select: none; }
+    .copy-btn { position: absolute; top: 8px; right: 8px; border: 1px solid #30363d; background: #21262d; color: #c9d1d9;
+      font-size: .75rem; border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+    .copy-btn:hover { background: #30363d; }
+    .callout { color: #1f2430; border-radius: 8px; padding: 10px 14px; margin: 4px 0 16px; font-size: .95rem; }
+    .callout.expect { background: #e9f7ee; border: 1px solid #b9e3c6; }
+    .callout.tip { background: #fff8e1; border: 1px solid #f3dd9a; }
+    .callout i { margin-right: 6px; }
+    .guide code { background: var(--surface-2,#f1f3f5); color: #c7254e; padding: 1px 6px; border-radius: 4px; font-size: .88em; }
+    .trouble th { background: var(--surface-2,#f7f8fa); }
+    .trouble td { vertical-align: top; }
+    .js .trouble tr[data-os]:not(.show) { display: none; }
+    .cta { text-align: center; margin: 28px 0 8px; }
+      .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 26px; }
+    .links a { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border: 2px solid var(--border,#e3e6ea);
+      border-radius: 10px; font-weight: 700; text-decoration: none; background: var(--surface,#fff); color: var(--text,#333); }
+    .links a:hover { border-color: #4285f4; }
+    .links i { font-size: 1.3rem; color: #4285f4; }
+    .step:nth-of-type(4n+1) .step-num { background: #4285f4; }
+    .step:nth-of-type(4n+2) .step-num { background: #ea4335; }
+    .step:nth-of-type(4n+3) .step-num { background: #f9ab00; }
+    .step:nth-of-type(4n+4) .step-num { background: #34a853; }
+  </style>
+  <link rel="icon" href="../../res/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+</head>
+
+<body class="site">
+  <header id="header">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <a class="navbar-brand gf-cairo" href="../../" aria-label="Aan Patel home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 100" width="70" height="28" role="img" aria-label="ap: Aan Patel">
+          <title>ap: Aan Patel</title>
+          <style>
+            .cur { animation: ap-blink 1.5s steps(1, end) infinite; }
+            @keyframes ap-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.15; } }
+            @media (prefers-reduced-motion: reduce) { .cur { animation: none; opacity: 1; } }
+          </style>
+          <path d="M22 33L42 48L22 63" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M68 26C76 18 110 17 110 36V76"/>
+            <path d="M110 46H83A15 15 0 1 0 83 76H94C104 76 110 70 110 60"/>
+            <path d="M139 19V90"/>
+            <path d="M139 36C139 23 151 19 164 19C181 19 191 31 191 47.5C191 64 181 76 164 76C151 76 139 71 139 58"/>
+          </g>
+          <rect class="cur" x="204" y="69" width="26" height="10" rx="3" fill="#5b76ff"/>
+        </svg></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item"><a class="nav-link" href="../../" id="nav-about">About Me</a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-projects" href="../../projects/">Projects</a></li>
+          <li class="nav-item active"><a class="nav-link" id="nav-community" href="../">Community<span
+                class="sr-only">(current)</span></a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-resume" href="../../resume/">Resume</a></li>
+        </ul>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" data-theme-choice="auto" aria-pressed="true" aria-label="Auto (match system)" title="Auto (match system)"><i class="fas fa-adjust"></i></button>
+        <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light" title="Light"><i class="fas fa-sun"></i></button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><i class="fas fa-moon"></i></button>
+      </div>
+      </div>
+    </nav>
+  </header>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Kubernetes Session 11: Follow Along</h1>
+      <p>GDG Chapel Hill Kubernetes Learning Series · Admission Webhooks</p>
+    </div>
+  </section>
+  <section class="container-fluid">
+    <div class="guide">
+      <!-- k8s-nav:start -->
+      <nav aria-label="breadcrumb"><ol class="breadcrumb" style="background:var(--surface-2,#f7f8fa);color:var(--text,#333)"><li class="breadcrumb-item"><a href="../../">Home</a></li><li class="breadcrumb-item"><a href="../">Community</a></li><li class="breadcrumb-item"><a href="../kubernetes/">Kubernetes Learning Series</a></li><li class="breadcrumb-item active" aria-current="page" style="color:var(--muted,#6c757d)">Session 11: Admission Webhooks</li></ol></nav>
+      <!-- k8s-nav:end -->
+      <div class="intro">
+        <i class="fas fa-bookmark"></i>
+        <p><b>Keep this tab open during the session.</b> Copy commands from here. Stuck? Type <code>STUCK</code> and the step number in the event chat.</p>
+      </div>
+
+      <div class="links">
+        <a href="k8s-session-11-slides.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>Slides (PDF)</a>
+        <a href="https://github.com/aannirajpatel/aannirajpatel.github.io/tree/master/community/k8s-session-11" target="_blank" rel="noopener"><i class="fab fa-github"></i>Lab files</a>
+        <a href="../k8s-setup/"><i class="fas fa-tools"></i>Setup guide</a>
+      </div>
+
+      <h2 class="h4" style="margin:26px 0 14px">Before you start</h2>
+      <div class="step">
+        <div class="step-head"><h3>Get the code and build it</h3></div>
+        <div class="step-body">
+<p>You need the Session 1 setup (Docker, kind, kubectl) and git. You do <strong>not</strong> need Go. If you did the preparation, only run the <code style="overflow-wrap:anywhere">cd</code> line.</p>
+<div class="codebox"><pre><code>git clone --depth 1 https://github.com/aannirajpatel/aannirajpatel.github.io
+cd aannirajpatel.github.io/community/k8s-session-11</code></pre></div>
+<div class="callout tip"><i class="fas fa-lightbulb"></i>Cloned it for an earlier session? Run <code style="overflow-wrap:anywhere">git pull</code> inside <code style="overflow-wrap:anywhere">aannirajpatel.github.io</code> instead.</div>
+<p>Start the build now:</p>
+<div class="codebox"><pre><code>docker build -t weather-operator:session-11 operator</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>The last lines say <code style="overflow-wrap:anywhere">naming to docker.io/library/weather-operator:session-11</code>. It is quick if you built Session 9 or 10, and takes a few minutes if you did not.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><h3>Setup check</h3></div>
+        <div class="step-body">
+<div class="codebox"><pre><code>kubectl config use-context kind-k8s-learning
+kubectl get nodes</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>One node with status <code style="overflow-wrap:anywhere">Ready</code>. No cluster? Run <code style="overflow-wrap:anywhere">kind create cluster --name k8s-learning</code> first.</div>
+<p>Missed the last sessions? This folder has the complete operator, so you can start here. In short: you create a <code style="overflow-wrap:anywhere">WeatherReport</code> for a city, and a small program in the cluster (the <strong>operator</strong>) fetches the weather and keeps it up to date.</p>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">The idea</h2>
+      <div class="step">
+        <div class="step-head"><h3>A checkpoint at the door</h3></div>
+        <div class="step-body">
+<p>Every <code style="overflow-wrap:anywhere">kubectl apply</code> goes through the API server. Before it saves an object, it can ask your program. That question is an <strong>admission webhook</strong>: an HTTPS call from the API server to you. In order:</p>
+<ol>
+<li><strong>Who are you?</strong> The login.</li>
+<li><strong>May you do this?</strong> RBAC, from Session 5.</li>
+<li><strong>Admission.</strong> Today: our program can change the object.</li>
+<li>The object is saved.</li>
+</ol>
+<div style="overflow-x:auto"><table class="table table-bordered trouble">
+<thead>
+<tr>
+<th>Kind</th>
+<th>It may</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mutating</strong> webhook</td>
+<td>Change the object, for example add something</td>
+</tr>
+<tr>
+<td><strong>Validating</strong> webhook</td>
+<td>Say yes or no</td>
+</tr>
+</tbody>
+</table></div>
+<p>Today we write a mutating one. A Pod with this label gets the weather put into its environment variables:</p>
+<div class="codebox"><pre><code>weather.gdgchapelhill.dev/inject: chapel-hill</code></pre></div>
+<p>Istio, which starts next week, uses exactly this trick to add a container to your Pods.</p>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Lab</h2>
+      <div class="step">
+        <div class="step-head"><div class="step-num">1</div><h3>Install the operator with its webhook</h3></div>
+        <div class="step-body">
+<div class="codebox"><pre><code>kind load docker-image weather-operator:session-11 --name k8s-learning
+kubectl apply -k operator/config
+kubectl -n weather-system rollout status deployment/weather-operator
+kubectl apply -f report.yaml
+kubectl wait --for=condition=Ready wr/chapel-hill --timeout=60s
+kubectl get wr</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">successfully rolled out</code>, then the weather in Chapel Hill.</div>
+<p>Type <code style="overflow-wrap:anywhere">1</code> in chat.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">2</div><h3>Read the webhook configuration</h3></div>
+        <div class="step-body">
+<p>This is how the API server knows about us. It is the file <code style="overflow-wrap:anywhere">operator/config/webhook/webhook.yaml</code>:</p>
+<div class="codebox"><pre><code>kubectl get mutatingwebhookconfiguration weather-injector -o yaml</code></pre></div>
+<p>Find these four parts:</p>
+<ul>
+<li><code style="overflow-wrap:anywhere">rules</code>: <strong>when</strong> to ask. When a Pod is created.</li>
+<li><code style="overflow-wrap:anywhere">objectSelector</code>: <strong>which</strong> Pods. Only those with our label.</li>
+<li><code style="overflow-wrap:anywhere">clientConfig</code>: <strong>whom</strong> to ask. The Service <code style="overflow-wrap:anywhere">weather-operator-webhook</code>.</li>
+<li><code style="overflow-wrap:anywhere">failurePolicy</code>: what to do if nobody answers. We come back to this.</li>
+</ul>
+<div class="callout expect"><i class="fas fa-check-circle"></i>There is also a long <code style="overflow-wrap:anywhere">caBundle</code> value that is not in our file. The operator wrote it.</div>
+<p>The API server only makes HTTPS calls, and only to a server it trusts. So our operator makes its own certificate when it starts, and writes the public half into <code style="overflow-wrap:anywhere">caBundle</code>. You have nothing to install.</p>
+<div class="callout tip"><i class="fas fa-lightbulb"></i>Bigger projects often use a tool called cert-manager for this. The idea is the same.</div>
+<p>Type <code style="overflow-wrap:anywhere">2</code> in chat.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">3</div><h3>Get the weather into a Pod</h3></div>
+        <div class="step-body">
+<p>This is <code style="overflow-wrap:anywhere">web.yaml</code>, already in your folder:</p>
+<div class="codebox"><pre><code># Look closely: there is no weather in this file, only a label that asks for it.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+        weather.gdgchapelhill.dev/inject: chapel-hill # the name of a WeatherReport
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27
+          ports:
+            - containerPort: 80</code></pre></div>
+<div class="codebox"><pre><code>kubectl apply -f web.yaml
+kubectl rollout status deployment/web
+kubectl exec deploy/web -- printenv WEATHER_CITY WEATHER_TEMPERATURE WEATHER_NOW</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">Chapel Hill</code>, the temperature and the weather. None of this is in <code style="overflow-wrap:anywhere">web.yaml</code>.</div>
+<p>Compare the Deployment with the Pod it made:</p>
+<div class="codebox"><pre><code>kubectl get deployment web -o yaml
+kubectl get pod -l app=web -o yaml</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>The Deployment has no <code style="overflow-wrap:anywhere">env</code>. The Pod has three <code style="overflow-wrap:anywhere">WEATHER_</code> variables. The webhook changed the Pod on its way in, and left the Deployment alone.</div>
+<p>Type <code style="overflow-wrap:anywhere">3</code> in chat.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">4</div><h3>Ask for a report that does not exist</h3></div>
+        <div class="step-body">
+<div class="codebox"><pre><code>kubectl run typo --image=nginx:1.27 --labels=weather.gdgchapelhill.dev/inject=nowhere
+kubectl -n weather-system logs deploy/weather-operator --tail=3</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">Warning: starting without weather</code>, and the Pod is created anyway. Weather is nice to have, so our code lets the Pod in.</div>
+<div class="callout tip"><i class="fas fa-lightbulb"></i>A webhook only acts when a Pod is <strong>created</strong>. If the weather changes later, a running Pod keeps the old values. <code style="overflow-wrap:anywhere">kubectl rollout restart deployment/web</code> makes a new Pod with new weather. Session 4 had the same rule for environment variables.</div>
+<p>Type <code style="overflow-wrap:anywhere">4</code> in chat.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">5</div><h3>Break it: nobody at the door</h3></div>
+        <div class="step-body">
+<p>Stop the operator. Then delete the <code style="overflow-wrap:anywhere">web</code> Pod, and start one Pod without our label:</p>
+<div class="codebox"><pre><code>kubectl -n weather-system scale deployment/weather-operator --replicas=0
+kubectl -n weather-system wait --for=delete pod -l app=weather-operator --timeout=60s
+kubectl delete pod -l app=web
+kubectl run plain --image=nginx:1.27
+kubectl get pods
+kubectl describe rs -l app=web</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>No new <code style="overflow-wrap:anywhere">web</code> Pod. At the bottom of the last output: <code style="overflow-wrap:anywhere">failed calling webhook &quot;inject.weather.gdgchapelhill.dev&quot;</code>. The Pod <code style="overflow-wrap:anywhere">plain</code> starts normally, because the API server does not ask us about it.</div>
+<p>Our optional extra took down the app. That is <code style="overflow-wrap:anywhere">failurePolicy: Fail</code>: no answer means no Pod.</p>
+<p>Type <code style="overflow-wrap:anywhere">5</code> in chat.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">6</div><h3>Choose what happens when you are down</h3></div>
+        <div class="step-body">
+<p>For something optional, <code style="overflow-wrap:anywhere">Ignore</code> is the better choice. In <code style="overflow-wrap:anywhere">operator/config/webhook/webhook.yaml</code>, change <code style="overflow-wrap:anywhere">failurePolicy: Fail</code> to <code style="overflow-wrap:anywhere">failurePolicy: Ignore</code>. The operator is still off. Then:</p>
+<div class="codebox"><pre><code>kubectl apply -f operator/config/webhook/webhook.yaml
+kubectl rollout restart deployment/web
+kubectl rollout status deployment/web
+kubectl get pods</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">web</code> is running again. It has no weather, but it works.</div>
+<p>Bring the operator back and restart the app:</p>
+<div class="codebox"><pre><code>kubectl -n weather-system scale deployment/weather-operator --replicas=1
+kubectl -n weather-system rollout status deployment/weather-operator
+kubectl rollout restart deployment/web
+kubectl rollout status deployment/web
+kubectl exec deploy/web -- printenv WEATHER_CITY WEATHER_TEMPERATURE WEATHER_NOW</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>The weather is back in the Pod.</div>
+<div style="overflow-x:auto"><table class="table table-bordered trouble">
+<thead>
+<tr>
+<th></th>
+<th><code style="overflow-wrap:anywhere">Fail</code></th>
+<th><code style="overflow-wrap:anywhere">Ignore</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nobody answers</td>
+<td>The Pod is refused</td>
+<td>The Pod is let in unchanged</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>Security rules</td>
+<td>Optional extras</td>
+</tr>
+</tbody>
+</table></div>
+<p>Type <code style="overflow-wrap:anywhere">6</code> in chat.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><h3>See the code</h3></div>
+        <div class="step-body">
+<p>The webhook is one function: <code style="overflow-wrap:anywhere">Handle</code> in <code style="overflow-wrap:anywhere">operator/internal/webhook/inject.go</code>. It reads the Pod, finds the report, and sends back only the difference. The certificate is in <code style="overflow-wrap:anywhere">certificate.go</code>, next to it.</p>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">The same thing on GKE</h2>
+      <div class="step">
+        <div class="step-head"><h3>Three things to know</h3></div>
+        <div class="step-body">
+<ul>
+<li>On a <strong>private</strong> GKE cluster, the firewall blocks calls from the control plane to most ports. Ours is <code style="overflow-wrap:anywhere">9443</code>, so you add a firewall rule for it.</li>
+<li>Run at least two copies of a webhook that uses <code style="overflow-wrap:anywhere">Fail</code>. Ours keeps its certificate in memory, so it runs only one. With two copies, they must share a certificate, and cert-manager is a good way to do that.</li>
+<li>Always limit a webhook with a selector. A <code style="overflow-wrap:anywhere">Fail</code> webhook for <strong>all</strong> Pods can also block the Pod that would repair it.</li>
+</ul>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Clean up</h2>
+      <div class="step">
+        <div class="step-head"><h3>Reports first, operator second</h3></div>
+        <div class="step-body">
+<div class="codebox"><pre><code>kubectl delete -f web.yaml
+kubectl delete pod typo plain
+kubectl delete wr --all
+kubectl delete -k operator/config</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>All commands finish by themselves.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">+</div><h3>Recap</h3></div>
+        <div class="step-body">
+<ul>
+<li>An admission webhook is an HTTPS question from the API server, before it saves an object.</li>
+<li>A mutating webhook answers with changes, a validating webhook with yes or no.</li>
+<li>Selectors keep it small. <code style="overflow-wrap:anywhere">failurePolicy</code> decides what happens when it is down.</li>
+<li>You now have a real operator: its own type, a controller, clean-up and a webhook.</li>
+</ul>
+<p><strong>Next:</strong> Session 12, Istio 1: Traffic Management. It adds a second container to your Pods, and now you know how.</p>
+<p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0).</p>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Troubleshooting</h2>
+<div style="overflow-x:auto"><table class="table table-bordered trouble">
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code style="overflow-wrap:anywhere">docker build</code> cannot find the <code style="overflow-wrap:anywhere">operator</code> folder</td>
+<td>You are in the wrong folder. <code style="overflow-wrap:anywhere">cd</code> into <code style="overflow-wrap:anywhere">community/k8s-session-11</code>.</td>
+</tr>
+<tr>
+<td>Operator Pod shows <code style="overflow-wrap:anywhere">ErrImageNeverPull</code> or <code style="overflow-wrap:anywhere">ImagePullBackOff</code></td>
+<td>Run the <code style="overflow-wrap:anywhere">kind load</code> command from step 1, then <code style="overflow-wrap:anywhere">kubectl -n weather-system delete pod -l app=weather-operator</code>.</td>
+</tr>
+<tr>
+<td>Operator Pod is running but stays <code style="overflow-wrap:anywhere">0/1</code></td>
+<td><code style="overflow-wrap:anywhere">kubectl -n weather-system logs deploy/weather-operator</code>. If it cannot publish its certificate, run <code style="overflow-wrap:anywhere">kubectl apply -k operator/config</code> again.</td>
+</tr>
+<tr>
+<td><code style="overflow-wrap:anywhere">printenv</code> prints nothing</td>
+<td>The Pod started before the weather was ready. Check <code style="overflow-wrap:anywhere">kubectl get wr</code>, then <code style="overflow-wrap:anywhere">kubectl rollout restart deployment/web</code>.</td>
+</tr>
+<tr>
+<td><code style="overflow-wrap:anywhere">failed calling webhook</code></td>
+<td>The operator is not running. Scale it to 1, or set <code style="overflow-wrap:anywhere">failurePolicy: Ignore</code>.</td>
+</tr>
+<tr>
+<td><code style="overflow-wrap:anywhere">kubectl delete wr</code> or <code style="overflow-wrap:anywhere">delete -k</code> hangs</td>
+<td>The operator was gone before the reports. See the clean-up part of the <a href="../k8s-session-10/">Session 10 page</a>.</td>
+</tr>
+<tr>
+<td>Pods are refused even after clean-up</td>
+<td>Run <code style="overflow-wrap:anywhere">kubectl delete -k operator/config</code> again. It removes what is left.</td>
+</tr>
+</tbody>
+</table></div>
+      <!-- k8s-nav:start -->
+      <nav aria-label="Sessions" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:28px 0 0"><a class="btn btn-outline-primary my-1 " href="../k8s-session-10/">&larr; Session 10</a><a class="btn btn-link my-1" href="../kubernetes/">Full syllabus</a><a class="btn btn-outline-primary my-1 " href="../k8s-session-12/">Session 12 &rarr;</a></nav>
+      <!-- k8s-nav:end -->
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="container">
+      &copy; <span class="copy-year">2026</span> Aan Patel. All rights reserved.
+      <div class="socials">
+        <a href="https://www.github.com/aannirajpatel/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/aan-patel/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/channel/UCsz3D_V6qmdwv0z_GVxe4Fg" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="mailto:aanpatel.tech@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+  <script src="https://code.jquery.com/jquery-3.2.1.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+    integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+    crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
+    integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV"
+    crossorigin="anonymous"></script>
+  <script>
+    // ---- Copy buttons ----
+    document.querySelectorAll('.codebox').forEach(function (box) {
+      var btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.type = 'button';
+      btn.textContent = 'Copy';
+      btn.addEventListener('click', function () {
+        var clone = box.querySelector('code').cloneNode(true);
+        clone.querySelectorAll('.prompt').forEach(function (p) { p.remove(); });
+        var text = clone.textContent.trim();
+        function done() { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { btn.textContent = 'Press Ctrl+C'; });
+        } else { btn.textContent = 'Press Ctrl+C'; }
+      });
+      box.appendChild(btn);
+    });
+
+  </script>
+  <script>document.querySelectorAll('.copy-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
+</body>
+
+</html>

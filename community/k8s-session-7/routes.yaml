@@ -1,0 +1,32 @@
+# The rules. Each app team owns its own HTTPRoute.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: web
+spec:
+  parentRefs:
+    - name: front-door
+  hostnames:
+    - web.localhost
+  rules:
+    - backendRefs:
+        - name: web
+          port: 80
+          weight: 100
+        - name: web-v2
+          port: 80
+          weight: 0
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: shop
+spec:
+  parentRefs:
+    - name: front-door
+  hostnames:
+    - shop.localhost
+  rules:
+    - backendRefs:
+        - name: shop
+          port: 80

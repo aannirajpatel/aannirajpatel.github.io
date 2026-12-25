@@ -1,0 +1,105 @@
+# web answers with the identity of whoever called it.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-conf
+data:
+  default.conf: |
+    # The sidecar adds this header after it has checked the caller's certificate.
+    map $http_x_forwarded_client_cert $caller {
+      default                 "unknown (plain text)";
+      "~URI=(?<id>[^;,]+)"    $id;
+    }
+    server {
+      listen 80;
+      location / {
+        return 200 "hello from web, you are: $caller\n";
+      }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: web }
+  template:
+    metadata:
+      labels: { app: web, version: v1 }
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet: { path: /, port: 80 }
+            periodSeconds: 3
+          volumeMounts:
+            - name: conf
+              mountPath: /etc/nginx/conf.d
+      volumes:
+        - name: conf
+          configMap:
+            name: web-conf
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  selector: { app: web }
+  ports:
+    - name: http
+      port: 80
+---
+# Two callers inside the mesh. The only real difference is the ServiceAccount.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: client
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: guest
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: client
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: client }
+  template:
+    metadata:
+      labels: { app: client }
+    spec:
+      serviceAccountName: client
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: curl
+          image: curlimages/curl:8.11.1
+          command: [sleep, infinity]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: guest
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: guest }
+  template:
+    metadata:
+      labels: { app: guest }
+    spec:
+      serviceAccountName: guest
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: curl
+          image: curlimages/curl:8.11.1
+          command: [sleep, infinity]

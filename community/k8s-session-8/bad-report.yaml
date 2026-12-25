@@ -1,0 +1,7 @@
+# Wrong on purpose: the field is called "city", not "town".
+apiVersion: weather.gdgchapelhill.dev/v1alpha1
+kind: WeatherReport
+metadata:
+  name: durham
+spec:
+  town: Durham

@@ -1,0 +1,16 @@
+# Keeps using more memory until it passes its 64Mi limit.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hungry
+spec:
+  restartPolicy: Never
+  containers:
+    - name: hungry
+      image: nginx:1.27
+      command: ["tail", "/dev/zero"]
+      resources:
+        requests:
+          memory: 32Mi
+        limits:
+          memory: 64Mi

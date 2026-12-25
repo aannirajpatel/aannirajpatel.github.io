@@ -1,0 +1,7 @@
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: default        # no selector: covers every Pod in this namespace
+spec:
+  mtls:
+    mode: STRICT       # the default is PERMISSIVE: accept both

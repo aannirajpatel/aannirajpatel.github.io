@@ -1,0 +1,58 @@
+# The app we protect, and two Pods that try to reach it.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  selector:
+    app: web
+  ports:
+    - port: 80
+      targetPort: 80
+---
+# Allowed to call web (later). Same image, so there is nothing extra to download.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: friend
+  labels:
+    role: friend
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: shell
+      image: nginx:1.27
+      command: ["sleep", "infinity"]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: stranger
+  labels:
+    role: stranger
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: shell
+      image: nginx:1.27
+      command: ["sleep", "infinity"]

@@ -1,0 +1,18 @@
+# A small Istio install for a laptop: the control plane (istiod) only.
+# Without these settings istiod asks for 2 GB of memory and may not fit.
+apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+spec:
+  profile: minimal
+  values:
+    pilot:
+      resources:
+        requests:
+          cpu: 50m
+          memory: 256Mi
+    global:
+      proxy:
+        resources:
+          requests:
+            cpu: 10m
+            memory: 64Mi

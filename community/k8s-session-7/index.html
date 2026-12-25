@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google tag (gtag.js) - Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X4N84SSXZE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-X4N84SSXZE');
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../fa/css/all.min.css" />
+  <link rel="stylesheet" href="../../css/styles.min.css" />
+  <script src="../../js/theme.js"></script>
+  <link rel="stylesheet" href="../../css/site.css" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description"
+    content="Route outside traffic to your Services." />
+  <meta property="og:title" content="Kubernetes Session 7: Ingress and Gateway API - GDG Chapel Hill">
+  <meta property="og:site_name" content="Aan Patel">
+  <meta property="og:url" content="https://www.aanpatel.tech/community/k8s-session-7/">
+  <link rel="canonical" href="https://www.aanpatel.tech/community/k8s-session-7/" />
+  <meta property="og:description"
+    content="Route outside traffic to your Services.">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="aanpatel99" />
+  <meta name="twitter:title" content="Kubernetes Session 7: Ingress and Gateway API - GDG Chapel Hill" />
+  <title>Kubernetes Session 7: Ingress and Gateway API - GDG Chapel Hill</title>
+  <style>
+    .guide { max-width: 860px; margin: 0 auto; padding: 0 12px 24px; }
+    .guide .intro { color: #1f2430; display: flex; gap: 14px; align-items: flex-start; background: #eef4ff; border: 1px solid #cddcff;
+      border-left: 5px solid #4285f4; border-radius: 8px; padding: 14px 18px; margin-bottom: 22px; }
+    .guide .intro i { color: #4285f4; font-size: 1.6rem; margin-top: 2px; }
+    .guide .intro p { margin: 0; }
+
+    /* OS tabs */
+    .os-label { font-weight: 700; margin-bottom: 8px; }
+    .os-tabs { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+    .os-tab { flex: 1 1 0; min-width: 130px; display: flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 14px; font-weight: 700; font-size: 1.05rem; cursor: pointer; background: var(--surface,#fff); color: var(--text,#333);
+      border: 2px solid var(--border,#e3e6ea); border-radius: 10px; transition: all .15s; }
+    .os-tab i { font-size: 1.3rem; }
+    .os-tab:hover { border-color: var(--accent,#b8c4d6); background: var(--surface-2,#f7f9fc); }
+    .os-tab.active { color: #fff; border-color: transparent; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+    .os-tab[data-os="windows"].active { background: #0078d4; }
+    .os-tab[data-os="macos"].active { background: #444; }
+    .os-tab[data-os="linux"].active { background: #e95420; }
+    .os-tab:focus { outline: 3px solid rgba(66,133,244,.45); outline-offset: 2px; }
+    .js .os-panel { display: none; }
+    .js .os-panel.active { display: block; }
+    .os-detect { font-size: .85rem; color: var(--muted,#6c757d); margin: -12px 0 18px; }
+
+    .step { border: 1px solid var(--border,#e3e6ea); border-radius: 10px; margin-bottom: 22px; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.05); background: var(--surface,#fff); }
+    .step-head { display: flex; align-items: center; gap: 14px; padding: 12px 18px; background: var(--surface-2,#f7f8fa);
+      border-bottom: 1px solid var(--border,#e3e6ea); }
+    .step-head h3 { margin: 0; font-size: 1.25rem; }
+    .step-num { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; }
+    .os-panel .step:nth-of-type(4n+1) .step-num { background: #4285f4; }
+    .os-panel .step:nth-of-type(4n+2) .step-num { background: #ea4335; }
+    .os-panel .step:nth-of-type(4n+3) .step-num { background: #f9ab00; }
+    .os-panel .step:nth-of-type(4n+4) .step-num { background: #34a853; }
+    .step-body { padding: 16px 20px 6px; }
+    .step-body p, .step-body ul { margin-bottom: 14px; }
+    .codebox { position: relative; margin: 6px 0 16px; }
+    .codebox pre { background: #0e1116; color: #e6edf3; border-radius: 8px; padding: 14px 64px 14px 16px; margin: 0;
+      font-size: .9rem; line-height: 1.5; overflow-x: auto; }
+    .codebox pre code { color: inherit; background: none; padding: 0; font-size: inherit; }
+    .codebox .prompt { color: #7d8590; user-select: none; }
+    .copy-btn { position: absolute; top: 8px; right: 8px; border: 1px solid #30363d; background: #21262d; color: #c9d1d9;
+      font-size: .75rem; border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+    .copy-btn:hover { background: #30363d; }
+    .callout { color: #1f2430; border-radius: 8px; padding: 10px 14px; margin: 4px 0 16px; font-size: .95rem; }
+    .callout.expect { background: #e9f7ee; border: 1px solid #b9e3c6; }
+    .callout.tip { background: #fff8e1; border: 1px solid #f3dd9a; }
+    .callout i { margin-right: 6px; }
+    .guide code { background: var(--surface-2,#f1f3f5); color: #c7254e; padding: 1px 6px; border-radius: 4px; font-size: .88em; }
+    .trouble th { background: var(--surface-2,#f7f8fa); }
+    .trouble td { vertical-align: top; }
+    .js .trouble tr[data-os]:not(.show) { display: none; }
+    .cta { text-align: center; margin: 28px 0 8px; }
+      .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 26px; }
+    .links a { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border: 2px solid var(--border,#e3e6ea);
+      border-radius: 10px; font-weight: 700; text-decoration: none; background: var(--surface,#fff); color: var(--text,#333); }
+    .links a:hover { border-color: #4285f4; }
+    .links i { font-size: 1.3rem; color: #4285f4; }
+    .step:nth-of-type(4n+1) .step-num { background: #4285f4; }
+    .step:nth-of-type(4n+2) .step-num { background: #ea4335; }
+    .step:nth-of-type(4n+3) .step-num { background: #f9ab00; }
+    .step:nth-of-type(4n+4) .step-num { background: #34a853; }
+  </style>
+  <link rel="icon" href="../../res/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+</head>
+
+<body class="site">
+  <header id="header">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <a class="navbar-brand gf-cairo" href="../../" aria-label="Aan Patel home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 100" width="70" height="28" role="img" aria-label="ap: Aan Patel">
+          <title>ap: Aan Patel</title>
+          <style>
+            .cur { animation: ap-blink 1.5s steps(1, end) infinite; }
+            @keyframes ap-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.15; } }
+            @media (prefers-reduced-motion: reduce) { .cur { animation: none; opacity: 1; } }
+          </style>
+          <path d="M22 33L42 48L22 63" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M68 26C76 18 110 17 110 36V76"/>
+            <path d="M110 46H83A15 15 0 1 0 83 76H94C104 76 110 70 110 60"/>
+            <path d="M139 19V90"/>
+            <path d="M139 36C139 23 151 19 164 19C181 19 191 31 191 47.5C191 64 181 76 164 76C151 76 139 71 139 58"/>
+          </g>
+          <rect class="cur" x="204" y="69" width="26" height="10" rx="3" fill="#5b76ff"/>
+        </svg></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item"><a class="nav-link" href="../../" id="nav-about">About Me</a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-projects" href="../../projects/">Projects</a></li>
+          <li class="nav-item active"><a class="nav-link" id="nav-community" href="../">Community<span
+                class="sr-only">(current)</span></a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-resume" href="../../resume/">Resume</a></li>
+        </ul>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" data-theme-choice="auto" aria-pressed="true" aria-label="Auto (match system)" title="Auto (match system)"><i class="fas fa-adjust"></i></button>
+        <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light" title="Light"><i class="fas fa-sun"></i></button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><i class="fas fa-moon"></i></button>
+      </div>
+      </div>
+    </nav>
+  </header>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Kubernetes Session 7: Follow Along</h1>
+      <p>GDG Chapel Hill Kubernetes Learning Series · Ingress and Gateway API</p>
+    </div>
+  </section>
+  <section class="container-fluid">
+    <div class="guide">
+      <!-- k8s-nav:start -->
+      <nav aria-label="breadcrumb"><ol class="breadcrumb" style="background:var(--surface-2,#f7f8fa);color:var(--text,#333)"><li class="breadcrumb-item"><a href="../../">Home</a></li><li class="breadcrumb-item"><a href="../">Community</a></li><li class="breadcrumb-item"><a href="../kubernetes/">Kubernetes Learning Series</a></li><li class="breadcrumb-item active" aria-current="page" style="color:var(--muted,#6c757d)">Session 7: Ingress and Gateway API</li></ol></nav>
+      <!-- k8s-nav:end -->
+      <div class="intro">
+        <i class="fas fa-bookmark"></i>
+        <p><b>Keep this tab open during the session.</b> Copy commands from here. Stuck? Type <code>STUCK</code> and the step number in the event chat.</p>
+      </div>
+
+      <div class="links">
+        <a href="k8s-session-7-slides.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>Slides (PDF)</a>
+        <a href="https://github.com/aannirajpatel/aannirajpatel.github.io/tree/master/community/k8s-session-7" target="_blank" rel="noopener"><i class="fab fa-github"></i>Lab files</a>
+        <a href="../k8s-setup/"><i class="fas fa-tools"></i>Setup guide</a>
+      </div>
+
+      <h2 class="h4" style="margin:26px 0 14px">The idea: one front door, many apps</h2>
+      <div class="step">
+        <div class="step-head"><h3>Rules and a controller</h3></div>
+        <div class="step-body">
+<p>A Service gives your app one name, but only inside the cluster. To let visitors in you need two things:</p>
+<ul>
+<li><strong>Rules</strong>, written as YAML: this host name goes to that Service.</li>
+<li>A <strong>controller</strong>: a program in the cluster that receives the traffic and follows the rules. We use <strong>Traefik</strong>.</li>
+</ul>
+<p>Rules without a controller do nothing.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><h3>Two ways to write the rules</h3></div>
+        <div class="step-body">
+<div style="overflow-x:auto"><table class="table table-bordered trouble">
+<thead>
+<tr>
+<th></th>
+<th>Ingress</th>
+<th>Gateway API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Status</td>
+<td>Frozen: it works, but gets no new features</td>
+<td>Actively developed, recommended by the Kubernetes project</td>
+</tr>
+<tr>
+<td>Objects</td>
+<td>One <code style="overflow-wrap:anywhere">Ingress</code></td>
+<td><code style="overflow-wrap:anywhere">Gateway</code> (the door) and <code style="overflow-wrap:anywhere">HTTPRoute</code> (one app's rules)</td>
+</tr>
+<tr>
+<td>Splitting traffic between versions</td>
+<td>Not in the standard</td>
+<td>Built in</td>
+</tr>
+</tbody>
+</table></div>
+<p>You will meet both, so we do the same routing twice.</p>
+<div class="callout tip"><i class="fas fa-lightbulb"></i>Many tutorials install <strong>ingress-nginx</strong>. That controller was retired in March 2026 and gets no more security fixes. Pick another one for new work.</div>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Hands-on lab</h2>
+      <div class="step">
+        <div class="step-head"><div class="step-num">0</div><h3>Check your setup</h3></div>
+        <div class="step-body">
+<div class="codebox"><pre><code>kubectl config current-context
+kubectl get nodes</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>Context <code style="overflow-wrap:anywhere">kind-k8s-learning</code> and one node with STATUS <code style="overflow-wrap:anywhere">Ready</code>.</div>
+<p>No cluster yet? Run this, or follow the <a href="../k8s-setup/">setup guide</a>:</p>
+<div class="codebox"><pre><code>kind create cluster --name k8s-learning</code></pre></div>
+<p>You need nothing from earlier sessions. Open <strong>two terminals</strong> in the same folder.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">1</div><h3>Start three small sites</h3></div>
+        <div class="step-body">
+<p>Each one answers with its own name. This file is long because it repeats the same thing three times, so download it:</p>
+<div class="codebox"><pre><code>curl -L -o apps.yaml https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-7/apps.yaml</code></pre></div>
+<div class="codebox"><pre><code>kubectl apply -f apps.yaml
+kubectl rollout status deployment/web
+kubectl get services</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">web</code>, <code style="overflow-wrap:anywhere">web-v2</code> and <code style="overflow-wrap:anywhere">shop</code>, all of type <code style="overflow-wrap:anywhere">ClusterIP</code>. That means &quot;reachable only inside the cluster&quot;. (<code style="overflow-wrap:anywhere">kubernetes</code> is always listed too.) Type <code style="overflow-wrap:anywhere">1</code> in the chat.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">2</div><h3>Install the controller</h3></div>
+        <div class="step-body">
+<p>First teach your cluster the Gateway API types. They are not built in:</p>
+<div class="codebox"><pre><code>kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml</code></pre></div>
+<p>Then Traefik:</p>
+<div class="codebox"><pre><code>curl -L -o traefik.yaml https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-7/traefik.yaml
+kubectl apply -f traefik.yaml
+kubectl rollout status deployment/traefik -n traefik</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">deployment &quot;traefik&quot; successfully rolled out</code>.</div>
+<p>In the <strong>second terminal</strong>, open a tunnel from your laptop to Traefik and leave it running:</p>
+<div class="codebox"><pre><code>kubectl port-forward -n traefik service/traefik 8080:80</code></pre></div>
+<p>Open <a href="http://web.localhost:8080">http://web.localhost:8080</a> in your browser.</p>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">404 page not found</code>. That is right: the door is open, but there are no rules yet. Type <code style="overflow-wrap:anywhere">2</code>.</div>
+<div class="callout tip"><i class="fas fa-lightbulb"></i>Names that end in <code style="overflow-wrap:anywhere">.localhost</code> always mean your own machine, so there is nothing to configure. On a real cluster you get a public address here instead of a tunnel. Safari may not open these names; use Chrome, Edge or Firefox.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">3</div><h3>Route with an Ingress</h3></div>
+        <div class="step-body">
+<p>Download the file:</p>
+<div class="codebox"><pre><code>curl -L -o ingress.yaml https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-7/ingress.yaml</code></pre></div>
+<p>Or save this as <code style="overflow-wrap:anywhere">ingress.yaml</code>:</p>
+<div class="codebox"><pre><code>apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sites
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: web.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web
+                port:
+                  number: 80
+    - host: shop.localhost
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: shop
+                port:
+                  number: 80</code></pre></div>
+<div class="codebox"><pre><code>kubectl apply -f ingress.yaml
+kubectl get ingress</code></pre></div>
+<p>Open <a href="http://web.localhost:8080">http://web.localhost:8080</a> and <a href="http://shop.localhost:8080">http://shop.localhost:8080</a>.</p>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">web version 1</code> and <code style="overflow-wrap:anywhere">the shop</code>. One door, two names, two apps. (An empty ADDRESS column is normal on a laptop.)</div>
+<p>Remove it, so we can do the same with Gateway API:</p>
+<div class="codebox"><pre><code>kubectl delete -f ingress.yaml</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>Reload: <code style="overflow-wrap:anywhere">404 page not found</code> again. Type <code style="overflow-wrap:anywhere">3</code>.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">4</div><h3>The same routing with Gateway API</h3></div>
+        <div class="step-body">
+<p>The door:</p>
+<p>Download the file:</p>
+<div class="codebox"><pre><code>curl -L -o gateway.yaml https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-7/gateway.yaml</code></pre></div>
+<p>Or save this as <code style="overflow-wrap:anywhere">gateway.yaml</code>:</p>
+<div class="codebox"><pre><code># The entry point. The platform team owns this.
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: front-door
+spec:
+  gatewayClassName: traefik
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80</code></pre></div>
+<p>The rules, one <code style="overflow-wrap:anywhere">HTTPRoute</code> per app:</p>
+<p>Download the file:</p>
+<div class="codebox"><pre><code>curl -L -o routes.yaml https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-7/routes.yaml</code></pre></div>
+<p>Or save this as <code style="overflow-wrap:anywhere">routes.yaml</code>:</p>
+<div class="codebox"><pre><code># The rules. Each app team owns its own HTTPRoute.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: web
+spec:
+  parentRefs:
+    - name: front-door
+  hostnames:
+    - web.localhost
+  rules:
+    - backendRefs:
+        - name: web
+          port: 80
+          weight: 100
+        - name: web-v2
+          port: 80
+          weight: 0
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: shop
+spec:
+  parentRefs:
+    - name: front-door
+  hostnames:
+    - shop.localhost
+  rules:
+    - backendRefs:
+        - name: shop
+          port: 80</code></pre></div>
+<div class="codebox"><pre><code>kubectl apply -f gateway.yaml
+kubectl apply -f routes.yaml
+kubectl get gateway
+kubectl get httproute</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>The Gateway shows PROGRAMMED <code style="overflow-wrap:anywhere">True</code>, and both pages work again. Type <code style="overflow-wrap:anywhere">4</code>.</div>
+<div class="callout tip"><i class="fas fa-lightbulb"></i>Why two kinds of object? One team can own the door, and each app team can own its own route. RBAC from Session 5 can enforce that.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">5</div><h3>Send some visitors to version 2</h3></div>
+        <div class="step-body">
+<p>In <code style="overflow-wrap:anywhere">routes.yaml</code>, change <code style="overflow-wrap:anywhere">weight: 100</code> to <code style="overflow-wrap:anywhere">weight: 80</code> and <code style="overflow-wrap:anywhere">weight: 0</code> to <code style="overflow-wrap:anywhere">weight: 20</code>. Then:</p>
+<div class="codebox"><pre><code>kubectl apply -f routes.yaml</code></pre></div>
+<p>Ask 20 times and count the answers. This runs inside a Pod, so it is the same on every laptop:</p>
+<div class="codebox"><pre><code>kubectl exec deploy/web -- sh -c 'for i in $(seq 20); do curl -s -H Host:web.localhost http://traefik.traefik; done | sort | uniq -c'</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>About <code style="overflow-wrap:anywhere">16 web version 1</code> and <code style="overflow-wrap:anywhere">4 web version 2</code>. Type <code style="overflow-wrap:anywhere">5</code>.</div>
+<p>This is a <strong>canary release</strong>: a few visitors try the new version first. Nothing restarts, and going back is one edit.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">6</div><h3>Break it, then ask the route why</h3></div>
+        <div class="step-body">
+<p>In <code style="overflow-wrap:anywhere">routes.yaml</code>, change <code style="overflow-wrap:anywhere">name: web-v2</code> to <code style="overflow-wrap:anywhere">name: web-v3</code>. There is no such Service.</p>
+<div class="codebox"><pre><code>kubectl apply -f routes.yaml</code></pre></div>
+<p><code style="overflow-wrap:anywhere">apply</code> does not complain. But reload <a href="http://web.localhost:8080">http://web.localhost:8080</a> about ten times: some loads fail with error 500. Ask the route:</p>
+<div class="codebox"><pre><code>kubectl describe httproute web</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>Under <code style="overflow-wrap:anywhere">Status</code>: <code style="overflow-wrap:anywhere">service &quot;web-v3&quot; not found</code>, and <code style="overflow-wrap:anywhere">ResolvedRefs</code> is <code style="overflow-wrap:anywhere">False</code>.</div>
+<p>Change the name back to <code style="overflow-wrap:anywhere">web-v2</code> and apply again:</p>
+<div class="codebox"><pre><code>kubectl apply -f routes.yaml</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>No more errors. Type <code style="overflow-wrap:anywhere">6</code>.</div>
+<div class="callout tip"><i class="fas fa-lightbulb"></i>The status is where the controller answers you. After every <code style="overflow-wrap:anywhere">apply</code> of a route, read it.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">7</div><h3>Clean up</h3></div>
+        <div class="step-body">
+<p>Stop the tunnel in the second terminal with <code style="overflow-wrap:anywhere">Ctrl+C</code>. Then, your objects first and the types last:</p>
+<div class="codebox"><pre><code>kubectl delete -f routes.yaml -f gateway.yaml -f apps.yaml -f traefik.yaml
+kubectl delete -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml</code></pre></div>
+<div class="callout tip"><i class="fas fa-lightbulb"></i>Keep your cluster for the next session.</div>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Going further</h2>
+      <div class="step">
+        <div class="step-head"><h3>The same thing on GKE</h3></div>
+        <div class="step-body">
+<p>GKE has its own Gateway controller, so there is no Traefik to install. In <code style="overflow-wrap:anywhere">gateway.yaml</code> you change one line:</p>
+<div class="codebox"><pre><code>  gatewayClassName: gke-l7-global-external-managed</code></pre></div>
+<p>Google Cloud then creates a real load balancer with a public address, and your routes use your own domain name. Optional, and not part of the live lab: <strong>a load balancer costs money while it exists.</strong></p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">+</div><h3>Recap</h3></div>
+        <div class="step-body">
+<ul>
+<li>A Service works inside the cluster; a front door needs rules and a controller</li>
+<li>Ingress is frozen but still everywhere; use Gateway API for new work</li>
+<li><code style="overflow-wrap:anywhere">Gateway</code> is the door, <code style="overflow-wrap:anywhere">HTTPRoute</code> is one app's rules</li>
+<li>Weights give you a canary release</li>
+<li>When something is wrong, read the route's status</li>
+</ul>
+<p><strong>Next:</strong> CRDs and the Controller Loop.</p>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Troubleshooting</h2>
+<div style="overflow-x:auto"><table class="table table-bordered trouble">
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code style="overflow-wrap:anywhere">connection refused</code> on <code style="overflow-wrap:anywhere">localhost:8080</code> from <code style="overflow-wrap:anywhere">kubectl</code></td>
+<td><code style="overflow-wrap:anywhere">kubectl</code> has no cluster configured in this shell. Use the terminal where you created the cluster (on Windows, usually WSL).</td>
+</tr>
+<tr>
+<td>The browser cannot connect</td>
+<td>Is <code style="overflow-wrap:anywhere">port-forward</code> still running in the second terminal? Start it again.</td>
+</tr>
+<tr>
+<td><code style="overflow-wrap:anywhere">address already in use</code></td>
+<td>Another program uses port 8080. Run <code style="overflow-wrap:anywhere">kubectl port-forward -n traefik service/traefik 8081:80</code> and use <code style="overflow-wrap:anywhere">:8081</code> in the browser.</td>
+</tr>
+<tr>
+<td>The browser cannot find <code style="overflow-wrap:anywhere">web.localhost</code></td>
+<td>Use Chrome, Edge or Firefox. Or run <code style="overflow-wrap:anywhere">curl -H Host:web.localhost http://localhost:8080</code> (in Windows PowerShell type <code style="overflow-wrap:anywhere">curl.exe</code>).</td>
+</tr>
+<tr>
+<td><code style="overflow-wrap:anywhere">no matches for kind &quot;Gateway&quot;</code> or <code style="overflow-wrap:anywhere">&quot;GatewayClass&quot;</code></td>
+<td>The first command of step 2 did not run. Run it, then apply the file again.</td>
+</tr>
+<tr>
+<td>Gateway is not <code style="overflow-wrap:anywhere">True</code>, or pages stay 404 after step 4</td>
+<td>Run both <code style="overflow-wrap:anywhere">kubectl apply</code> commands of step 2 again, then wait about 15 seconds. <code style="overflow-wrap:anywhere">kubectl get gatewayclass</code> should list <code style="overflow-wrap:anywhere">traefik</code>.</td>
+</tr>
+</tbody>
+</table></div>
+      <!-- k8s-nav:start -->
+      <nav aria-label="Sessions" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:28px 0 0"><a class="btn btn-outline-primary my-1 " href="../k8s-session-6/">&larr; Session 6</a><a class="btn btn-link my-1" href="../kubernetes/">Full syllabus</a><a class="btn btn-outline-primary my-1 " href="../k8s-session-8/">Session 8 &rarr;</a></nav>
+      <!-- k8s-nav:end -->
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="container">
+      &copy; <span class="copy-year">2026</span> Aan Patel. All rights reserved.
+      <div class="socials">
+        <a href="https://www.github.com/aannirajpatel/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/aan-patel/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/channel/UCsz3D_V6qmdwv0z_GVxe4Fg" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="mailto:aanpatel.tech@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+  <script src="https://code.jquery.com/jquery-3.2.1.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+    integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+    crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
+    integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV"
+    crossorigin="anonymous"></script>
+  <script>
+    // ---- Copy buttons ----
+    document.querySelectorAll('.codebox').forEach(function (box) {
+      var btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.type = 'button';
+      btn.textContent = 'Copy';
+      btn.addEventListener('click', function () {
+        var clone = box.querySelector('code').cloneNode(true);
+        clone.querySelectorAll('.prompt').forEach(function (p) { p.remove(); });
+        var text = clone.textContent.trim();
+        function done() { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { btn.textContent = 'Press Ctrl+C'; });
+        } else { btn.textContent = 'Press Ctrl+C'; }
+      });
+      box.appendChild(btn);
+    });
+
+  </script>
+  <script>document.querySelectorAll('.copy-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
+</body>
+
+</html>

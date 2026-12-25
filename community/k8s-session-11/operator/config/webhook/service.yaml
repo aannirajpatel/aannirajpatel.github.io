@@ -1,0 +1,12 @@
+# The address the API server calls
+apiVersion: v1
+kind: Service
+metadata:
+  name: weather-operator-webhook
+  namespace: weather-system
+spec:
+  selector:
+    app: weather-operator
+  ports:
+    - port: 443
+      targetPort: 9443

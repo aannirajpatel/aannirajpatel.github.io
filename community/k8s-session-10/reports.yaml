@@ -1,0 +1,13 @@
+apiVersion: weather.gdgchapelhill.dev/v1alpha1
+kind: WeatherReport
+metadata:
+  name: chapel-hill
+spec:
+  city: Chapel Hill
+---
+apiVersion: weather.gdgchapelhill.dev/v1alpha1
+kind: WeatherReport
+metadata:
+  name: durham
+spec:
+  city: Durham

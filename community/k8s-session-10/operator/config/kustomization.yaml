@@ -1,0 +1,7 @@
+# "kubectl apply -k operator/config" installs everything listed here.
+resources:
+  - manager/namespace.yaml
+  - crd/weather.gdgchapelhill.dev_weatherreports.yaml
+  - rbac/rbac.yaml
+  - manager/board.yaml
+  - manager/manager.yaml

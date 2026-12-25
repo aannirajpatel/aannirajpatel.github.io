@@ -1,0 +1,9 @@
+# Every sidecar in this namespace writes one log line per request.
+apiVersion: telemetry.istio.io/v1
+kind: Telemetry
+metadata:
+  name: access-logs
+spec:
+  accessLogging:
+    - providers:
+        - name: envoy

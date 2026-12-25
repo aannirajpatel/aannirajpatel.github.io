@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google tag (gtag.js) - Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X4N84SSXZE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-X4N84SSXZE');
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../fa/css/all.min.css" />
+  <link rel="stylesheet" href="../../css/styles.min.css" />
+  <script src="../../js/theme.js"></script>
+  <link rel="stylesheet" href="../../css/site.css" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description"
+    content="Teach Kubernetes a new resource type: WeatherReport." />
+  <meta property="og:title" content="Kubernetes Session 8: CRDs and the Controller Loop - GDG Chapel Hill">
+  <meta property="og:site_name" content="Aan Patel">
+  <meta property="og:url" content="https://www.aanpatel.tech/community/k8s-session-8/">
+  <link rel="canonical" href="https://www.aanpatel.tech/community/k8s-session-8/" />
+  <meta property="og:description"
+    content="Teach Kubernetes a new resource type: WeatherReport.">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="aanpatel99" />
+  <meta name="twitter:title" content="Kubernetes Session 8: CRDs and the Controller Loop - GDG Chapel Hill" />
+  <title>Kubernetes Session 8: CRDs and the Controller Loop - GDG Chapel Hill</title>
+  <style>
+    .guide { max-width: 860px; margin: 0 auto; padding: 0 12px 24px; }
+    .guide .intro { color: #1f2430; display: flex; gap: 14px; align-items: flex-start; background: #eef4ff; border: 1px solid #cddcff;
+      border-left: 5px solid #4285f4; border-radius: 8px; padding: 14px 18px; margin-bottom: 22px; }
+    .guide .intro i { color: #4285f4; font-size: 1.6rem; margin-top: 2px; }
+    .guide .intro p { margin: 0; }
+
+    /* OS tabs */
+    .os-label { font-weight: 700; margin-bottom: 8px; }
+    .os-tabs { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+    .os-tab { flex: 1 1 0; min-width: 130px; display: flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 14px; font-weight: 700; font-size: 1.05rem; cursor: pointer; background: var(--surface,#fff); color: var(--text,#333);
+      border: 2px solid var(--border,#e3e6ea); border-radius: 10px; transition: all .15s; }
+    .os-tab i { font-size: 1.3rem; }
+    .os-tab:hover { border-color: var(--accent,#b8c4d6); background: var(--surface-2,#f7f9fc); }
+    .os-tab.active { color: #fff; border-color: transparent; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+    .os-tab[data-os="windows"].active { background: #0078d4; }
+    .os-tab[data-os="macos"].active { background: #444; }
+    .os-tab[data-os="linux"].active { background: #e95420; }
+    .os-tab:focus { outline: 3px solid rgba(66,133,244,.45); outline-offset: 2px; }
+    .js .os-panel { display: none; }
+    .js .os-panel.active { display: block; }
+    .os-detect { font-size: .85rem; color: var(--muted,#6c757d); margin: -12px 0 18px; }
+
+    .step { border: 1px solid var(--border,#e3e6ea); border-radius: 10px; margin-bottom: 22px; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.05); background: var(--surface,#fff); }
+    .step-head { display: flex; align-items: center; gap: 14px; padding: 12px 18px; background: var(--surface-2,#f7f8fa);
+      border-bottom: 1px solid var(--border,#e3e6ea); }
+    .step-head h3 { margin: 0; font-size: 1.25rem; }
+    .step-num { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; }
+    .os-panel .step:nth-of-type(4n+1) .step-num { background: #4285f4; }
+    .os-panel .step:nth-of-type(4n+2) .step-num { background: #ea4335; }
+    .os-panel .step:nth-of-type(4n+3) .step-num { background: #f9ab00; }
+    .os-panel .step:nth-of-type(4n+4) .step-num { background: #34a853; }
+    .step-body { padding: 16px 20px 6px; }
+    .step-body p, .step-body ul { margin-bottom: 14px; }
+    .codebox { position: relative; margin: 6px 0 16px; }
+    .codebox pre { background: #0e1116; color: #e6edf3; border-radius: 8px; padding: 14px 64px 14px 16px; margin: 0;
+      font-size: .9rem; line-height: 1.5; overflow-x: auto; }
+    .codebox pre code { color: inherit; background: none; padding: 0; font-size: inherit; }
+    .codebox .prompt { color: #7d8590; user-select: none; }
+    .copy-btn { position: absolute; top: 8px; right: 8px; border: 1px solid #30363d; background: #21262d; color: #c9d1d9;
+      font-size: .75rem; border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+    .copy-btn:hover { background: #30363d; }
+    .callout { color: #1f2430; border-radius: 8px; padding: 10px 14px; margin: 4px 0 16px; font-size: .95rem; }
+    .callout.expect { background: #e9f7ee; border: 1px solid #b9e3c6; }
+    .callout.tip { background: #fff8e1; border: 1px solid #f3dd9a; }
+    .callout i { margin-right: 6px; }
+    .guide code { background: var(--surface-2,#f1f3f5); color: #c7254e; padding: 1px 6px; border-radius: 4px; font-size: .88em; }
+    .trouble th { background: var(--surface-2,#f7f8fa); }
+    .trouble td { vertical-align: top; }
+    .js .trouble tr[data-os]:not(.show) { display: none; }
+    .cta { text-align: center; margin: 28px 0 8px; }
+      .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 26px; }
+    .links a { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border: 2px solid var(--border,#e3e6ea);
+      border-radius: 10px; font-weight: 700; text-decoration: none; background: var(--surface,#fff); color: var(--text,#333); }
+    .links a:hover { border-color: #4285f4; }
+    .links i { font-size: 1.3rem; color: #4285f4; }
+    .step:nth-of-type(4n+1) .step-num { background: #4285f4; }
+    .step:nth-of-type(4n+2) .step-num { background: #ea4335; }
+    .step:nth-of-type(4n+3) .step-num { background: #f9ab00; }
+    .step:nth-of-type(4n+4) .step-num { background: #34a853; }
+  </style>
+  <link rel="icon" href="../../res/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+</head>
+
+<body class="site">
+  <header id="header">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <a class="navbar-brand gf-cairo" href="../../" aria-label="Aan Patel home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 100" width="70" height="28" role="img" aria-label="ap: Aan Patel">
+          <title>ap: Aan Patel</title>
+          <style>
+            .cur { animation: ap-blink 1.5s steps(1, end) infinite; }
+            @keyframes ap-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.15; } }
+            @media (prefers-reduced-motion: reduce) { .cur { animation: none; opacity: 1; } }
+          </style>
+          <path d="M22 33L42 48L22 63" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M68 26C76 18 110 17 110 36V76"/>
+            <path d="M110 46H83A15 15 0 1 0 83 76H94C104 76 110 70 110 60"/>
+            <path d="M139 19V90"/>
+            <path d="M139 36C139 23 151 19 164 19C181 19 191 31 191 47.5C191 64 181 76 164 76C151 76 139 71 139 58"/>
+          </g>
+          <rect class="cur" x="204" y="69" width="26" height="10" rx="3" fill="#5b76ff"/>
+        </svg></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item"><a class="nav-link" href="../../" id="nav-about">About Me</a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-projects" href="../../projects/">Projects</a></li>
+          <li class="nav-item active"><a class="nav-link" id="nav-community" href="../">Community<span
+                class="sr-only">(current)</span></a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-resume" href="../../resume/">Resume</a></li>
+        </ul>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" data-theme-choice="auto" aria-pressed="true" aria-label="Auto (match system)" title="Auto (match system)"><i class="fas fa-adjust"></i></button>
+        <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light" title="Light"><i class="fas fa-sun"></i></button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><i class="fas fa-moon"></i></button>
+      </div>
+      </div>
+    </nav>
+  </header>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Kubernetes Session 8: Follow Along</h1>
+      <p>GDG Chapel Hill Kubernetes Learning Series · CRDs and the Controller Loop</p>
+    </div>
+  </section>
+  <section class="container-fluid">
+    <div class="guide">
+      <!-- k8s-nav:start -->
+      <nav aria-label="breadcrumb"><ol class="breadcrumb" style="background:var(--surface-2,#f7f8fa);color:var(--text,#333)"><li class="breadcrumb-item"><a href="../../">Home</a></li><li class="breadcrumb-item"><a href="../">Community</a></li><li class="breadcrumb-item"><a href="../kubernetes/">Kubernetes Learning Series</a></li><li class="breadcrumb-item active" aria-current="page" style="color:var(--muted,#6c757d)">Session 8: CRDs and the Controller Loop</li></ol></nav>
+      <!-- k8s-nav:end -->
+      <div class="intro">
+        <i class="fas fa-bookmark"></i>
+        <p><b>Keep this tab open during the session.</b> Copy commands from here. Stuck? Type <code>STUCK</code> and the step number in the event chat.</p>
+      </div>
+
+      <div class="links">
+        <a href="k8s-session-8-slides.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>Slides (PDF)</a>
+        <a href="https://github.com/aannirajpatel/aannirajpatel.github.io/tree/master/community/k8s-session-8" target="_blank" rel="noopener"><i class="fab fa-github"></i>Lab files</a>
+        <a href="../k8s-setup/"><i class="fas fa-tools"></i>Setup guide</a>
+      </div>
+
+      <h2 class="h4" style="margin:26px 0 14px">Before you start</h2>
+      <div class="step">
+        <div class="step-head"><h3>Setup check</h3></div>
+        <div class="step-body">
+<p>You need the Session 1 setup: Docker, kind and kubectl. Nothing new to install.</p>
+<div class="codebox"><pre><code>kubectl config use-context kind-k8s-learning
+kubectl get nodes</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>One node with status <code style="overflow-wrap:anywhere">Ready</code>. No cluster? Run <code style="overflow-wrap:anywhere">kind create cluster --name k8s-learning</code> first.</div>
+<p>This session stands on its own. It does not need anything left over from earlier sessions.</p>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">The idea</h2>
+      <div class="step">
+        <div class="step-head"><h3>Kubernetes is an API you can extend</h3></div>
+        <div class="step-body">
+<p>So far you used types that come with Kubernetes: Deployment, Service, ConfigMap. You can add your own. Two pieces make it work:</p>
+<div style="overflow-x:auto"><table class="table table-bordered trouble">
+<thead>
+<tr>
+<th>Piece</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CustomResourceDefinition</strong> (CRD)</td>
+<td>Teaches the API server a new type, and what fields it has</td>
+</tr>
+<tr>
+<td><strong>Controller</strong></td>
+<td>A program that watches objects of that type and acts on them</td>
+</tr>
+</tbody>
+</table></div>
+<p>A CRD on its own only stores data. The controller does the work, in a loop that never ends: <strong>look, compare, fix</strong>.</p>
+<p>Over the next four sessions we build one project: you ask for a <code style="overflow-wrap:anywhere">WeatherReport</code>, and the cluster goes and gets the weather.</p>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Lab</h2>
+      <div class="step">
+        <div class="step-head"><div class="step-num">1</div><h3>Teach Kubernetes a new word</h3></div>
+        <div class="step-body">
+<p>First, see that the type does not exist yet:</p>
+<div class="codebox"><pre><code>kubectl get weatherreports</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>An error: <code style="overflow-wrap:anywhere">the server doesn't have a resource type &quot;weatherreports&quot;</code>. (If you did this lab before, the words can be a little different.)</div>
+<p>Download the file:</p>
+<div class="codebox"><pre><code>curl -L -o crd.yaml https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-8/crd.yaml</code></pre></div>
+<p>Or save this as <code style="overflow-wrap:anywhere">crd.yaml</code>:</p>
+<div class="codebox"><pre><code># Teaches the API server a new type: WeatherReport.
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: weatherreports.weather.gdgchapelhill.dev # always &lt;plural&gt;.&lt;group&gt;
+spec:
+  group: weather.gdgchapelhill.dev
+  scope: Namespaced
+  names:
+    kind: WeatherReport
+    listKind: WeatherReportList
+    plural: weatherreports
+    singular: weatherreport
+    shortNames: [&quot;wr&quot;]
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      subresources:
+        status: {} # status is saved separately from spec
+      schema:
+        openAPIV3Schema:
+          type: object
+          required: [&quot;spec&quot;]
+          properties:
+            spec: # what a person asks for
+              type: object
+              required: [&quot;city&quot;]
+              properties:
+                city:
+                  type: string
+                  description: City to report on, for example &quot;Chapel Hill&quot;.
+                  minLength: 2
+                  maxLength: 80
+            status: # what a controller found
+              type: object
+              properties:
+                temperature: { type: string }
+                weather: { type: string }
+                provider: { type: string }
+                lastUpdated: { type: string, format: date-time }
+      additionalPrinterColumns: # what &quot;kubectl get&quot; shows
+        - { name: City, type: string, jsonPath: .spec.city }
+        - { name: Temperature, type: string, jsonPath: .status.temperature }
+        - { name: Weather, type: string, jsonPath: .status.weather }
+        - { name: Provider, type: string, jsonPath: .status.provider }
+        - { name: Updated, type: date, jsonPath: .status.lastUpdated }</code></pre></div>
+<p>Then add it:</p>
+<div class="codebox"><pre><code>kubectl apply -f crd.yaml
+kubectl get weatherreports
+kubectl api-resources --api-group=weather.gdgchapelhill.dev
+kubectl explain weatherreport.spec</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">No resources found</code> instead of an error, the short name <code style="overflow-wrap:anywhere">wr</code>, and your own description of <code style="overflow-wrap:anywhere">city</code> in <code style="overflow-wrap:anywhere">kubectl explain</code>.</div>
+<div class="callout tip"><i class="fas fa-lightbulb"></i>If the second command still shows the error, wait two seconds and run it again. The API server is adding the type.</div>
+<p>Type <code style="overflow-wrap:anywhere">1</code> in chat.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">2</div><h3>The API server checks your YAML</h3></div>
+        <div class="step-body">
+<p>This file is wrong on purpose.</p>
+<p>Download the file:</p>
+<div class="codebox"><pre><code>curl -L -o bad-report.yaml https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-8/bad-report.yaml</code></pre></div>
+<p>Or save this as <code style="overflow-wrap:anywhere">bad-report.yaml</code>:</p>
+<div class="codebox"><pre><code># Wrong on purpose: the field is called &quot;city&quot;, not &quot;town&quot;.
+apiVersion: weather.gdgchapelhill.dev/v1alpha1
+kind: WeatherReport
+metadata:
+  name: durham
+spec:
+  town: Durham</code></pre></div>
+<div class="codebox"><pre><code>kubectl apply -f bad-report.yaml</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>An error with <code style="overflow-wrap:anywhere">unknown field &quot;spec.town&quot;</code>. You wrote no checking code. The schema in the CRD did this.</div>
+<p>Now a correct one:</p>
+<p>Download the file:</p>
+<div class="codebox"><pre><code>curl -L -o report.yaml https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-8/report.yaml</code></pre></div>
+<p>Or save this as <code style="overflow-wrap:anywhere">report.yaml</code>:</p>
+<div class="codebox"><pre><code>apiVersion: weather.gdgchapelhill.dev/v1alpha1
+kind: WeatherReport
+metadata:
+  name: chapel-hill
+spec:
+  city: Chapel Hill</code></pre></div>
+<div class="codebox"><pre><code>kubectl apply -f report.yaml
+kubectl get wr</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">chapel-hill</code> with its city. Every other column is empty.</div>
+<p>Type <code style="overflow-wrap:anywhere">2</code> in chat.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">3</div><h3>Nobody is listening</h3></div>
+        <div class="step-body">
+<div class="codebox"><pre><code>kubectl get wr chapel-hill -o yaml
+kubectl get configmaps</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>The object has a <code style="overflow-wrap:anywhere">spec</code> and no <code style="overflow-wrap:anywhere">status</code>. There is no ConfigMap for it. Kubernetes stored your wish, and nobody acts on it.</div>
+<ul>
+<li><code style="overflow-wrap:anywhere">spec</code> is what <strong>you</strong> want.</li>
+<li><code style="overflow-wrap:anywhere">status</code> is what a <strong>controller</strong> found. People do not edit it.</li>
+</ul>
+<p>Type <code style="overflow-wrap:anywhere">3</code> in chat.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">4</div><h3>Start a controller</h3></div>
+        <div class="step-body">
+<p>A controller is just a program that talks to the API server. This one is a shell script in a Pod. Read the numbered comments in <code style="overflow-wrap:anywhere">loop.sh</code>.</p>
+<p>Download the file:</p>
+<div class="codebox"><pre><code>curl -L -o controller.yaml https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-8/controller.yaml</code></pre></div>
+<p>Or save this as <code style="overflow-wrap:anywhere">controller.yaml</code>:</p>
+<div class="codebox"><pre><code># A very small controller: a shell loop in a Pod.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mini-controller-script
+data:
+  loop.sh: |
+    echo &quot;mini-controller started&quot;
+    while true; do
+      # 1. LOOK: every WeatherReport is a wish
+      kubectl get weatherreports -o jsonpath='{range .items[*]}{.metadata.name}{&quot; &quot;}{.spec.city}{&quot;\n&quot;}{end}' |
+      while read -r name city; do
+        # 2. COMPARE and 3. FIX: &quot;apply&quot; changes only what is different
+        kubectl create configmap &quot;$name-weather&quot; --dry-run=client -o yaml \
+          --from-literal=city=&quot;$city&quot; \
+          --from-literal=summary=&quot;$city: real weather comes in Session 9&quot; |
+          kubectl apply -f - | grep -v unchanged
+        # 4. REPORT: write down what we did, in status
+        kubectl patch weatherreport &quot;$name&quot; --subresource=status --type=merge \
+          -p '{&quot;status&quot;:{&quot;weather&quot;:&quot;not fetched yet&quot;,&quot;provider&quot;:&quot;mini-controller&quot;}}' | grep -v 'no change'
+      done
+      sleep 5
+    done
+---
+# What the loop may do (Session 5)
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: mini-controller
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: mini-controller
+rules:
+  - apiGroups: [&quot;weather.gdgchapelhill.dev&quot;]
+    resources: [&quot;weatherreports&quot;]
+    verbs: [&quot;get&quot;, &quot;list&quot;]
+  - apiGroups: [&quot;weather.gdgchapelhill.dev&quot;]
+    resources: [&quot;weatherreports/status&quot;]
+    verbs: [&quot;get&quot;, &quot;patch&quot;]
+  - apiGroups: [&quot;&quot;]
+    resources: [&quot;configmaps&quot;]
+    verbs: [&quot;get&quot;, &quot;create&quot;, &quot;patch&quot;]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: mini-controller
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: mini-controller
+subjects:
+  - kind: ServiceAccount
+    name: mini-controller
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mini-controller
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mini-controller
+  template:
+    metadata:
+      labels:
+        app: mini-controller
+    spec:
+      serviceAccountName: mini-controller
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: loop
+          image: alpine/kubectl:1.37.4
+          command: [&quot;sh&quot;, &quot;/scripts/loop.sh&quot;]
+          env:
+            - name: HOME # kubectl keeps a small cache in the home folder
+              value: /tmp
+          volumeMounts:
+            - name: script
+              mountPath: /scripts
+      volumes:
+        - name: script
+          configMap:
+            name: mini-controller-script</code></pre></div>
+<div class="codebox"><pre><code>kubectl apply -f controller.yaml
+kubectl rollout status deployment/mini-controller
+kubectl logs deploy/mini-controller
+kubectl get wr
+kubectl get configmap chapel-hill-weather -o yaml</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>The log says <code style="overflow-wrap:anywhere">configmap/chapel-hill-weather created</code>. The report now shows <code style="overflow-wrap:anywhere">not fetched yet</code> and <code style="overflow-wrap:anywhere">mini-controller</code>. The numbers come in Session 9.</div>
+<div class="callout tip"><i class="fas fa-lightbulb"></i>Empty log or empty columns? The loop runs every 5 seconds. Run the last three commands again.</div>
+<p>Type <code style="overflow-wrap:anywhere">4</code> in chat.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">5</div><h3>Watch it fix things</h3></div>
+        <div class="step-body">
+<p>Delete what the controller made, wait about 10 seconds, and look again:</p>
+<div class="codebox"><pre><code>kubectl delete configmap chapel-hill-weather
+kubectl get configmap chapel-hill-weather</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">NotFound</code> at first. Run the second command again: it is back, with a new age.</div>
+<p>Now change the wish. In <code style="overflow-wrap:anywhere">report.yaml</code>, set <code style="overflow-wrap:anywhere">city: Durham</code>, then:</p>
+<div class="codebox"><pre><code>kubectl apply -f report.yaml
+kubectl get configmap chapel-hill-weather -o yaml</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>Within about 10 seconds the ConfigMap says <code style="overflow-wrap:anywhere">Durham</code>.</div>
+<p>This is what the Deployment controller did in Session 1 when you deleted a Pod. Same loop, different type.</p>
+<p>Type <code style="overflow-wrap:anywhere">5</code> in chat.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">6</div><h3>Break it: stop the controller</h3></div>
+        <div class="step-body">
+<div class="codebox"><pre><code>kubectl scale deployment/mini-controller --replicas=0
+kubectl wait --for=delete pod -l app=mini-controller --timeout=60s
+kubectl delete configmap chapel-hill-weather
+kubectl get configmap chapel-hill-weather</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">NotFound</code>, and it stays that way. No controller, no repair. If the wait command prints nothing, the Pod was already gone.</div>
+<p>Start it again:</p>
+<div class="codebox"><pre><code>kubectl scale deployment/mini-controller --replicas=1
+kubectl rollout status deployment/mini-controller
+kubectl get configmap chapel-hill-weather</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>Within about 10 seconds the ConfigMap is back. The controller missed the delete, and it did not matter: it compares the whole picture each time instead of remembering events.</div>
+<p>One more thing. Delete the report and look for its ConfigMap:</p>
+<div class="codebox"><pre><code>kubectl delete wr chapel-hill
+kubectl get configmap chapel-hill-weather</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>The report is gone, but the ConfigMap is still there. Nobody cleans up. We fix this in Session 10.</div>
+<p>Type <code style="overflow-wrap:anywhere">6</code> in chat.</p>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">The same thing on GKE</h2>
+      <div class="step">
+        <div class="step-head"><h3>CRDs are everywhere</h3></div>
+        <div class="step-body">
+<p>GKE clusters come with CRDs from Google already installed, and most add-ons bring their own. The Gateway API from Session 7 is a set of CRDs too. On any cluster you can list them:</p>
+<div class="codebox"><pre><code>kubectl get crds</code></pre></div>
+<p>A CRD belongs to the whole cluster, so in a shared cluster you usually need an administrator to install one.</p>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Clean up</h2>
+      <div class="step">
+        <div class="step-head"><h3>Remove everything</h3></div>
+        <div class="step-body">
+<div class="codebox"><pre><code>kubectl delete -f controller.yaml
+kubectl delete configmap chapel-hill-weather
+kubectl delete -f crd.yaml</code></pre></div>
+<div class="callout tip"><i class="fas fa-lightbulb"></i>Deleting a CRD also deletes <strong>every</strong> object of that type. That is fine here. Be careful with it at work.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">+</div><h3>Recap</h3></div>
+        <div class="step-body">
+<ul>
+<li>A CRD teaches the API server a new type and checks its fields.</li>
+<li><code style="overflow-wrap:anywhere">spec</code> is the wish, <code style="overflow-wrap:anywhere">status</code> is what was found.</li>
+<li>A controller loops: look, compare, fix.</li>
+<li>CRD plus controller is called an <strong>operator</strong>.</li>
+</ul>
+<p><strong>Next:</strong> Session 9, Build a Weather Operator. We replace the shell script with a real program that fetches live weather. Please do its short preparation before you join.</p>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Troubleshooting</h2>
+<div style="overflow-x:auto"><table class="table table-bordered trouble">
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code style="overflow-wrap:anywhere">no matches for kind &quot;WeatherReport&quot;</code></td>
+<td>The CRD is missing. Run <code style="overflow-wrap:anywhere">kubectl apply -f crd.yaml</code>, wait two seconds, try again.</td>
+</tr>
+<tr>
+<td><code style="overflow-wrap:anywhere">kubectl explain</code> shows no fields</td>
+<td>Wait a few seconds and run it again.</td>
+</tr>
+<tr>
+<td><code style="overflow-wrap:anywhere">mini-controller</code> is not ready</td>
+<td><code style="overflow-wrap:anywhere">kubectl describe pod -l app=mini-controller</code>. Usually the image is still downloading.</td>
+</tr>
+<tr>
+<td>Log says <code style="overflow-wrap:anywhere">Forbidden</code> right after <code style="overflow-wrap:anywhere">apply</code></td>
+<td>The permissions were still being created. It goes away after 5 to 10 seconds.</td>
+</tr>
+<tr>
+<td><code style="overflow-wrap:anywhere">curl</code> fails in Windows PowerShell</td>
+<td>Use <code style="overflow-wrap:anywhere">curl.exe</code> instead of <code style="overflow-wrap:anywhere">curl</code>, or save the file by hand.</td>
+</tr>
+<tr>
+<td>Everything is confusing now</td>
+<td>Run the clean-up commands and start again at step 1. It takes five minutes.</td>
+</tr>
+</tbody>
+</table></div>
+      <!-- k8s-nav:start -->
+      <nav aria-label="Sessions" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:28px 0 0"><a class="btn btn-outline-primary my-1 " href="../k8s-session-7/">&larr; Session 7</a><a class="btn btn-link my-1" href="../kubernetes/">Full syllabus</a><a class="btn btn-outline-primary my-1 " href="../k8s-session-9/">Session 9 &rarr;</a></nav>
+      <!-- k8s-nav:end -->
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="container">
+      &copy; <span class="copy-year">2026</span> Aan Patel. All rights reserved.
+      <div class="socials">
+        <a href="https://www.github.com/aannirajpatel/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/aan-patel/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/channel/UCsz3D_V6qmdwv0z_GVxe4Fg" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="mailto:aanpatel.tech@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+  <script src="https://code.jquery.com/jquery-3.2.1.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+    integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+    crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
+    integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV"
+    crossorigin="anonymous"></script>
+  <script>
+    // ---- Copy buttons ----
+    document.querySelectorAll('.codebox').forEach(function (box) {
+      var btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.type = 'button';
+      btn.textContent = 'Copy';
+      btn.addEventListener('click', function () {
+        var clone = box.querySelector('code').cloneNode(true);
+        clone.querySelectorAll('.prompt').forEach(function (p) { p.remove(); });
+        var text = clone.textContent.trim();
+        function done() { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { btn.textContent = 'Press Ctrl+C'; });
+        } else { btn.textContent = 'Press Ctrl+C'; }
+      });
+      box.appendChild(btn);
+    });
+
+  </script>
+  <script>document.querySelectorAll('.copy-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
+</body>
+
+</html>

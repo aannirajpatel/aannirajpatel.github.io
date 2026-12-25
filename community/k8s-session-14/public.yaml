@@ -1,0 +1,13 @@
+# A Service of type LoadBalancer asks the platform for a public address.
+# On GKE this creates a real (billed) Google Cloud load balancer.
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-public
+spec:
+  type: LoadBalancer
+  selector:
+    app: web
+  ports:
+    - port: 80
+      targetPort: 80

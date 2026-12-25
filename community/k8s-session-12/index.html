@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google tag (gtag.js) - Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X4N84SSXZE"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-X4N84SSXZE');
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../fa/css/all.min.css" />
+  <link rel="stylesheet" href="../../css/styles.min.css" />
+  <script src="../../js/theme.js"></script>
+  <link rel="stylesheet" href="../../css/site.css" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description"
+    content="Sidecars, traffic splitting and canary releases." />
+  <meta property="og:title" content="Kubernetes Session 12: Istio 1: Traffic Management - GDG Chapel Hill">
+  <meta property="og:site_name" content="Aan Patel">
+  <meta property="og:url" content="https://www.aanpatel.tech/community/k8s-session-12/">
+  <link rel="canonical" href="https://www.aanpatel.tech/community/k8s-session-12/" />
+  <meta property="og:description"
+    content="Sidecars, traffic splitting and canary releases.">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="aanpatel99" />
+  <meta name="twitter:title" content="Kubernetes Session 12: Istio 1: Traffic Management - GDG Chapel Hill" />
+  <title>Kubernetes Session 12: Istio 1: Traffic Management - GDG Chapel Hill</title>
+  <style>
+    .guide { max-width: 860px; margin: 0 auto; padding: 0 12px 24px; }
+    .guide .intro { color: #1f2430; display: flex; gap: 14px; align-items: flex-start; background: #eef4ff; border: 1px solid #cddcff;
+      border-left: 5px solid #4285f4; border-radius: 8px; padding: 14px 18px; margin-bottom: 22px; }
+    .guide .intro i { color: #4285f4; font-size: 1.6rem; margin-top: 2px; }
+    .guide .intro p { margin: 0; }
+
+    /* OS tabs */
+    .os-label { font-weight: 700; margin-bottom: 8px; }
+    .os-tabs { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+    .os-tab { flex: 1 1 0; min-width: 130px; display: flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 14px; font-weight: 700; font-size: 1.05rem; cursor: pointer; background: var(--surface,#fff); color: var(--text,#333);
+      border: 2px solid var(--border,#e3e6ea); border-radius: 10px; transition: all .15s; }
+    .os-tab i { font-size: 1.3rem; }
+    .os-tab:hover { border-color: var(--accent,#b8c4d6); background: var(--surface-2,#f7f9fc); }
+    .os-tab.active { color: #fff; border-color: transparent; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+    .os-tab[data-os="windows"].active { background: #0078d4; }
+    .os-tab[data-os="macos"].active { background: #444; }
+    .os-tab[data-os="linux"].active { background: #e95420; }
+    .os-tab:focus { outline: 3px solid rgba(66,133,244,.45); outline-offset: 2px; }
+    .js .os-panel { display: none; }
+    .js .os-panel.active { display: block; }
+    .os-detect { font-size: .85rem; color: var(--muted,#6c757d); margin: -12px 0 18px; }
+
+    .step { border: 1px solid var(--border,#e3e6ea); border-radius: 10px; margin-bottom: 22px; overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.05); background: var(--surface,#fff); }
+    .step-head { display: flex; align-items: center; gap: 14px; padding: 12px 18px; background: var(--surface-2,#f7f8fa);
+      border-bottom: 1px solid var(--border,#e3e6ea); }
+    .step-head h3 { margin: 0; font-size: 1.25rem; }
+    .step-num { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; }
+    .os-panel .step:nth-of-type(4n+1) .step-num { background: #4285f4; }
+    .os-panel .step:nth-of-type(4n+2) .step-num { background: #ea4335; }
+    .os-panel .step:nth-of-type(4n+3) .step-num { background: #f9ab00; }
+    .os-panel .step:nth-of-type(4n+4) .step-num { background: #34a853; }
+    .step-body { padding: 16px 20px 6px; }
+    .step-body p, .step-body ul { margin-bottom: 14px; }
+    .codebox { position: relative; margin: 6px 0 16px; }
+    .codebox pre { background: #0e1116; color: #e6edf3; border-radius: 8px; padding: 14px 64px 14px 16px; margin: 0;
+      font-size: .9rem; line-height: 1.5; overflow-x: auto; }
+    .codebox pre code { color: inherit; background: none; padding: 0; font-size: inherit; }
+    .codebox .prompt { color: #7d8590; user-select: none; }
+    .copy-btn { position: absolute; top: 8px; right: 8px; border: 1px solid #30363d; background: #21262d; color: #c9d1d9;
+      font-size: .75rem; border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+    .copy-btn:hover { background: #30363d; }
+    .callout { color: #1f2430; border-radius: 8px; padding: 10px 14px; margin: 4px 0 16px; font-size: .95rem; }
+    .callout.expect { background: #e9f7ee; border: 1px solid #b9e3c6; }
+    .callout.tip { background: #fff8e1; border: 1px solid #f3dd9a; }
+    .callout i { margin-right: 6px; }
+    .guide code { background: var(--surface-2,#f1f3f5); color: #c7254e; padding: 1px 6px; border-radius: 4px; font-size: .88em; }
+    .trouble th { background: var(--surface-2,#f7f8fa); }
+    .trouble td { vertical-align: top; }
+    .js .trouble tr[data-os]:not(.show) { display: none; }
+    .cta { text-align: center; margin: 28px 0 8px; }
+      .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 26px; }
+    .links a { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border: 2px solid var(--border,#e3e6ea);
+      border-radius: 10px; font-weight: 700; text-decoration: none; background: var(--surface,#fff); color: var(--text,#333); }
+    .links a:hover { border-color: #4285f4; }
+    .links i { font-size: 1.3rem; color: #4285f4; }
+    .step:nth-of-type(4n+1) .step-num { background: #4285f4; }
+    .step:nth-of-type(4n+2) .step-num { background: #ea4335; }
+    .step:nth-of-type(4n+3) .step-num { background: #f9ab00; }
+    .step:nth-of-type(4n+4) .step-num { background: #34a853; }
+  </style>
+  <link rel="icon" href="../../res/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+</head>
+
+<body class="site">
+  <header id="header">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <a class="navbar-brand gf-cairo" href="../../" aria-label="Aan Patel home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 100" width="70" height="28" role="img" aria-label="ap: Aan Patel">
+          <title>ap: Aan Patel</title>
+          <style>
+            .cur { animation: ap-blink 1.5s steps(1, end) infinite; }
+            @keyframes ap-blink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.15; } }
+            @media (prefers-reduced-motion: reduce) { .cur { animation: none; opacity: 1; } }
+          </style>
+          <path d="M22 33L42 48L22 63" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g fill="none" stroke="currentColor" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M68 26C76 18 110 17 110 36V76"/>
+            <path d="M110 46H83A15 15 0 1 0 83 76H94C104 76 110 70 110 60"/>
+            <path d="M139 19V90"/>
+            <path d="M139 36C139 23 151 19 164 19C181 19 191 31 191 47.5C191 64 181 76 164 76C151 76 139 71 139 58"/>
+          </g>
+          <rect class="cur" x="204" y="69" width="26" height="10" rx="3" fill="#5b76ff"/>
+        </svg></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item"><a class="nav-link" href="../../" id="nav-about">About Me</a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-projects" href="../../projects/">Projects</a></li>
+          <li class="nav-item active"><a class="nav-link" id="nav-community" href="../">Community<span
+                class="sr-only">(current)</span></a></li>
+          <li class="nav-item"><a class="nav-link" id="nav-resume" href="../../resume/">Resume</a></li>
+        </ul>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button type="button" data-theme-choice="auto" aria-pressed="true" aria-label="Auto (match system)" title="Auto (match system)"><i class="fas fa-adjust"></i></button>
+        <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Light" title="Light"><i class="fas fa-sun"></i></button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Dark" title="Dark"><i class="fas fa-moon"></i></button>
+      </div>
+      </div>
+    </nav>
+  </header>
+  <section class="page-hero">
+    <div class="container">
+      <h1>Kubernetes Session 12: Follow Along</h1>
+      <p>GDG Chapel Hill Kubernetes Learning Series · Istio 1: Traffic Management</p>
+    </div>
+  </section>
+  <section class="container-fluid">
+    <div class="guide">
+      <!-- k8s-nav:start -->
+      <nav aria-label="breadcrumb"><ol class="breadcrumb" style="background:var(--surface-2,#f7f8fa);color:var(--text,#333)"><li class="breadcrumb-item"><a href="../../">Home</a></li><li class="breadcrumb-item"><a href="../">Community</a></li><li class="breadcrumb-item"><a href="../kubernetes/">Kubernetes Learning Series</a></li><li class="breadcrumb-item active" aria-current="page" style="color:var(--muted,#6c757d)">Session 12: Istio 1: Traffic Management</li></ol></nav>
+      <!-- k8s-nav:end -->
+      <div class="intro">
+        <i class="fas fa-bookmark"></i>
+        <p><b>Keep this tab open during the session.</b> Copy commands from here. Stuck? Type <code>STUCK</code> and the step number in the event chat.</p>
+      </div>
+
+      <div class="links">
+        <a href="k8s-session-12-slides.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>Slides (PDF)</a>
+        <a href="https://github.com/aannirajpatel/aannirajpatel.github.io/tree/master/community/k8s-session-12" target="_blank" rel="noopener"><i class="fab fa-github"></i>Lab files</a>
+        <a href="../k8s-setup/"><i class="fas fa-tools"></i>Setup guide</a>
+      </div>
+
+      <h2 class="h4" style="margin:26px 0 14px">Before you start</h2>
+      <div class="step">
+        <div class="step-head"><h3>Check your setup</h3></div>
+        <div class="step-body">
+<p>You need Docker, kind and kubectl from Session 1, plus <code style="overflow-wrap:anywhere">istioctl</code> 1.32.2. No <code style="overflow-wrap:anywhere">istioctl</code> yet? Do the <a href="#install-istioctl">prep steps</a> first.</p>
+<div class="codebox"><pre><code>kubectl config current-context</code></pre></div>
+<div class="codebox"><pre><code>kubectl get nodes</code></pre></div>
+<div class="codebox"><pre><code>istioctl version --remote=false</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">kind-k8s-learning</code>, a node that is <code style="overflow-wrap:anywhere">Ready</code>, and <code style="overflow-wrap:anywhere">client version: 1.32.2</code>.</div>
+<p>No cluster? Run <code style="overflow-wrap:anywhere">kind create cluster --name k8s-learning</code>.</p>
+<div class="callout tip"><i class="fas fa-lightbulb"></i>Give Docker at least 4 GB of memory. On Windows, use PowerShell or WSL, not Git Bash.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><h3>Install istioctl</h3></div>
+        <div class="step-body">
+<p><a id="install-istioctl"></a>
+<strong>Windows (PowerShell).</strong> Run one line at a time, then open a new terminal:</p>
+<div class="codebox"><pre><code>curl.exe -L -o istioctl.zip https://github.com/istio/istio/releases/download/1.32.2/istioctl-1.32.2-win-amd64.zip</code></pre></div>
+<div class="codebox"><pre><code>Expand-Archive istioctl.zip -DestinationPath .</code></pre></div>
+<div class="codebox"><pre><code>Move-Item istioctl.exe &quot;$env:LOCALAPPDATA\Microsoft\WindowsApps\&quot;</code></pre></div>
+<p><strong>Linux or WSL</strong> (on an ARM machine, change <code style="overflow-wrap:anywhere">amd64</code> to <code style="overflow-wrap:anywhere">arm64</code>):</p>
+<div class="codebox"><pre><code>curl -L -o istioctl.tar.gz https://github.com/istio/istio/releases/download/1.32.2/istioctl-1.32.2-linux-amd64.tar.gz</code></pre></div>
+<div class="codebox"><pre><code>tar -xzf istioctl.tar.gz</code></pre></div>
+<div class="codebox"><pre><code>sudo mv istioctl /usr/local/bin/</code></pre></div>
+<p><strong>macOS</strong> (on an Intel Mac, change <code style="overflow-wrap:anywhere">arm64</code> to <code style="overflow-wrap:anywhere">amd64</code>), then the same <code style="overflow-wrap:anywhere">tar</code> and <code style="overflow-wrap:anywhere">sudo mv</code> lines as Linux:</p>
+<div class="codebox"><pre><code>curl -L -o istioctl.tar.gz https://github.com/istio/istio/releases/download/1.32.2/istioctl-1.32.2-osx-arm64.tar.gz</code></pre></div>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">The idea</h2>
+      <div class="step">
+        <div class="step-head"><h3>What a service mesh adds</h3></div>
+        <div class="step-body">
+<p>A plain Service shares requests across Pods. It cannot send exactly 10% of them to a new version. A <strong>service mesh</strong> can. Istio puts a small proxy next to your app in every Pod. That proxy is called a <strong>sidecar</strong>, and all traffic in and out of the Pod goes through it.</p>
+<div style="overflow-x:auto"><table class="table table-bordered trouble">
+<thead>
+<tr>
+<th>Part</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>istiod</strong></td>
+<td>The control plane. Reads your YAML and tells every proxy what to do</td>
+</tr>
+<tr>
+<td><strong>Sidecar</strong> (Envoy)</td>
+<td>Runs in each Pod. Routes, retries, encrypts and measures requests</td>
+</tr>
+<tr>
+<td><strong>HTTPRoute</strong></td>
+<td>Your routing rules. The same Gateway API type as in Session 7</td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>canary release</strong> sends a small share of real traffic to the new version first. If it goes wrong, few users notice.</p>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Lab</h2>
+      <div class="step">
+        <div class="step-head"><div class="step-num">1</div><h3>Install Istio</h3></div>
+        <div class="step-body">
+<p>Make an empty folder, open a terminal in it, and keep all of today's files there.</p>
+<p>Download the file:</p>
+<div class="codebox"><pre><code>curl -L -o istio.yaml https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-12/istio.yaml</code></pre></div>
+<p>Or save this as <code style="overflow-wrap:anywhere">istio.yaml</code>:</p>
+<div class="codebox"><pre><code># A small Istio install for a laptop: the control plane (istiod) only.
+# Without these settings istiod asks for 2 GB of memory and may not fit.
+apiVersion: install.istio.io/v1alpha1
+kind: IstioOperator
+spec:
+  profile: minimal
+  values:
+    pilot:
+      resources:
+        requests:
+          cpu: 50m
+          memory: 256Mi
+    global:
+      proxy:
+        resources:
+          requests:
+            cpu: 10m
+            memory: 64Mi</code></pre></div>
+<p>Install the Gateway API types, then Istio. Both are safe to run again.</p>
+<div class="codebox"><pre><code>kubectl apply --server-side --force-conflicts -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml</code></pre></div>
+<div class="codebox"><pre><code>istioctl install -f istio.yaml -y</code></pre></div>
+<div class="codebox"><pre><code>kubectl get pods -n istio-system</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">Installation complete</code>, and one <code style="overflow-wrap:anywhere">istiod</code> Pod that is <code style="overflow-wrap:anywhere">1/1 Running</code>. Type <code style="overflow-wrap:anywhere">1</code> in chat.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">2</div><h3>Give every Pod a sidecar</h3></div>
+        <div class="step-body">
+<p>Download the file:</p>
+<div class="codebox"><pre><code>curl -L -o app.yaml https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-12/app.yaml</code></pre></div>
+<p>Or save this as <code style="overflow-wrap:anywhere">app.yaml</code>:</p>
+<div class="codebox"><pre><code># Two versions of the same app. Each answers with its own name.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pages
+data:
+  v1.html: |
+    web v1
+  v2.html: |
+    web v2
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-v1
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: web, version: v1 }
+  template:
+    metadata:
+      labels: { app: web, version: v1 }
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet: { path: /, port: 80 }
+            periodSeconds: 3
+          volumeMounts:
+            - name: pages
+              mountPath: /usr/share/nginx/html
+      volumes:
+        - name: pages
+          configMap:
+            name: pages
+            items:
+              - { key: v1.html, path: index.html }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-v2
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: web, version: v2 }
+  template:
+    metadata:
+      labels: { app: web, version: v2 }
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet: { path: /, port: 80 }
+            periodSeconds: 3
+          volumeMounts:
+            - name: pages
+              mountPath: /usr/share/nginx/html
+      volumes:
+        - name: pages
+          configMap:
+            name: pages
+            items:
+              - { key: v2.html, path: index.html }
+---
+# The address clients use. It matches both versions.
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  selector: { app: web }
+  ports:
+    - name: http
+      port: 80
+---
+# One Service per version, so a route can name each one.
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-v1
+spec:
+  selector: { app: web, version: v1 }
+  ports:
+    - name: http
+      port: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-v2
+spec:
+  selector: { app: web, version: v2 }
+  ports:
+    - name: http
+      port: 80
+---
+# A Pod to send requests from.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: client
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: client }
+  template:
+    metadata:
+      labels: { app: client }
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: curl
+          image: curlimages/curl:8.11.1
+          command: [sleep, infinity]</code></pre></div>
+<p>It holds two versions of <code style="overflow-wrap:anywhere">web</code>, and a <code style="overflow-wrap:anywhere">client</code> Pod to send requests from.</p>
+<div class="codebox"><pre><code>kubectl apply -f app.yaml</code></pre></div>
+<div class="codebox"><pre><code>kubectl rollout status deployment/client</code></pre></div>
+<div class="codebox"><pre><code>kubectl get pods</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>Three Pods, each <code style="overflow-wrap:anywhere">1/1</code>: one container, no sidecar yet.</div>
+<p>Istio adds sidecars only where you ask. The label asks for it, but only <strong>new</strong> Pods get one, so restart them.</p>
+<div class="codebox"><pre><code>kubectl label namespace default istio-injection=enabled</code></pre></div>
+<div class="codebox"><pre><code>kubectl rollout restart deployment</code></pre></div>
+<div class="codebox"><pre><code>kubectl rollout status deployment/web-v1</code></pre></div>
+<div class="codebox"><pre><code>kubectl rollout status deployment/web-v2</code></pre></div>
+<div class="codebox"><pre><code>kubectl rollout status deployment/client</code></pre></div>
+<div class="codebox"><pre><code>kubectl get pods</code></pre></div>
+<div class="codebox"><pre><code>istioctl proxy-status</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>The same three apps, now <code style="overflow-wrap:anywhere">2/2</code>, and three proxies listed as connected to istiod. An old <code style="overflow-wrap:anywhere">1/1</code> or <code style="overflow-wrap:anywhere">Error</code> Pod may show for a few seconds while it stops. Type <code style="overflow-wrap:anywhere">2</code>.</div>
+<p>You did not change <code style="overflow-wrap:anywhere">app.yaml</code>. An admission webhook, like the one in Session 11, added the proxy as each Pod was created.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">3</div><h3>See what a plain Service does</h3></div>
+        <div class="step-body">
+<p>Send 100 requests and count the answers.</p>
+<div class="codebox"><pre><code>kubectl exec deploy/client -- sh -c 'seq 100 | xargs -I{} curl -s http://web | sort | uniq -c'</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>About 50 <code style="overflow-wrap:anywhere">web v1</code> and 50 <code style="overflow-wrap:anywhere">web v2</code>. There is one Pod of each, so each gets about half. Type <code style="overflow-wrap:anywhere">3</code>.</div>
+<p>To send 10% to v2 this way you would need nine v1 Pods for every v2 Pod.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">4</div><h3>Start a canary: 10%</h3></div>
+        <div class="step-body">
+<p>Download the file:</p>
+<div class="codebox"><pre><code>curl -L -o route.yaml https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-12/route.yaml</code></pre></div>
+<p>Or save this as <code style="overflow-wrap:anywhere">route.yaml</code>:</p>
+<div class="codebox"><pre><code>apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: web
+spec:
+  parentRefs:
+    - group: &quot;&quot;
+      kind: Service        # inside the mesh: applies to calls to http://web
+      name: web
+      port: 80
+  rules:
+    # Testers who send this header always get v2.
+    - matches:
+        - headers:
+            - name: x-tester
+              value: &quot;yes&quot;
+      backendRefs:
+        - name: web-v2
+          port: 80
+    # Everyone else is split by weight.
+    - backendRefs:
+        - name: web-v1
+          port: 80
+          weight: 90
+        - name: web-v2
+          port: 80
+          weight: 10</code></pre></div>
+<p>In Session 7 a route was attached to a Gateway, for traffic from outside. This one is attached to the <strong>Service</strong> <code style="overflow-wrap:anywhere">web</code>, for traffic inside the mesh.</p>
+<div class="codebox"><pre><code>kubectl apply -f route.yaml</code></pre></div>
+<div class="codebox"><pre><code>kubectl exec deploy/client -- sh -c 'seq 100 | xargs -I{} curl -s http://web | sort | uniq -c'</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>Around 90 <code style="overflow-wrap:anywhere">web v1</code> and 10 <code style="overflow-wrap:anywhere">web v2</code>. Each request is a dice roll, so anything from about 4 to 16 is normal.</div>
+<p>The first rule sends testers straight to v2:</p>
+<div class="codebox"><pre><code>kubectl exec deploy/client -- curl -s -H 'x-tester: yes' http://web</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">web v2</code>, every time you run it. Type <code style="overflow-wrap:anywhere">4</code>.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">5</div><h3>Break the canary, then pull it</h3></div>
+        <div class="step-body">
+<p>Pretend v2 crashes. Take away its only Pod, then count status codes.</p>
+<div class="codebox"><pre><code>kubectl scale deployment/web-v2 --replicas=0</code></pre></div>
+<div class="codebox"><pre><code>kubectl wait --for=delete pod -l version=v2 --timeout=60s</code></pre></div>
+<div class="codebox"><pre><code>kubectl exec deploy/client -- sh -c 'seq 100 | xargs -I{} curl -s -o /dev/null -w %{http_code}\\n http://web | sort | uniq -c'</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>About 90 <code style="overflow-wrap:anywhere">200</code> and 10 <code style="overflow-wrap:anywhere">503</code>. A bad release, but only one request in ten sees it.</div>
+<p>Now stop the canary. In <code style="overflow-wrap:anywhere">route.yaml</code> change <code style="overflow-wrap:anywhere">weight: 90</code> to <code style="overflow-wrap:anywhere">weight: 100</code> and <code style="overflow-wrap:anywhere">weight: 10</code> to <code style="overflow-wrap:anywhere">weight: 0</code>, and save.</p>
+<div class="codebox"><pre><code>kubectl apply -f route.yaml</code></pre></div>
+<div class="codebox"><pre><code>kubectl exec deploy/client -- sh -c 'seq 100 | xargs -I{} curl -s -o /dev/null -w %{http_code}\\n http://web | sort | uniq -c'</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">100 200</code>. Everyone is safe again, and no Pod had to restart. Type <code style="overflow-wrap:anywhere">5</code>.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">6</div><h3>Fix it and promote it</h3></div>
+        <div class="step-body">
+<p>Bring v2 back.</p>
+<div class="codebox"><pre><code>kubectl scale deployment/web-v2 --replicas=1</code></pre></div>
+<div class="codebox"><pre><code>kubectl rollout status deployment/web-v2</code></pre></div>
+<p>In <code style="overflow-wrap:anywhere">route.yaml</code> give <code style="overflow-wrap:anywhere">web-v1</code> <code style="overflow-wrap:anywhere">weight: 0</code> and <code style="overflow-wrap:anywhere">web-v2</code> <code style="overflow-wrap:anywhere">weight: 100</code>, and save.</p>
+<div class="codebox"><pre><code>kubectl apply -f route.yaml</code></pre></div>
+<div class="codebox"><pre><code>kubectl exec deploy/client -- sh -c 'seq 100 | xargs -I{} curl -s http://web | sort | uniq -c'</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i><code style="overflow-wrap:anywhere">100 web v2</code>. The release is done. In real life you would go 10, 25, 50, 100 and check for errors between steps. Type <code style="overflow-wrap:anywhere">6</code>.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">+</div><h3>Optional: open it in your browser</h3></div>
+        <div class="step-body">
+<p>This Gateway lets traffic in from outside, like in Session 7. Istio starts one more proxy to run it.</p>
+<p>Download the file:</p>
+<div class="codebox"><pre><code>curl -L -o gateway.yaml https://raw.githubusercontent.com/aannirajpatel/aannirajpatel.github.io/master/community/k8s-session-12/gateway.yaml</code></pre></div>
+<p>Or save this as <code style="overflow-wrap:anywhere">gateway.yaml</code>:</p>
+<div class="codebox"><pre><code># Optional stretch: a way in from outside the cluster.
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: web
+  annotations:
+    networking.istio.io/service-type: ClusterIP   # kind has no cloud load balancer
+spec:
+  gatewayClassName: istio
+  listeners:
+    - name: http
+      port: 80
+      protocol: HTTP
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: web-outside
+spec:
+  parentRefs:
+    - name: web            # a Gateway this time, not a Service
+  rules:
+    - backendRefs:
+        - name: web-v1
+          port: 80
+          weight: 50
+        - name: web-v2
+          port: 80
+          weight: 50</code></pre></div>
+<div class="codebox"><pre><code>kubectl apply -f gateway.yaml</code></pre></div>
+<div class="codebox"><pre><code>kubectl wait --for=condition=programmed gateway/web --timeout=90s</code></pre></div>
+<div class="codebox"><pre><code>kubectl rollout status deployment/web-istio</code></pre></div>
+<div class="codebox"><pre><code>kubectl port-forward service/web-istio 8080:80</code></pre></div>
+<div class="callout expect"><i class="fas fa-check-circle"></i>Open <code style="overflow-wrap:anywhere">http://localhost:8080</code> and refresh a few times: a mix of <code style="overflow-wrap:anywhere">web v1</code> and <code style="overflow-wrap:anywhere">web v2</code>. Press Ctrl+C to stop.</div>
+<p>This route has its own 50/50 weights. Rules attached to the Service do not apply to traffic coming through the Gateway.</p>
+<div class="codebox"><pre><code>kubectl delete -f gateway.yaml</code></pre></div>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Wrap up</h2>
+      <div class="step">
+        <div class="step-head"><h3>On GKE</h3></div>
+        <div class="step-body">
+<p>Google offers a managed Istio called <strong>Cloud Service Mesh</strong>: Google runs the control plane for you. If you only need to split traffic coming in from outside, GKE's own Gateway supports the same <code style="overflow-wrap:anywhere">weight</code> field without a mesh. Both can cost money, so check pricing first.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><h3>Clean up</h3></div>
+        <div class="step-body">
+<div class="codebox"><pre><code>kubectl delete -f route.yaml -f app.yaml</code></pre></div>
+<div class="codebox"><pre><code>kubectl label namespace default istio-injection-</code></pre></div>
+<p>Istio itself can stay for Session 13. To remove it now:</p>
+<div class="codebox"><pre><code>istioctl uninstall --purge -y</code></pre></div>
+<div class="codebox"><pre><code>kubectl delete namespace istio-system</code></pre></div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-head"><div class="step-num">+</div><h3>Recap</h3></div>
+        <div class="step-body">
+<ul>
+<li>A sidecar is a proxy in each Pod. A namespace label plus a restart adds it.</li>
+<li>An HTTPRoute with weights splits traffic by percentage, not by Pod count.</li>
+<li>A canary keeps a bad release small, and changing a weight is a fast way back.</li>
+</ul>
+<p><strong>Next:</strong> Istio 2: Security and Observability.</p>
+        </div>
+      </div>
+      <h2 class="h4" style="margin:26px 0 14px">Troubleshooting</h2>
+<div style="overflow-x:auto"><table class="table table-bordered trouble">
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code style="overflow-wrap:anywhere">istioctl</code> is not found</td>
+<td>Open a new terminal. Still missing? Repeat the install steps above</td>
+</tr>
+<tr>
+<td><code style="overflow-wrap:anywhere">istiod</code> stays <code style="overflow-wrap:anywhere">Pending</code></td>
+<td>Docker has too little memory. Give it 4 GB. Check that you installed with <code style="overflow-wrap:anywhere">-f istio.yaml</code></td>
+</tr>
+<tr>
+<td>Pods still show <code style="overflow-wrap:anywhere">1/1</code></td>
+<td>Run the label command, then <code style="overflow-wrap:anywhere">kubectl rollout restart deployment</code></td>
+</tr>
+<tr>
+<td><code style="overflow-wrap:anywhere">no matches for kind &quot;HTTPRoute&quot;</code></td>
+<td>The Gateway API types are missing. Run the first install command in step 1</td>
+</tr>
+<tr>
+<td>Still 50/50 after applying the route</td>
+<td>Wait 5 seconds and retry. The <code style="overflow-wrap:anywhere">client</code> Pod must show <code style="overflow-wrap:anywhere">2/2</code>, because its proxy does the splitting</td>
+</tr>
+<tr>
+<td>All requests give <code style="overflow-wrap:anywhere">503</code></td>
+<td>Check that both apps run: <code style="overflow-wrap:anywhere">kubectl get pods</code></td>
+</tr>
+<tr>
+<td>Not sure what is wrong</td>
+<td><code style="overflow-wrap:anywhere">istioctl analyze</code> checks your setup and explains problems</td>
+</tr>
+</tbody>
+</table></div>
+      <!-- k8s-nav:start -->
+      <nav aria-label="Sessions" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:28px 0 0"><a class="btn btn-outline-primary my-1 " href="../k8s-session-11/">&larr; Session 11</a><a class="btn btn-link my-1" href="../kubernetes/">Full syllabus</a><a class="btn btn-outline-primary my-1 " href="../k8s-session-13/">Session 13 &rarr;</a></nav>
+      <!-- k8s-nav:end -->
+    </div>
+  </section>
+  <footer class="site-footer">
+    <div class="container">
+      &copy; <span class="copy-year">2026</span> Aan Patel. All rights reserved.
+      <div class="socials">
+        <a href="https://www.github.com/aannirajpatel/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/aan-patel/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://www.youtube.com/channel/UCsz3D_V6qmdwv0z_GVxe4Fg" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="mailto:aanpatel.tech@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+  <script src="https://code.jquery.com/jquery-3.2.1.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+    integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+    crossorigin="anonymous"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
+    integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV"
+    crossorigin="anonymous"></script>
+  <script>
+    // ---- Copy buttons ----
+    document.querySelectorAll('.codebox').forEach(function (box) {
+      var btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.type = 'button';
+      btn.textContent = 'Copy';
+      btn.addEventListener('click', function () {
+        var clone = box.querySelector('code').cloneNode(true);
+        clone.querySelectorAll('.prompt').forEach(function (p) { p.remove(); });
+        var text = clone.textContent.trim();
+        function done() { btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { btn.textContent = 'Press Ctrl+C'; });
+        } else { btn.textContent = 'Press Ctrl+C'; }
+      });
+      box.appendChild(btn);
+    });
+
+  </script>
+  <script>document.querySelectorAll('.copy-year').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
+</body>
+
+</html>

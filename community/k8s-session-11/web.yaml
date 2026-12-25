@@ -1,0 +1,21 @@
+# Look closely: there is no weather in this file, only a label that asks for it.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+        weather.gdgchapelhill.dev/inject: chapel-hill # the name of a WeatherReport
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27
+          ports:
+            - containerPort: 80

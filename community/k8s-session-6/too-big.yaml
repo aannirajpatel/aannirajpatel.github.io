@@ -1,0 +1,14 @@
+# Asks for 500 CPUs. No laptop has that.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: too-big
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - name: shell
+      image: nginx:1.27
+      command: ["sleep", "infinity"]
+      resources:
+        requests:
+          cpu: "500"

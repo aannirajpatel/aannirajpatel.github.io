@@ -1,0 +1,25 @@
+# Calls web in a loop, as fast as it can: 200 requests per connection, forever.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: load
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: load
+  template:
+    metadata:
+      labels:
+        app: load
+    spec:
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: load
+          image: nginx:1.27
+          command: ["sh", "-c", "while true; do curl -s -o /dev/null 'http://web/?[1-200]'; done"]
+          resources:
+            requests:
+              cpu: 50m
+            limits:
+              cpu: 500m
