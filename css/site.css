@@ -187,7 +187,7 @@ body.site .container { max-width: 1120px; width: 100%; padding-left: 20px; paddi
 .tl-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 2px; }
 .date { font-size: .8rem; font-weight: 700; color: var(--tl, var(--accent)); text-transform: uppercase; letter-spacing: .06em; }
 .tag { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 2px 8px; border-radius: 999px; color: var(--tl); background: color-mix(in srgb, var(--tl) 14%, transparent); }
-.tl-card h3, .tl-card h4 { font-size: 1.12rem; font-weight: 700; margin: 2px 0 6px; }
+body.site .tl-card h3, body.site .tl-card h4 { font-size: 1.12rem; font-weight: 700; margin: 2px 0 6px; }
 .tl-card p { margin: 0; color: var(--muted); font-size: .95rem; }
 .clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .more { margin-top: 6px; background: none; border: 0; padding: 0; font: inherit; font-size: .88rem; font-weight: 600; color: var(--accent); cursor: pointer; }
