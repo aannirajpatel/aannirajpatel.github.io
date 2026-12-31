@@ -340,3 +340,30 @@ body.site code { border-radius: 6px; }
 .hl .wip::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 5px 1px 1px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 0 color-mix(in srgb, var(--edu) 45%, transparent); animation: wip-ping 2.4s ease-out infinite; }
 @keyframes wip-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--edu) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 5px transparent; } }
 @media (prefers-reduced-motion: reduce) { .hl .wip::before { animation: none; } }
+
+/* ---------- Image shimmer skeleton (progressive, respects reduced motion) ---------- */
+.img-skel {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    110deg,
+    var(--surface-2) 30%,
+    color-mix(in srgb, var(--border) 70%, var(--surface-2)) 50%,
+    var(--surface-2) 70%
+  ) !important;
+  background-size: 200% 100% !important;
+  animation: ap-shimmer 1.4s ease-in-out infinite;
+}
+.img-skel > img {
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+@keyframes ap-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .img-skel { animation: none; }
+  .img-skel > img { transition: none; }
+}
+
