@@ -341,30 +341,39 @@ body.site code { border-radius: 6px; }
 @keyframes wip-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--edu) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 5px transparent; } }
 @media (prefers-reduced-motion: reduce) { .hl .wip::before { animation: none; } }
 
-/* ---------- Image shimmer skeleton (progressive, respects reduced motion) ---------- */
+/* ---------- Image shimmer skeleton (progressive, GPU-composited, respects reduced motion) ---------- */
 .img-skel {
   position: relative;
   overflow: hidden;
+  background: var(--surface-2) !important;
+}
+.img-skel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: linear-gradient(
     110deg,
-    var(--surface-2) 30%,
-    color-mix(in srgb, var(--border) 70%, var(--surface-2)) 50%,
-    var(--surface-2) 70%
-  ) !important;
-  background-size: 200% 100% !important;
+    transparent 20%,
+    color-mix(in srgb, var(--border) 70%, transparent) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
   animation: ap-shimmer 1.4s ease-in-out infinite;
+  pointer-events: none;
 }
-.img-skel > img {
+.img-skel > img,
+.img-skel > picture > img {
   opacity: 0;
   transition: opacity .3s ease;
 }
 @keyframes ap-shimmer {
-  from { background-position: 200% 0; }
-  to { background-position: -200% 0; }
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .img-skel { animation: none; }
-  .img-skel > img { transition: none; }
+  .img-skel::after { animation: none; opacity: 0; }
+  .img-skel > img,
+  .img-skel > picture > img { transition: none; }
 }
 
 /* ---------- Broken image fallback (Option 4: icon + status + alt) ---------- */

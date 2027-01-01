@@ -6,7 +6,7 @@
   function showFallback(img) {
     if (img.dataset.fallbackApplied) return;
     img.dataset.fallbackApplied = '1';
-    var host = img.parentElement;
+    var host = img.closest('.portrait, .logo, .card') || img.parentElement;
     if (!host) return;
     var isMini = host.classList.contains('logo') || (img.getAttribute('width') && Number(img.getAttribute('width')) <= 64);
     var alt = (img.getAttribute('alt') || '').trim();
@@ -27,7 +27,8 @@
         box.appendChild(sub);
       }
     }
-    img.replaceWith(box);
+    var target = (img.parentElement && img.parentElement.tagName === 'PICTURE') ? img.parentElement : img;
+    target.replaceWith(box);
   }
 
   var imgs = document.querySelectorAll('.portrait img, .logo img, .card img');
@@ -36,7 +37,7 @@
       if (img.naturalWidth === 0) showFallback(img);
       return;
     }
-    var host = img.parentElement;
+    var host = img.closest('.portrait, .logo, .card') || img.parentElement;
     if (!host) return;
     // Delay slightly so fast/cached loads never flash a skeleton.
     var done = false;
